@@ -26,8 +26,8 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-          # No registry-url: it writes an .npmrc with _authToken=${NODE_AUTH_TOKEN} (a placeholder when no
-          # secret is set), and a token in .npmrc stops npm from exchanging the OIDC id-token → E404 on publish.
+          # No registry-url: changesets/action writes .npmrc from NPM_TOKEN itself (setup-node would put a
+          # placeholder token there when the secret is missing, which npm answers with E404).
 
       - run: pnpm install --frozen-lockfile
 
@@ -41,3 +41,6 @@ jobs:
           publish: pnpm changeset publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Granular token with 2FA bypass. changesets/action writes it into .npmrc when NPM_TOKEN is set.
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
