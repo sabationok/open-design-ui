@@ -1,9 +1,13 @@
 name: Release
 
-# Two npm channels:
-#   main → dist-tag `latest`: changesets opens "Version Packages"; merging it publishes production versions.
+# Two npm channels, published with npm trusted publishing (OIDC): no npm token exists anywhere.
+#   main → dist-tag `latest`: changesets opens "Version Packages"; merging it bumps the version, and the next
+#          push publishes that version if npm does not have it yet.
 #   dev  → dist-tag `dev`: pending changesets are published as snapshot prereleases (0.3.1-dev.<datetime>);
 #          nothing is committed or tagged, `latest` is untouched.
+# npmjs.com → @open_design/ui → Settings → Trusted publisher: GitHub Actions, sabationok/open-design-ui,
+# workflow `release.yml`, environment `npm`. The OIDC exchange is done by the npm CLI itself, so publishing
+# goes through `npm publish` (not `pnpm publish` / `changeset publish`) and no .npmrc token may exist.
 
 on:
   push:
@@ -16,7 +20,6 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # NPM_TOKEN lives as a secret of this environment, not of the repository.
     environment: npm
     permissions:
       contents: write
@@ -31,31 +34,55 @@ jobs:
         with:
           version: 11
 
+      # No registry-url: setup-node would write a placeholder token into .npmrc, which stops the OIDC exchange.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-          # No registry-url: changesets/action writes .npmrc from NPM_TOKEN itself (setup-node would put a
-          # placeholder token there when the secret is missing, which npm answers with E404).
 
       - run: pnpm install --frozen-lockfile
 
+      # Trusted publishing needs npm >= 11.5.1.
       - run: npm install -g npm@latest
 
-      # Build before any step that holds the npm token: dependency and build scripts never see it.
-      - run: pnpm build
-
-      - name: Create release PR or publish
+      # Opens or updates "Version Packages" while changesets are pending. No `publish` input: the action must not
+      # write an .npmrc or publish with pnpm.
+      - name: Version Packages PR
+        id: changesets
         uses: changesets/action@v1
         with:
-          publish: pnpm changeset publish
           title: Version Packages
           commit: Version Packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Granular token with 2FA bypass. changesets/action writes it into .npmrc when NPM_TOKEN is set.
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Is this version on npm yet?
+        id: check
+        if: steps.changesets.outputs.hasChangesets == 'false'
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "$NAME@$VERSION is already published."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        if: steps.check.outputs.publish == 'true'
+        run: pnpm build
+
+      - name: Publish latest (OIDC, provenance)
+        if: steps.check.outputs.publish == 'true'
+        run: npm publish --access public --provenance --ignore-scripts
+
+      - name: Tag the release
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          TAG="v${{ steps.check.outputs.version }}"
+          git tag "$TAG" && git push origin "$TAG"
 
   snapshot:
     if: github.ref == 'refs/heads/dev'
@@ -63,6 +90,7 @@ jobs:
     environment: npm
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,15 +120,13 @@ jobs:
         if: steps.pending.outputs.yes == 'true'
         run: pnpm changeset version --snapshot dev
 
-      # Build before the token is written, so only the publish command runs with it.
       - name: Build
         if: steps.pending.outputs.yes == 'true'
         run: pnpm build
 
-      - name: Publish to the dev dist-tag
+      - run: npm install -g npm@latest
         if: steps.pending.outputs.yes == 'true'
-        run: |
-          echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
-          pnpm changeset publish --tag dev --no-git-tag
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish to the dev dist-tag (OIDC, provenance)
+        if: steps.pending.outputs.yes == 'true'
+        run: npm publish --access public --provenance --tag dev --ignore-scripts

@@ -18,8 +18,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "changeset": "changeset",
-    "release": "pnpm build && changeset publish",
-    "release:dev": "pnpm build && changeset publish --tag dev --no-git-tag"
+    "version-packages": "changeset version"
   },
   "exports": {
     ".": "./dist/index.js",
