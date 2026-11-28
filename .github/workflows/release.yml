@@ -9,6 +9,8 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 jobs:
   release:
     runs-on: ubuntu-latest
+    # NPM_TOKEN lives as a secret of this environment, not of the repository.
+    environment: test
     permissions:
       contents: write
       pull-requests: write
