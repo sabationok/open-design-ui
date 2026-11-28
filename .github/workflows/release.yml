@@ -42,10 +42,13 @@ jobs:
 
       - run: npm install -g npm@latest
 
+      # Build before any step that holds the npm token: dependency and build scripts never see it.
+      - run: pnpm build
+
       - name: Create release PR or publish
         uses: changesets/action@v1
         with:
-          publish: pnpm release
+          publish: pnpm changeset publish
           title: Version Packages
           commit: Version Packages
         env:
@@ -89,10 +92,15 @@ jobs:
         if: steps.pending.outputs.yes == 'true'
         run: pnpm changeset version --snapshot dev
 
+      # Build before the token is written, so only the publish command runs with it.
+      - name: Build
+        if: steps.pending.outputs.yes == 'true'
+        run: pnpm build
+
       - name: Publish to the dev dist-tag
         if: steps.pending.outputs.yes == 'true'
         run: |
           echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
-          pnpm release:dev
+          pnpm changeset publish --tag dev --no-git-tag
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
