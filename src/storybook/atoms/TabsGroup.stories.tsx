@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
+import { RouterStory } from '../lib/RouterStory';
 import { TabsGroup } from '../../atoms/TabsGroup';
 import type { ComponentSize } from '../../lib/componentSize';
 
@@ -67,29 +68,29 @@ export const Marked: Story = {
 export const Url: Story = {
   name: 'url (route tabs, NavTabs preset)',
   render: () => (
-    <MemoryRouter initialEntries={['/wallet/1/transactions']}>
+    <RouterStory initialEntries={['/wallet/1/transactions']}>
       <div className="w-full max-w-xl">
         <TabsGroup
           navType="url"
           label="Wallet sections"
           items={[
-            { to: '/wallet/1', label: 'Overview', end: true },
-            { to: '/wallet/1/transactions', label: 'Transactions' },
-            { to: '/wallet/1/rules', label: 'Rules' },
+            { href: '/wallet/1', label: 'Overview', end: true },
+            { href: '/wallet/1/transactions', label: 'Transactions' },
+            { href: '/wallet/1/rules', label: 'Rules' },
           ]}
         />
         <Routes>
           <Route path="*" element={<p className="p-4 text-sm text-muted-foreground">Tab content</p>} />
         </Routes>
       </div>
-    </MemoryRouter>
+    </RouterStory>
   ),
 };
 
 export const Hash: Story = {
   name: 'hash (#key links on one page)',
   render: () => (
-    <MemoryRouter initialEntries={['/settings?x=1#billing']}>
+    <RouterStory initialEntries={['/settings?x=1#billing']}>
       <div className="w-full max-w-xl">
         <TabsGroup
           navType="hash"
@@ -101,7 +102,7 @@ export const Hash: Story = {
           ]}
         />
       </div>
-    </MemoryRouter>
+    </RouterStory>
   ),
 };
 

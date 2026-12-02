@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Menu } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { usePathname } from '../router/RouterAdapter';
 
 export interface AppShellProps {
   /** Sidebar content (nav, brand, footer). Rendered as a fixed column ≥md and inside the drawer <md. */
@@ -18,10 +18,10 @@ export interface AppShellProps {
 }
 
 // Sidebar + content. ≥md: fixed sidebar column. <md: top bar with a menu button opening the
-// same sidebar as a drawer, closed again on navigation. Requires a react-router context.
+// same sidebar as a drawer, closed again on navigation (the pathname comes from the router adapter).
 export function AppShell({ sidebar, brand, children, menuLabel = 'Menu', navLabel = 'Navigation', className }: AppShellProps) {
   // The drawer belongs to the path it was opened on, so navigating closes it without an effect.
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
   const setOpen = (v: boolean) => setOpenOn(v ? pathname : null);

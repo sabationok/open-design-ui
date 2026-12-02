@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { RouterLink } from '../router/RouterAdapter';
 import { cn } from '../lib/utils';
 import { IconTile } from '../atoms/IconTile';
 
@@ -13,17 +13,20 @@ export interface ListRowProps {
   trailing?: ReactNode;
   /** Controls that stay independently clickable above the row's hit area. */
   actions?: ReactNode;
-  /** Makes the whole row a router link. */
+  /** Makes the whole row a link (through the router adapter). */
+  href?: string;
+  /** @deprecated Use `href`. Kept as an alias. */
   to?: string;
-  /** Makes the whole row a button (ignored when `to` is set). */
+  /** Makes the whole row a button (ignored when `href` is set). */
   onClick?: () => void;
   className?: string;
 }
 
 // Generic row for entity lists: icon · title/subtitle · trailing · actions.
-// `to` or `onClick` makes the whole row a target via a stretched pseudo-element on the title.
-export function ListRow({ icon, leading, title, subtitle, trailing, actions, to, onClick, className }: ListRowProps) {
-  const interactive = !!(to || onClick);
+// `href` or `onClick` makes the whole row a target via a stretched pseudo-element on the title.
+export function ListRow({ icon, leading, title, subtitle, trailing, actions, href, to, onClick, className }: ListRowProps) {
+  const target = href ?? to;
+  const interactive = !!(target || onClick);
   const hit = 'outline-none after:absolute after:inset-0 focus-visible:underline';
   const titleEl = <span className="truncate text-sm font-medium text-foreground">{title}</span>;
   return (
@@ -36,10 +39,10 @@ export function ListRow({ icon, leading, title, subtitle, trailing, actions, to,
     >
       {leading ?? (icon && <IconTile icon={icon} className="shrink-0" />)}
       <div className="flex min-w-0 flex-1 flex-col">
-        {to ? (
-          <Link to={to} className={cn('flex min-w-0', hit)}>
+        {target ? (
+          <RouterLink href={target} className={cn('flex min-w-0', hit)}>
             {titleEl}
-          </Link>
+          </RouterLink>
         ) : onClick ? (
           <button type="button" onClick={onClick} className={cn('flex min-w-0 text-left', hit)}>
             {titleEl}

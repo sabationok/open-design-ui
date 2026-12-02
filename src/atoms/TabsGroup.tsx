@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useRouterAdapter } from '../router/RouterAdapter';
 import { cn } from '../lib/utils';
 import type { ComponentSize } from '../lib/componentSize';
 import { Dot } from './Dot';
@@ -16,20 +16,31 @@ export interface TabsGroupItem<K extends string> {
   disabled?: boolean;
 }
 
-export interface TabsGroupLink {
-  /** A Link's `to`, relative to the current route. */
-  to: string;
+interface TabsGroupLinkBase {
   label: ReactNode;
   /** Match the path exactly (react-router `end`). */
   end?: boolean;
   disabled?: boolean;
 }
 
+/** A url tab: `href` (absolute, or relative to the current route). `to` is the older name of the same field. */
+export type TabsGroupLink = TabsGroupLinkBase &
+  (
+    | { href: string; to?: undefined }
+    | {
+        /** @deprecated Use `href`. Kept as an alias. */
+        to: string;
+        href?: undefined;
+      }
+  );
+
+const linkHref = (t: TabsGroupLink) => t.href ?? t.to ?? '';
+
 interface TabsGroupCommon {
   size?: ComponentSize;
   /** Accessible name of the tab row. */
   label?: string;
-  /** Per tab (its `key`; a url tab: its `to`): something is set in it (filled dot) or not (hollow). */
+  /** Per tab (its `key`; a url tab: its `href`): something is set in it (filled dot) or not (hollow). */
   marks?: Partial<Record<string, boolean>>;
   className?: string;
 }
@@ -61,7 +72,7 @@ export type TabsGroupProps<K extends string = string> =
 /**
  * Underlined tab row. One look, three ways to hold the active tab:
  * - `navType: 'inmemory'` (default): controlled `value` + `onChange`; tabs are buttons in a `tablist` (arrow keys move).
- * - `navType: 'url'`: tabs are NavLinks, the active one is the current route (`end` for exact). `NavTabs` is this preset.
+ * - `navType: 'url'`: tabs are links, the active one is the current route (`end` for exact). `NavTabs` is this preset.
  * - `navType: 'hash'`: tabs are `#key` links on the same page (path and query kept); `defaultValue` without a hash.
  * `marks` adds a filled / hollow "is set" dot per tab. Scrolls horizontally on phones. A 2–5 option segmented
  * switch in a toolbar is `TabButtons`.
@@ -128,22 +139,27 @@ function InMemoryTabs<K extends string>({
   );
 }
 
-// Its own component: the router hooks run only for route tabs, so value tabs need no router.
+// Its own component: the router hooks run only for route tabs, so value tabs read no location.
 function UrlTabs({ items, size = 'md', label, marks, className }: TabsGroupUrlProps) {
+  const { Link, isActive } = useRouterAdapter();
   return (
     <nav aria-label={label} className={cn(ROW, className)}>
-      {items.map((t) => (
-        <NavLink
-          key={t.to}
-          to={t.to}
-          end={t.end}
-          aria-disabled={t.disabled || undefined}
-          tabIndex={t.disabled ? -1 : undefined}
-          className={({ isActive }) => cn(tabClass(size, isActive), t.disabled && DISABLED_LINK)}
-        >
-          <TabLabel label={t.label} mark={marks?.[t.to]} />
-        </NavLink>
-      ))}
+      {items.map((t) => {
+        const href = linkHref(t);
+        const active = isActive(href, { end: t.end });
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? 'page' : undefined}
+            aria-disabled={t.disabled || undefined}
+            tabIndex={t.disabled ? -1 : undefined}
+            className={cn(tabClass(size, active), t.disabled && DISABLED_LINK)}
+          >
+            <TabLabel label={t.label} mark={marks?.[href]} />
+          </Link>
+        );
+      })}
     </nav>
   );
 }
@@ -157,14 +173,14 @@ function HashTabs<K extends string>({
   marks,
   className,
 }: TabsGroupHashProps<K>) {
-  const { pathname, search, hash } = useLocation();
+  const { Link, hash } = useRouterAdapter();
   const current = items.find((t) => `#${t.key}` === hash)?.key ?? defaultValue ?? items[0]?.key;
   return (
     <nav aria-label={label} className={cn(ROW, className)}>
       {items.map((t) => (
         <Link
           key={t.key}
-          to={{ pathname, search, hash: t.key }}
+          href={`#${t.key}`}
           aria-current={t.key === current ? 'location' : undefined}
           aria-disabled={t.disabled || undefined}
           tabIndex={t.disabled ? -1 : undefined}

@@ -9,7 +9,7 @@ Shared React UI component library — atoms, molecules, and a DataTable system, 
 Install the peer dependencies (only the ones for components you use are needed at runtime):
 
 ```bash
-pnpm add @open_design/ui @radix-ui/react-alert-dialog @radix-ui/react-collapsible @radix-ui/react-context-menu @radix-ui/react-dialog @radix-ui/react-dropdown-menu @radix-ui/react-label @radix-ui/react-separator @radix-ui/react-slot @radix-ui/react-switch @radix-ui/react-tabs @tanstack/react-table class-variance-authority clsx lucide-react react react-dom react-router-dom recharts tailwind-merge tw-animate-css
+pnpm add @open_design/ui @radix-ui/react-alert-dialog @radix-ui/react-collapsible @radix-ui/react-context-menu @radix-ui/react-dialog @radix-ui/react-dropdown-menu @radix-ui/react-label @radix-ui/react-separator @radix-ui/react-slot @radix-ui/react-switch @radix-ui/react-tabs @tanstack/react-table class-variance-authority clsx lucide-react react react-dom recharts tailwind-merge tw-animate-css
 ```
 
 Tailwind v4 app. In the CSS entry:
@@ -36,6 +36,24 @@ and every other border color in the library, and a bare `body { font-family }` r
 
 Re-theme by overriding the semantic tokens (`--background`, `--border`, `--ring`, `--vui-*`) after the import. The
 `--ds-*` scales are Geist primitives.
+
+## Routing
+
+Links, active states and navigation go through a router adapter, so the library imports no router. Wrap the app once:
+
+```tsx
+// react-router (inside the router, e.g. the root layout route element)
+import { ReactRouterAdapterProvider } from '@open_design/ui/react-router';
+<ReactRouterAdapterProvider><Outlet /></ReactRouterAdapterProvider>
+
+// Next.js app router (app/layout.tsx)
+import { NextAdapterProvider } from '@open_design/ui/next';
+<NextAdapterProvider>{children}</NextAdapterProvider>
+```
+
+`react-router-dom` and `next` are optional peers: install the one your adapter uses. Without a provider, links are
+plain `<a>` and the active state reads `window.location`. Another router: pass your own `RouterAdapter` to
+`RouterAdapterProvider` from `@open_design/ui`.
 
 ## DataTable
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterStory } from '../lib/RouterStory';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ShadcnDataTable } from '../../data-table/ShadcnDataTable';
 import { IdColumn } from '../../data-table/molecules/IdColumn';
@@ -88,9 +88,9 @@ const meta = {
   title: 'DataTable/ShadcnDataTable',
   decorators: [
     (Story) => (
-      <MemoryRouter>
+      <RouterStory>
         <Story />
-      </MemoryRouter>
+      </RouterStory>
     ),
   ],
 } satisfies Meta;
@@ -185,4 +185,9 @@ export const ExcelFeatures: Story = {
       rowClassName={(r) => (r.kind === 'transfer' ? 'text-ds-blue-900' : undefined)}
     />
   ),
+};
+
+export const Dark: Story = {
+  name: 'dark',
+  render: (args, ctx) => <div className="dark bg-background p-4 text-foreground">{EventsTable.render!(args, ctx)}</div>,
 };

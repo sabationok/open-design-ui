@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { RouterLink } from '../router/RouterAdapter';
 import { cn } from '../lib/utils';
 
 const BASE =
@@ -8,20 +8,25 @@ export function MonoChip({
   children,
   className,
   onClick,
+  href,
   to,
 }: {
   children: React.ReactNode;
   className?: string;
   onClick?: React.MouseEventHandler;
+  /** Makes the chip a link (through the router adapter). */
+  href?: string;
+  /** @deprecated Use `href`. Kept as an alias. */
   to?: string;
 }) {
-  const cls = cn(BASE, (onClick || to) && 'cursor-pointer hover:underline', className);
+  const target = href ?? to;
+  const cls = cn(BASE, (onClick || target) && 'cursor-pointer hover:underline', className);
 
-  if (to) {
+  if (target) {
     return (
-      <Link to={to} className={cls} onClick={onClick} style={{ whiteSpace: 'nowrap' }}>
+      <RouterLink href={target} className={cls} onClick={onClick} style={{ whiteSpace: 'nowrap' }}>
         {children}
-      </Link>
+      </RouterLink>
     );
   }
 

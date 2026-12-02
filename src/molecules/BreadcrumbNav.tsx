@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { BreadcrumbSep, MonoId } from '../atoms';
+import { RouterLink } from '../router/RouterAdapter';
+import { BreadcrumbSep } from '../atoms/BreadcrumbSep';
+import { MonoId } from '../atoms/MonoId';
 import { cn } from '../lib/utils';
 import { BackLink } from './BackLink';
 
@@ -25,14 +26,16 @@ export function BreadcrumbNav({ backLabel, onBack, id, actions }: BreadcrumbNavP
 
 export interface BreadcrumbItem {
   label: ReactNode;
-  /** A Link's `to`; without it the item is plain text. */
+  /** Link target; without it (and `to`) the item is plain text. */
+  href?: string;
+  /** @deprecated Use `href`. Kept as an alias. */
   to?: string;
-  /** Router state the link carries. */
+  /** Router state the link carries (react-router adapter only). */
   state?: unknown;
 }
 
 export interface BreadcrumbsProps {
-  /** Root → current page. The last item is the page itself (`aria-current="page"` when it has no `to`). */
+  /** Root → current page. The last item is the page itself (`aria-current="page"` when it has no link). */
   items: readonly BreadcrumbItem[];
   /** Accessible name of the <nav>. */
   label?: string;
@@ -48,6 +51,7 @@ export function Breadcrumbs({ items, label = 'Breadcrumbs', separator, className
       <ol className={cn('flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground [&_svg]:size-3.5')}>
         {items.map((item, i) => {
           const last = i === items.length - 1;
+          const target = item.href ?? item.to;
           return (
             <Fragment key={i}>
               {i > 0 && (
@@ -56,14 +60,14 @@ export function Breadcrumbs({ items, label = 'Breadcrumbs', separator, className
                 </li>
               )}
               <li className="min-w-0">
-                {item.to ? (
-                  <Link
-                    to={item.to}
+                {target ? (
+                  <RouterLink
+                    href={target}
                     state={item.state}
                     className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {item.label}
-                  </Link>
+                  </RouterLink>
                 ) : (
                   <span aria-current={last ? 'page' : undefined} className="text-foreground">
                     {item.label}
