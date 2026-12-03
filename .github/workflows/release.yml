@@ -123,7 +123,9 @@ jobs:
       - name: Pending changesets?
         id: pending
         run: |
-          pnpm changeset status --output=cs-status.json || true
+          # changesets compares against baseBranch "main"; the Actions checkout only has origin/main
+          git branch -f main origin/main
+          pnpm changeset status --output=cs-status.json
           n=$(node -p "try { require('./cs-status.json').releases.filter(r => r.type !== 'none').length } catch { 0 }")
           rm -f cs-status.json
           echo "Pending releases: $n"
