@@ -19,14 +19,16 @@ export interface NavTabsProps {
   /** Accessible name of the <nav>. */
   label?: string;
   size?: TabsGroupUrlProps['size'];
-  /** Per tab `to`: a filled / hollow "is set" dot. */
+  /** Per tab `href`: a filled / hollow "is set" dot. */
   marks?: TabsGroupUrlProps['marks'];
+  /** The tabs' link component; wins over `RouterAdapterProvider`'s `linkAs`. */
+  linkAs?: TabsGroupUrlProps['linkAs'];
   className?: string;
 }
 
-// Route-driven underlined tabs (each tab is a NavLink): the `navType: 'url'` preset of `TabsGroup`, padded to the
+// Route-driven underlined tabs (each tab is the app's link): the `navType: 'url'` preset of `TabsGroup`, padded to the
 // page gutter. Scrolls horizontally on phones.
-export function NavTabs({ items, label = 'Tabs', size, marks, className }: NavTabsProps) {
+export function NavTabs({ items, label = 'Tabs', size, marks, linkAs, className }: NavTabsProps) {
   return (
     <TabsGroup
       navType="url"
@@ -34,6 +36,7 @@ export function NavTabs({ items, label = 'Tabs', size, marks, className }: NavTa
       label={label}
       size={size}
       marks={marks}
+      linkAs={linkAs}
       className={cn('px-2 sm:px-4', className)}
     />
   );

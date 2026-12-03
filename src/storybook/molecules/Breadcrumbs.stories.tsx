@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { RouterStory } from '../lib/RouterStory';
+import { MemoryRouterStory } from '../lib/MemoryRouterStory';
 import { ChevronRight } from 'lucide-react';
 import { Breadcrumbs } from '../../molecules/BreadcrumbNav';
 
@@ -18,28 +18,28 @@ const ITEMS = [
 
 export const Default: Story = {
   render: () => (
-    <RouterStory>
+    <MemoryRouterStory>
       <Breadcrumbs items={ITEMS} />
-    </RouterStory>
+    </MemoryRouterStory>
   ),
 };
 
 export const ChevronSeparator: Story = {
   name: 'custom separator',
   render: () => (
-    <RouterStory>
+    <MemoryRouterStory>
       <Breadcrumbs items={ITEMS} separator={<ChevronRight />} />
-    </RouterStory>
+    </MemoryRouterStory>
   ),
 };
 
 export const Dark: Story = {
   name: 'dark',
   render: () => (
-    <RouterStory>
+    <MemoryRouterStory>
       <div className="dark bg-background p-4">
         <Breadcrumbs items={ITEMS} />
       </div>
-    </RouterStory>
+    </MemoryRouterStory>
   ),
 };

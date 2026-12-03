@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
-import { useRouterAdapter } from '../router/RouterAdapter';
+import { RouterLink, useRouterAdapter, type LinkComponent } from '../router/RouterAdapter';
 import { cn } from '../lib/utils';
 import type { ComponentSize } from '../lib/componentSize';
 import { Dot } from './Dot';
@@ -18,8 +18,10 @@ export interface TabsGroupItem<K extends string> {
 
 interface TabsGroupLinkBase {
   label: ReactNode;
-  /** Match the path exactly (react-router `end`). */
+  /** Match the path exactly (NavLink `end`). */
   end?: boolean;
+  /** Forces the active state; without it the lib compares `href` with the current pathname. */
+  active?: boolean;
   disabled?: boolean;
 }
 
@@ -45,6 +47,11 @@ interface TabsGroupCommon {
   className?: string;
 }
 
+interface TabsGroupLinkCommon extends TabsGroupCommon {
+  /** The tabs' link component; wins over `RouterAdapterProvider`'s `linkAs`. */
+  linkAs?: LinkComponent;
+}
+
 export interface TabsGroupInMemoryProps<K extends string> extends TabsGroupCommon {
   navType?: 'inmemory';
   items: readonly TabsGroupItem<K>[];
@@ -52,12 +59,12 @@ export interface TabsGroupInMemoryProps<K extends string> extends TabsGroupCommo
   onChange: (key: K) => void;
 }
 
-export interface TabsGroupUrlProps extends TabsGroupCommon {
+export interface TabsGroupUrlProps extends TabsGroupLinkCommon {
   navType: 'url';
   items: readonly TabsGroupLink[];
 }
 
-export interface TabsGroupHashProps<K extends string> extends TabsGroupCommon {
+export interface TabsGroupHashProps<K extends string> extends TabsGroupLinkCommon {
   navType: 'hash';
   items: readonly TabsGroupItem<K>[];
   /** The tab while the location has no (known) hash; none: the first. */
@@ -140,16 +147,17 @@ function InMemoryTabs<K extends string>({
 }
 
 // Its own component: the router hooks run only for route tabs, so value tabs read no location.
-function UrlTabs({ items, size = 'md', label, marks, className }: TabsGroupUrlProps) {
-  const { Link, isActive } = useRouterAdapter();
+function UrlTabs({ items, size = 'md', label, marks, linkAs, className }: TabsGroupUrlProps) {
+  const { isActive } = useRouterAdapter();
   return (
     <nav aria-label={label} className={cn(ROW, className)}>
       {items.map((t) => {
         const href = linkHref(t);
-        const active = isActive(href, { end: t.end });
+        const active = t.active ?? isActive(href, { end: t.end });
         return (
-          <Link
+          <RouterLink
             key={href}
+            as={linkAs}
             href={href}
             aria-current={active ? 'page' : undefined}
             aria-disabled={t.disabled || undefined}
@@ -157,7 +165,7 @@ function UrlTabs({ items, size = 'md', label, marks, className }: TabsGroupUrlPr
             className={cn(tabClass(size, active), t.disabled && DISABLED_LINK)}
           >
             <TabLabel label={t.label} mark={marks?.[href]} />
-          </Link>
+          </RouterLink>
         );
       })}
     </nav>
@@ -171,15 +179,17 @@ function HashTabs<K extends string>({
   size = 'md',
   label,
   marks,
+  linkAs,
   className,
 }: TabsGroupHashProps<K>) {
-  const { Link, hash } = useRouterAdapter();
+  const { hash } = useRouterAdapter();
   const current = items.find((t) => `#${t.key}` === hash)?.key ?? defaultValue ?? items[0]?.key;
   return (
     <nav aria-label={label} className={cn(ROW, className)}>
       {items.map((t) => (
-        <Link
+        <RouterLink
           key={t.key}
+          as={linkAs}
           href={`#${t.key}`}
           aria-current={t.key === current ? 'location' : undefined}
           aria-disabled={t.disabled || undefined}
@@ -187,7 +197,7 @@ function HashTabs<K extends string>({
           className={cn(tabClass(size, t.key === current), t.disabled && DISABLED_LINK)}
         >
           <TabLabel label={t.label} mark={marks?.[t.key]} />
-        </Link>
+        </RouterLink>
       ))}
     </nav>
   );

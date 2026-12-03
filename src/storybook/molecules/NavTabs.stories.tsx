@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Route, Routes } from 'react-router-dom';
-import { RouterStory } from '../lib/RouterStory';
+import { MemoryRouterStory, RouteContent } from '../lib/MemoryRouterStory';
 import { Home, Wallet, Lock } from 'lucide-react';
 import { NavTabs } from '../../molecules/TabBar';
 import { SidebarNavLink } from '../../molecules/SidebarNavLink';
@@ -15,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 export const RouteTabs: Story = {
   name: 'NavTabs (route-driven)',
   render: () => (
-    <RouterStory initialEntries={['/wallet/1/transactions']}>
+    <MemoryRouterStory initialPath="/wallet/1/transactions">
       <div className="w-full max-w-xl">
         <NavTabs
           label="Wallet sections"
@@ -26,18 +25,16 @@ export const RouteTabs: Story = {
             { href: '/wallet/1/settings', label: 'Settings' },
           ]}
         />
-        <Routes>
-          <Route path="*" element={<p className="p-4 text-sm text-muted-foreground">Tab content</p>} />
-        </Routes>
+        <RouteContent />
       </div>
-    </RouterStory>
+    </MemoryRouterStory>
   ),
 };
 
 export const SidebarLinks: Story = {
   name: 'SidebarNavLink / NavItem (icon optional, disabled)',
   render: () => (
-    <RouterStory initialEntries={['/']}>
+    <MemoryRouterStory initialPath="/">
       <nav aria-label="Main" className="flex w-60 flex-col gap-0.5">
         <SidebarNavLink href="/" end icon={Home}>Overview</SidebarNavLink>
         <SidebarNavLink href="/wallets" icon={Wallet}>
@@ -46,7 +43,7 @@ export const SidebarLinks: Story = {
         <SidebarNavLink href="/no-icon">No icon</SidebarNavLink>
         <SidebarNavLink href="/locked" icon={Lock} disabled>Disabled</SidebarNavLink>
       </nav>
-    </RouterStory>
+    </MemoryRouterStory>
   ),
 };
 

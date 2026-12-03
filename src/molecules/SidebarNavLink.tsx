@@ -1,5 +1,5 @@
 import type { ElementType, ReactNode } from 'react';
-import { useRouterAdapter } from '../router/RouterAdapter';
+import { RouterLink, useRouterAdapter, type LinkComponent } from '../router/RouterAdapter';
 import { cn } from '../lib/utils';
 
 export type SidebarNavLinkProps = {
@@ -7,8 +7,12 @@ export type SidebarNavLinkProps = {
   href?: string;
   /** @deprecated Use `href`. Kept as an alias. */
   to?: string;
-  /** Active on this exact path only (react-router `end`). */
+  /** Active on this exact path only (NavLink `end`). */
   end?: boolean;
+  /** Forces the active state; without it the lib compares `href` with the current pathname. */
+  active?: boolean;
+  /** This link's component; wins over `RouterAdapterProvider`'s `linkAs`. */
+  as?: LinkComponent;
   /** Optional leading icon (any component taking `className`). */
   icon?: ElementType;
   disabled?: boolean;
@@ -20,8 +24,8 @@ export type SidebarNavLinkProps = {
 const BASE = 'flex min-h-8 items-center gap-2.5 rounded-md px-2.5 py-[7px] text-sm';
 
 // Sidebar link: gray pill when active, no accent colour (Geist navigation).
-export function SidebarNavLink({ href, to, end, icon: Icon, disabled, children, className }: SidebarNavLinkProps) {
-  const { Link, isActive } = useRouterAdapter();
+export function SidebarNavLink({ href, to, end, active: activeProp, as, icon: Icon, disabled, children, className }: SidebarNavLinkProps) {
+  const { isActive } = useRouterAdapter();
   const target = href ?? to ?? '';
   const content = (
     <>
@@ -29,7 +33,7 @@ export function SidebarNavLink({ href, to, end, icon: Icon, disabled, children, 
       <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
     </>
   );
-  const active = isActive(target, { end });
+  const active = activeProp ?? isActive(target, { end });
   if (disabled) {
     return (
       <span aria-disabled="true" className={cn(BASE, 'cursor-not-allowed select-none text-ds-gray-700', className)}>
@@ -38,7 +42,8 @@ export function SidebarNavLink({ href, to, end, icon: Icon, disabled, children, 
     );
   }
   return (
-    <Link
+    <RouterLink
+      as={as}
       href={target}
       aria-current={active ? 'page' : undefined}
       className={cn(
@@ -51,7 +56,7 @@ export function SidebarNavLink({ href, to, end, icon: Icon, disabled, children, 
       )}
     >
       {content}
-    </Link>
+    </RouterLink>
   );
 }
 

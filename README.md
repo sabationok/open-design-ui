@@ -39,21 +39,66 @@ Re-theme by overriding the semantic tokens (`--background`, `--border`, `--ring`
 
 ## Routing
 
-Links, active states and navigation go through a router adapter, so the library imports no router. Wrap the app once:
+The library imports no router. Links, active states and navigation read plain values the app hands to
+`RouterAdapterProvider` (from `@open_design/ui`):
+
+| Prop | Type | Without it |
+|---|---|---|
+| `linkAs` | `ComponentType<RouterLinkProps> \| 'a'` — the app's link; gets `href` (relative ones already resolved) and anchor props, plus `replace` / `state` when set | plain `<a>` (full page load) |
+| `pathname` | `string` | `window.location.pathname` |
+| `hash` | `string` | `window.location.hash` (synced on `hashchange` / `popstate`) |
+| `navigate` | `(href, opts?: { replace?: boolean }) => void` | `window.location.assign` / `replace` |
+
+Active state (`end`, NavLink rule) is computed by the library from `pathname`. Relative hrefs resolve against
+`pathname` with URL rules (`rules` from `/wallets/1` is `/wallets/rules`; prefer absolute hrefs). A bare `#hash` link
+stays a plain `<a>`. Only `http:`, `https:`, `mailto:` and `tel:` hrefs are rendered or navigated to: a `javascript:` /
+`data:` / `vbscript:` href becomes an inert `<a>` without `href` (and `navigate` ignores it). Every link component also takes its own link (`as` on `SidebarNavLink`, `IconLink`, `MonoChip`;
+`linkAs` on `ListRow`, `Breadcrumbs`, `TabsGroup` / `NavTabs`, `LinkColumn`), which wins over the provider's, and an
+explicit `active` where it has an active state. Copy one of these into your app:
 
 ```tsx
-// react-router (inside the router, e.g. the root layout route element)
-import { ReactRouterAdapterProvider } from '@open_design/ui/react-router';
-<ReactRouterAdapterProvider><Outlet /></ReactRouterAdapterProvider>
+// react-router: the root layout route element, inside the router
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { RouterAdapterProvider, type RouterLinkProps } from '@open_design/ui';
 
-// Next.js app router (app/layout.tsx)
-import { NextAdapterProvider } from '@open_design/ui/next';
-<NextAdapterProvider>{children}</NextAdapterProvider>
+const AppLink = ({ href, ...rest }: RouterLinkProps) => <Link to={href} {...rest} />;
+
+export function RootLayout() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  return (
+    <RouterAdapterProvider linkAs={AppLink} pathname={pathname} navigate={(href, opts) => navigate(href, opts)}>
+      <Outlet />
+    </RouterAdapterProvider>
+  );
+}
 ```
 
-`react-router-dom` and `next` are optional peers: install the one your adapter uses. Without a provider, links are
-plain `<a>` and the active state reads `window.location`. Another router: pass your own `RouterAdapter` to
-`RouterAdapterProvider` from `@open_design/ui`.
+```tsx
+// Next.js app router: a client component rendered in app/layout.tsx around {children}
+'use client';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { RouterAdapterProvider } from '@open_design/ui';
+
+export function UiRouter({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  return (
+    <RouterAdapterProvider
+      linkAs={Link}
+      pathname={usePathname()}
+      navigate={(href, opts) => (opts?.replace ? router.replace(href) : router.push(href))}
+    >
+      {children}
+    </RouterAdapterProvider>
+  );
+}
+```
+
+Keep `AppLink` at module level (a new component per render remounts every link). `Link` is enough for react-router:
+the library sets `aria-current` itself, so `NavLink` adds nothing. No provider at all is valid too: links are plain
+anchors and the active state follows `window.location`. Components use `useRouterAdapter()` (`Link`, `pathname`,
+`hash`, `navigate`, `isActive`) and `RouterLink` from `@open_design/ui` for their own links.
 
 ## DataTable
 

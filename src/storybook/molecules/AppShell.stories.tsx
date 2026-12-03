@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { RouterStory } from '../lib/RouterStory';
+import { MemoryRouterStory } from '../lib/MemoryRouterStory';
 import { Home, Settings, Wallet } from 'lucide-react';
 import { AppShell } from '../../molecules/AppShell';
 import { SidebarNavLink } from '../../molecules/SidebarNavLink';
@@ -26,7 +26,7 @@ const Sidebar = () => (
 export const Default: Story = {
   name: 'AppShell (resize below md for the drawer)',
   render: () => (
-    <RouterStory>
+    <MemoryRouterStory>
       <AppShell sidebar={<Sidebar />} brand="Fintrack">
         <Page title="Overview" description="Last 30 days">
           <Section title="Accounts" framed>
@@ -35,7 +35,7 @@ export const Default: Story = {
           </Section>
         </Page>
       </AppShell>
-    </RouterStory>
+    </MemoryRouterStory>
   ),
 };
 
