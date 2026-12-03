@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { MonoChip } from '../../atoms';
+import { RouterLink } from '../../router/RouterAdapter';
+import { MonoChip } from '../../atoms/MonoChip';
 import type { DataTableColumn, RowDataBase } from '../DataTable';
 
 export type LinkColumnVariant = 'chip' | 'text';
@@ -33,18 +33,18 @@ export function LinkColumn<D extends RowDataBase = RowDataBase>({
 
       if (variant === 'text') {
         return (
-          <Link
-            to={to}
+          <RouterLink
+            href={to}
             onClick={(e) => e.stopPropagation()}
             className="text-[12px] text-ds-blue-900 hover:underline"
           >
             {content}
-          </Link>
+          </RouterLink>
         );
       }
 
       return (
-        <MonoChip to={to} onClick={(e) => e.stopPropagation()}>
+        <MonoChip href={to} onClick={(e) => e.stopPropagation()}>
           {content}
         </MonoChip>
       );

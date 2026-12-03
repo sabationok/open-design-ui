@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import { createContext, type ReactNode, useContext, useState } from 'react';
+import { createContext, type ReactNode, useContext, useRef, useState } from 'react';
 import {
   Dialog,
   DialogBody,
@@ -103,8 +103,10 @@ function ConfirmDialogContent() {
   const { options } = request;
   const [typedText, setTypedText] = useState('');
 
-  const requiresTypedConfirmation = options.variant === 'destructive' && !!options.confirmText;
-  const confirmDisabled = requiresTypedConfirmation && typedText !== options.confirmText;
+  const requiresTypedConfirmation = options.variant === 'destructive' && !!options.confirmText?.trim();
+  // Compared trimmed: a stray space from copy-paste must not block the action.
+  const confirmDisabled = requiresTypedConfirmation && typedText.trim() !== options.confirmText?.trim();
+  const settled = useRef(false);
 
   const onCancel = () => {
     request.resolve(false);
@@ -112,6 +114,8 @@ function ConfirmDialogContent() {
   };
 
   const onConfirm = () => {
+    if (confirmDisabled || settled.current) return;
+    settled.current = true;
     request.resolve(true);
     close();
   };
@@ -126,7 +130,17 @@ function ConfirmDialogContent() {
         <DialogBody>
           <div className="flex flex-col gap-1.5">
             <Label>Type &quot;{options.confirmText}&quot; to confirm</Label>
-            <Input value={typedText} onChange={(e) => setTypedText(e.target.value)} />
+            <Input
+              value={typedText}
+              autoFocus
+              onChange={(e) => setTypedText(e.target.value)}
+              // Enter confirms once the text matches; a repeat Enter does nothing.
+              onKeyDown={(e) => {
+                if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
+                e.preventDefault();
+                onConfirm();
+              }}
+            />
           </div>
         </DialogBody>
       ) : null}

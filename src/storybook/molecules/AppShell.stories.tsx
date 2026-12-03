@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterStory } from '../lib/RouterStory';
 import { Home, Settings, Wallet } from 'lucide-react';
 import { AppShell } from '../../molecules/AppShell';
 import { SidebarNavLink } from '../../molecules/SidebarNavLink';
@@ -17,16 +17,16 @@ type Story = StoryObj<typeof meta>;
 const Sidebar = () => (
   <nav aria-label="Main" className="flex flex-col gap-0.5 p-3">
     <div className="mb-3 px-2.5 text-sm font-semibold text-foreground">Fintrack</div>
-    <SidebarNavLink to="/" end icon={Home}>Overview</SidebarNavLink>
-    <SidebarNavLink to="/wallets" icon={Wallet}>Wallets</SidebarNavLink>
-    <SidebarNavLink to="/settings" icon={Settings}>Settings</SidebarNavLink>
+    <SidebarNavLink href="/" end icon={Home}>Overview</SidebarNavLink>
+    <SidebarNavLink href="/wallets" icon={Wallet}>Wallets</SidebarNavLink>
+    <SidebarNavLink href="/settings" icon={Settings}>Settings</SidebarNavLink>
   </nav>
 );
 
 export const Default: Story = {
   name: 'AppShell (resize below md for the drawer)',
   render: () => (
-    <MemoryRouter>
+    <RouterStory>
       <AppShell sidebar={<Sidebar />} brand="Fintrack">
         <Page title="Overview" description="Last 30 days">
           <Section title="Accounts" framed>
@@ -35,6 +35,11 @@ export const Default: Story = {
           </Section>
         </Page>
       </AppShell>
-    </MemoryRouter>
+    </RouterStory>
   ),
+};
+
+export const Dark: Story = {
+  name: 'dark',
+  render: (args, ctx) => <div className="dark bg-background p-4 text-foreground h-[480px]">{Default.render!(args, ctx)}</div>,
 };

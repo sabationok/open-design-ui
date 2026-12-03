@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterStory } from '../lib/RouterStory';
 import { Bell, Search, Settings } from 'lucide-react';
 import { IconLink } from '../../atoms/IconLink';
 
@@ -12,41 +12,41 @@ type Story = StoryObj<typeof meta>;
 
 const Bar = () => (
   <div className="flex items-center gap-1">
-    <IconLink to="/search" label="Search" icon={Search} />
-    <IconLink to="/notifications" label="Notifications" icon={Bell} />
-    <IconLink to="/settings" label="Settings" icon={Settings} />
+    <IconLink href="/search" label="Search" icon={Search} />
+    <IconLink href="/notifications" label="Notifications" icon={Bell} />
+    <IconLink href="/settings" label="Settings" icon={Settings} />
   </div>
 );
 
 export const TopBar: Story = {
   name: 'top bar (settings route open)',
   render: () => (
-    <MemoryRouter initialEntries={['/settings']}>
+    <RouterStory initialEntries={['/settings']}>
       <Bar />
-    </MemoryRouter>
+    </RouterStory>
   ),
 };
 
 export const Sizes: Story = {
   name: 'sizes (xs / sm / md)',
   render: () => (
-    <MemoryRouter initialEntries={['/']}>
+    <RouterStory initialEntries={['/']}>
       <div className="flex items-center gap-2">
-        <IconLink size="xs" to="/a" label="Settings" icon={Settings} />
-        <IconLink size="sm" to="/b" label="Settings" icon={Settings} />
-        <IconLink size="md" to="/c" label="Settings" icon={Settings} />
+        <IconLink size="xs" href="/a" label="Settings" icon={Settings} />
+        <IconLink size="sm" href="/b" label="Settings" icon={Settings} />
+        <IconLink size="md" href="/c" label="Settings" icon={Settings} />
       </div>
-    </MemoryRouter>
+    </RouterStory>
   ),
 };
 
 export const Dark: Story = {
   name: 'dark',
   render: () => (
-    <MemoryRouter initialEntries={['/settings']}>
+    <RouterStory initialEntries={['/settings']}>
       <div className="dark bg-background p-4">
         <Bar />
       </div>
-    </MemoryRouter>
+    </RouterStory>
   ),
 };
