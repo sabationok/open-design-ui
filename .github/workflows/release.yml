@@ -1,6 +1,6 @@
 name: Release
 
-# Two npm channels, published with npm trusted publishing (OIDC): no npm token exists anywhere.
+# Two npm channels. Auth: NPM_TOKEN from the environment `npm` while it exists, otherwise npm trusted publishing (OIDC).
 #   main → dist-tag `latest`: changesets opens "Version Packages"; merging it bumps the version, and the next
 #          push publishes that version if npm does not have it yet.
 #   dev  → dist-tag `dev`: pending changesets are published as snapshot prereleases (0.3.1-dev.<datetime>);
@@ -74,7 +74,20 @@ jobs:
         if: steps.check.outputs.publish == 'true'
         run: pnpm build
 
-      - name: Publish latest (OIDC, provenance)
+      # Token while the environment holds NPM_TOKEN; once it is removed, npm uses trusted publishing (OIDC).
+      - name: npm auth
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          if [ -n "$NODE_AUTH_TOKEN" ]; then
+            echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
+            echo "Publishing with NPM_TOKEN"
+          else
+            echo "No NPM_TOKEN: publishing with trusted publishing (OIDC)"
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish latest (provenance)
         if: steps.check.outputs.publish == 'true'
         run: npm publish --access public --provenance --ignore-scripts
 
@@ -127,6 +140,19 @@ jobs:
       - run: npm install -g npm@latest
         if: steps.pending.outputs.yes == 'true'
 
-      - name: Publish to the dev dist-tag (OIDC, provenance)
+      # Token while the environment holds NPM_TOKEN; once it is removed, npm uses trusted publishing (OIDC).
+      - name: npm auth
+        if: steps.pending.outputs.yes == 'true'
+        run: |
+          if [ -n "$NODE_AUTH_TOKEN" ]; then
+            echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
+            echo "Publishing with NPM_TOKEN"
+          else
+            echo "No NPM_TOKEN: publishing with trusted publishing (OIDC)"
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish to the dev dist-tag (provenance)
         if: steps.pending.outputs.yes == 'true'
         run: npm publish --access public --provenance --tag dev --ignore-scripts
