@@ -51,7 +51,8 @@ The library imports no router. Links, active states and navigation read plain va
 
 Active state (`end`, NavLink rule) is computed by the library from `pathname`. Relative hrefs resolve against
 `pathname` with URL rules (`rules` from `/wallets/1` is `/wallets/rules`; prefer absolute hrefs). A bare `#hash` link
-stays a plain `<a>`. Every link component also takes its own link (`as` on `SidebarNavLink`, `IconLink`, `MonoChip`;
+stays a plain `<a>`. Only `http:`, `https:`, `mailto:` and `tel:` hrefs are rendered or navigated to: a `javascript:` /
+`data:` / `vbscript:` href becomes an inert `<a>` without `href` (and `navigate` ignores it). Every link component also takes its own link (`as` on `SidebarNavLink`, `IconLink`, `MonoChip`;
 `linkAs` on `ListRow`, `Breadcrumbs`, `TabsGroup` / `NavTabs`, `LinkColumn`), which wins over the provider's, and an
 explicit `active` where it has an active state. Copy one of these into your app:
 

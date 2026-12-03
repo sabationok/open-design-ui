@@ -2,6 +2,7 @@ export {
   RouterAdapterProvider,
   RouterLink,
   isExternalHref,
+  isSafeHref,
   matchPathname,
   resolveHref,
   resolvePathnameByUrl,

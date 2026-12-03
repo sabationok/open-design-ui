@@ -112,6 +112,29 @@ function FallbackLink({ href, replace, state: _state, onClick, ...rest }: Router
 
 // ── hrefs ─────────────────────────────────────────────────────────────────────
 
+const SAFE_PROTOCOLS = new Set(['http:', 'https:', 'mailto:', 'tel:']);
+
+/**
+ * True when `href` resolves (against the current page) to `http:`, `https:`, `mailto:` or `tel:`. Relative paths and
+ * `#hash` resolve to the page's own protocol. `javascript:`, `data:`, `vbscript:` and anything unparsable are unsafe.
+ */
+export function isSafeHref(href: string): boolean {
+  const base = typeof window === 'undefined' ? 'http://router.local/' : window.location.href;
+  try {
+    return SAFE_PROTOCOLS.has(new URL(href, base).protocol);
+  } catch {
+    return false;
+  }
+}
+
+// Bundlers replace `process.env.NODE_ENV`; declared here so the lib needs no Node types.
+declare const process: { env: { NODE_ENV?: string } } | undefined;
+
+function warnUnsafe(what: string, href: string) {
+  if (typeof process !== 'undefined' && process.env.NODE_ENV === 'production') return;
+  console.warn(`[@open_design/ui] ${what}: blocked unsafe href ${JSON.stringify(href)} (allowed: http, https, mailto, tel).`);
+}
+
 const EXTERNAL = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
 
 /** A full URL (`https:`, `mailto:`, `//host`): never resolved, never active. */
@@ -193,6 +216,11 @@ export function RouterLink({ as, href, replace, state, ...rest }: RouterLinkComp
   const { linkAs, pathname } = useContext(RouterAdapterContext);
   const fromWindow = useWindowPathname();
   const target = resolveHref(href, pathname ?? fromWindow);
+  // A `javascript:` / `data:` href from data never reaches the DOM or the app's link: an inert anchor instead.
+  if (!isSafeHref(target)) {
+    warnUnsafe('RouterLink', href);
+    return <a {...rest} />;
+  }
   const Link = as ?? (href.startsWith('#') ? undefined : linkAs);
   if (!Link) return <FallbackLink href={target} replace={replace} {...rest} />;
   if (Link === 'a') return <a href={target} {...rest} />;
@@ -212,6 +240,7 @@ export function useRouterAdapter(): RouterApi {
   const navigate = useCallback<NavigateFn>(
     (href, options) => {
       const target = resolveHref(href, pathname);
+      if (!isSafeHref(target)) return warnUnsafe('navigate', href);
       if (appNavigate && !isExternalHref(href)) return appNavigate(target, options);
       if (options?.replace) window.location.replace(target);
       else window.location.assign(target);
