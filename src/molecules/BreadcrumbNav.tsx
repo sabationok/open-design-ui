@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { RouterLink } from '../router/RouterAdapter';
+import { RouterLink, type LinkComponent } from '../router/RouterAdapter';
 import { BreadcrumbSep } from '../atoms/BreadcrumbSep';
 import { MonoId } from '../atoms/MonoId';
 import { cn } from '../lib/utils';
@@ -30,7 +30,7 @@ export interface BreadcrumbItem {
   href?: string;
   /** @deprecated Use `href`. Kept as an alias. */
   to?: string;
-  /** Router state the link carries (react-router adapter only). */
+  /** Router state, passed to the app's link as `state` (react-router's `Link` uses it). */
   state?: unknown;
 }
 
@@ -41,11 +41,13 @@ export interface BreadcrumbsProps {
   label?: string;
   /** Between items. Defaults to `BreadcrumbSep` ("/"). */
   separator?: ReactNode;
+  /** The items' link component; wins over `RouterAdapterProvider`'s `linkAs`. */
+  linkAs?: LinkComponent;
   className?: string;
 }
 
 // The path to a nested page: each level a link, the last one plain text. One level back only: `BackLink`.
-export function Breadcrumbs({ items, label = 'Breadcrumbs', separator, className }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, label = 'Breadcrumbs', separator, linkAs, className }: BreadcrumbsProps) {
   return (
     <nav aria-label={label} className={className}>
       <ol className={cn('flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground [&_svg]:size-3.5')}>
@@ -62,6 +64,7 @@ export function Breadcrumbs({ items, label = 'Breadcrumbs', separator, className
               <li className="min-w-0">
                 {target ? (
                   <RouterLink
+                    as={linkAs}
                     href={target}
                     state={item.state}
                     className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

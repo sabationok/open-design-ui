@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Route, Routes } from 'react-router-dom';
-import { RouterStory } from '../lib/RouterStory';
+import { MemoryRouterStory, RouteContent } from '../lib/MemoryRouterStory';
 import { TabsGroup } from '../../atoms/TabsGroup';
 import type { ComponentSize } from '../../lib/componentSize';
 
@@ -68,7 +67,7 @@ export const Marked: Story = {
 export const Url: Story = {
   name: 'url (route tabs, NavTabs preset)',
   render: () => (
-    <RouterStory initialEntries={['/wallet/1/transactions']}>
+    <MemoryRouterStory initialPath="/wallet/1/transactions">
       <div className="w-full max-w-xl">
         <TabsGroup
           navType="url"
@@ -79,20 +78,18 @@ export const Url: Story = {
             { href: '/wallet/1/rules', label: 'Rules' },
           ]}
         />
-        <Routes>
-          <Route path="*" element={<p className="p-4 text-sm text-muted-foreground">Tab content</p>} />
-        </Routes>
+        <RouteContent />
       </div>
-    </RouterStory>
+    </MemoryRouterStory>
   ),
 };
 
 export const Hash: Story = {
+  // Hash tabs are plain `#key` anchors: the browser keeps path and query, the lib reads `window.location.hash`.
   name: 'hash (#key links on one page)',
   render: () => (
-    <RouterStory initialEntries={['/settings?x=1#billing']}>
-      <div className="w-full max-w-xl">
-        <TabsGroup
+    <div className="w-full max-w-xl">
+      <TabsGroup
           navType="hash"
           label="Settings"
           items={[
@@ -100,9 +97,9 @@ export const Hash: Story = {
             { key: 'billing', label: 'Billing' },
             { key: 'members', label: 'Members' },
           ]}
+          defaultValue="general"
         />
-      </div>
-    </RouterStory>
+    </div>
   ),
 };
 

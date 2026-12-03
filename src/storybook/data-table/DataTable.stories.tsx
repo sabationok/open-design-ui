@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RouterStory } from '../lib/RouterStory';
+import { MemoryRouterStory } from '../lib/MemoryRouterStory';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ShadcnDataTable } from '../../data-table/ShadcnDataTable';
 import { IdColumn } from '../../data-table/molecules/IdColumn';
@@ -88,9 +88,9 @@ const meta = {
   title: 'DataTable/ShadcnDataTable',
   decorators: [
     (Story) => (
-      <RouterStory>
+      <MemoryRouterStory>
         <Story />
-      </RouterStory>
+      </MemoryRouterStory>
     ),
   ],
 } satisfies Meta;

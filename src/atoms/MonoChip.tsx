@@ -1,4 +1,4 @@
-import { RouterLink } from '../router/RouterAdapter';
+import { RouterLink, type LinkComponent } from '../router/RouterAdapter';
 import { cn } from '../lib/utils';
 
 const BASE =
@@ -10,21 +10,24 @@ export function MonoChip({
   onClick,
   href,
   to,
+  as,
 }: {
   children: React.ReactNode;
   className?: string;
   onClick?: React.MouseEventHandler;
-  /** Makes the chip a link (through the router adapter). */
+  /** Makes the chip a link (the app's link from `RouterAdapterProvider`). */
   href?: string;
   /** @deprecated Use `href`. Kept as an alias. */
   to?: string;
+  /** The link's component when `href` is set; wins over `RouterAdapterProvider`'s `linkAs`. */
+  as?: LinkComponent;
 }) {
   const target = href ?? to;
   const cls = cn(BASE, (onClick || target) && 'cursor-pointer hover:underline', className);
 
   if (target) {
     return (
-      <RouterLink href={target} className={cls} onClick={onClick} style={{ whiteSpace: 'nowrap' }}>
+      <RouterLink as={as} href={target} className={cls} onClick={onClick} style={{ whiteSpace: 'nowrap' }}>
         {children}
       </RouterLink>
     );

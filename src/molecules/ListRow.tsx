@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from 'react';
-import { RouterLink } from '../router/RouterAdapter';
+import { RouterLink, type LinkComponent } from '../router/RouterAdapter';
 import { cn } from '../lib/utils';
 import { IconTile } from '../atoms/IconTile';
 
@@ -13,10 +13,12 @@ export interface ListRowProps {
   trailing?: ReactNode;
   /** Controls that stay independently clickable above the row's hit area. */
   actions?: ReactNode;
-  /** Makes the whole row a link (through the router adapter). */
+  /** Makes the whole row a link (the app's link from `RouterAdapterProvider`). */
   href?: string;
   /** @deprecated Use `href`. Kept as an alias. */
   to?: string;
+  /** The row link's component; wins over `RouterAdapterProvider`'s `linkAs`. */
+  linkAs?: LinkComponent;
   /** Makes the whole row a button (ignored when `href` is set). */
   onClick?: () => void;
   className?: string;
@@ -24,7 +26,7 @@ export interface ListRowProps {
 
 // Generic row for entity lists: icon · title/subtitle · trailing · actions.
 // `href` or `onClick` makes the whole row a target via a stretched pseudo-element on the title.
-export function ListRow({ icon, leading, title, subtitle, trailing, actions, href, to, onClick, className }: ListRowProps) {
+export function ListRow({ icon, leading, title, subtitle, trailing, actions, href, to, linkAs, onClick, className }: ListRowProps) {
   const target = href ?? to;
   const interactive = !!(target || onClick);
   const hit = 'outline-none after:absolute after:inset-0 focus-visible:underline';
@@ -40,7 +42,7 @@ export function ListRow({ icon, leading, title, subtitle, trailing, actions, hre
       {leading ?? (icon && <IconTile icon={icon} className="shrink-0" />)}
       <div className="flex min-w-0 flex-1 flex-col">
         {target ? (
-          <RouterLink href={target} className={cn('flex min-w-0', hit)}>
+          <RouterLink as={linkAs} href={target} className={cn('flex min-w-0', hit)}>
             {titleEl}
           </RouterLink>
         ) : onClick ? (

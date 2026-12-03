@@ -1,5 +1,5 @@
 import type { ElementType } from 'react';
-import { useRouterAdapter } from '../router/RouterAdapter';
+import { RouterLink, useRouterAdapter, type LinkComponent } from '../router/RouterAdapter';
 import { cn } from '../lib/utils';
 import { CONTROL_SQUARE, type ComponentSize } from '../lib/componentSize';
 
@@ -12,8 +12,12 @@ export interface IconLinkProps {
   label: string;
   /** Any icon component taking `className` (lucide). */
   icon: ElementType;
-  /** Mark it only on this exact path (react-router `end`). */
+  /** Mark it only on this exact path (NavLink `end`). */
   end?: boolean;
+  /** Forces the active state; without it the lib compares `href` with the current pathname. */
+  active?: boolean;
+  /** This link's component; wins over `RouterAdapterProvider`'s `linkAs`. */
+  as?: LinkComponent;
   size?: ComponentSize;
   className?: string;
 }
@@ -21,12 +25,13 @@ export interface IconLinkProps {
 const ICON: Record<ComponentSize, string> = { xs: 'size-3.5', sm: 'size-4', md: 'size-4' };
 
 // A quiet square icon-only link, filled while its route is open: shortcuts in a top bar. A button is `IconButton`.
-export function IconLink({ href, to, label, icon: Icon, end, size = 'sm', className }: IconLinkProps) {
-  const { Link, isActive } = useRouterAdapter();
+export function IconLink({ href, to, label, icon: Icon, end, active: activeProp, as, size = 'sm', className }: IconLinkProps) {
+  const { isActive } = useRouterAdapter();
   const target = href ?? to ?? '';
-  const active = isActive(target, { end });
+  const active = activeProp ?? isActive(target, { end });
   return (
-    <Link
+    <RouterLink
+      as={as}
       href={target}
       aria-current={active ? 'page' : undefined}
       aria-label={label}
@@ -40,6 +45,6 @@ export function IconLink({ href, to, label, icon: Icon, end, size = 'sm', classN
       )}
     >
       <Icon className={ICON[size]} aria-hidden />
-    </Link>
+    </RouterLink>
   );
 }

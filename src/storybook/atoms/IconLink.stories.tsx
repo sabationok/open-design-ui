@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { RouterStory } from '../lib/RouterStory';
+import { MemoryRouterStory } from '../lib/MemoryRouterStory';
 import { Bell, Search, Settings } from 'lucide-react';
 import { IconLink } from '../../atoms/IconLink';
 
@@ -21,32 +21,32 @@ const Bar = () => (
 export const TopBar: Story = {
   name: 'top bar (settings route open)',
   render: () => (
-    <RouterStory initialEntries={['/settings']}>
+    <MemoryRouterStory initialPath="/settings">
       <Bar />
-    </RouterStory>
+    </MemoryRouterStory>
   ),
 };
 
 export const Sizes: Story = {
   name: 'sizes (xs / sm / md)',
   render: () => (
-    <RouterStory initialEntries={['/']}>
+    <MemoryRouterStory initialPath="/">
       <div className="flex items-center gap-2">
         <IconLink size="xs" href="/a" label="Settings" icon={Settings} />
         <IconLink size="sm" href="/b" label="Settings" icon={Settings} />
         <IconLink size="md" href="/c" label="Settings" icon={Settings} />
       </div>
-    </RouterStory>
+    </MemoryRouterStory>
   ),
 };
 
 export const Dark: Story = {
   name: 'dark',
   render: () => (
-    <RouterStory initialEntries={['/settings']}>
+    <MemoryRouterStory initialPath="/settings">
       <div className="dark bg-background p-4">
         <Bar />
       </div>
-    </RouterStory>
+    </MemoryRouterStory>
   ),
 };

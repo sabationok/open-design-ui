@@ -18,7 +18,7 @@ export interface AppShellProps {
 }
 
 // Sidebar + content. ≥md: fixed sidebar column. <md: top bar with a menu button opening the
-// same sidebar as a drawer, closed again on navigation (the pathname comes from the router adapter).
+// same sidebar as a drawer, closed again on navigation (the pathname comes from `RouterAdapterProvider` or `window.location`).
 export function AppShell({ sidebar, brand, children, menuLabel = 'Menu', navLabel = 'Navigation', className }: AppShellProps) {
   // The drawer belongs to the path it was opened on, so navigating closes it without an effect.
   const pathname = usePathname();
