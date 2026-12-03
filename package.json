@@ -1,6 +1,10 @@
 {
   "name": "@open_design/ui",
   "version": "0.3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sabationok/open-design-ui.git"
+  },
   "type": "module",
   "license": "MIT",
   "private": false,
