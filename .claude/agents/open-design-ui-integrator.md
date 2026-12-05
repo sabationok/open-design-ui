@@ -141,6 +141,17 @@ For a breaking release. Run it only when someone asks for this app; never sweep 
 6. If the app is modelled in mia-flow or has a UI mockup convention, a visible change of the app's look (a new
    density) is shown to the user as a before / after first (mockup rules in the global CLAUDE.md).
 
+## Integrate mode: UI tuning
+
+A new app gets the lib's defaults only after its owner has chosen. Before the first screen, ask the same questions as
+the "Questions" section of `docs/migrations/density-scale-size.md` (after reading the app's CLAUDE.md, skills and
+owner agent, one question at a time, each with a recommendation): desktop density, phone density, scale (desktop and
+phone), font, local token tweaks. Set the `<html>` attributes (`data-density`, `data-density-phone`, `data-scale`,
+`data-font`) from the answers and any token overrides in one unlayered `:root { --ds-… }` block after the theme
+import (phone values in `@media (width < 40rem)`). Record the answers in the app's `CLAUDE.md`, section "UI tuning":
+the attributes, the overridden tokens and why. New app code uses `size="xs|sm|md|lg"`, `iconOnly`, `gap-field|form|stack`,
+`p-card`, and never `max-sm:` for sizes.
+
 ## Checks
 
 App typecheck, build, lint; start the app (dev-dashboard-leased port) and look at a screen with links, a dialog

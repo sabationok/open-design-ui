@@ -2,7 +2,10 @@
 '@open_design/ui': major
 ---
 
-Density, scale and font size as project tokens.
+Density, scale and font size as project tokens, and one control size scale `xs | sm | md | lg`.
+
+Moving an app: `docs/migrations/density-scale-size.md` in the package (`node_modules/@open_design/ui/docs/migrations/`),
+with the finds, the questions to ask and the steps. The rename table below is the short form.
 
 - Four axes a project sets once on `<html>`: `data-density="compact|default|comfortable"` (desktop),
   `data-density-phone="default|comfortable"` (below 640px), `data-scale="0.875|1|1.125|1.25"`, `data-font="small|default|large"`.

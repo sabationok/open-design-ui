@@ -1,7 +1,7 @@
 # Migration: density, scale, font and one size scale
 
-Design: `docs/superpowers/specs/2026-12-05-density-scale-size-design.md` in the lib repo. Token names and numbers
-here are final once the release is out; until then, the lib's `theme.css` on the installed version is the truth.
+Design: `docs/superpowers/specs/2026-12-05-density-scale-size-design.md` in the lib repo. The lib's `theme.css` on
+the installed version is the truth for token names and numbers.
 
 ## What changed and why
 
@@ -32,6 +32,7 @@ Breaking:
 | `<ToggleChip size="sm">` (22px) / `size="md"` (default, 29.5px) | `size="xs"` (24) / drop (default is now `sm`, 28) |
 | `<TabButtons size="sm">` (28) / `size="md"` (default, 33.5) | `size="xs"` (30) / drop (default is now `sm`, 34) |
 | `<TabsGroup size="xs">` (28) / `size="sm"` (36) / `size="md"` (default, 40) | `size="sm"` (28) / `size="md"` (32) / drop (default is now `lg`, 40) |
+| `<JSONPathPicker>` had no size | takes `size` (default `md`); nothing to change unless a call site wants another step |
 | `Input`, `Textarea`, `SearchInput`, `TabsList` had no size | take `size` (default `md`; `TabsList` default `sm`) |
 | controls are fixed `height` | `min-height`: a `className="h-9"` on a lib control is a floor only where it is ≥ the step |
 | a field's text made smaller with `text-xs` | `[--ctl-text:var(--text-xs)]`, so the 16px phone floor still holds |
@@ -52,6 +53,12 @@ Look changes at the defaults, on purpose:
 
 Table cells take their side padding from `--ds-row-px`; their vertical padding stays 16px (`--ds-row-py` is 10).
 
+Tokens, for apps that tune: step table `--ds-ctl-{xs|sm|md|lg}-{px|py|gap|text|lh|icon|min}`; spacing
+`--ds-field-gap`, `--ds-form-gap`, `--ds-stack`, `--ds-card-p`, `--ds-dialog-p`, `--ds-row-py`, `--ds-row-px`
+(utilities `gap-field|form|stack`, `p-card`, `p-dialog`, `px-row` / `py-row`); layout `--ds-page-gutter`,
+`--ds-page-gutter-phone`, `--ds-sidebar-w`, `--ds-page-max-w`; axes `--ds-scale`, `--ds-scale-phone`,
+`--ds-font-scale`, `--ds-font-scale-phone`.
+
 New for local controls: `CONTROL_STEP`, `CONTROL_BASE`, `CONTROL_ICON_ONLY`, `CONTROL_FIELD_TEXT`,
 `CONTROL_FIELD_HEIGHT` (one-line fields), and the token `--ds-input-text-min` (16px on phones, 0 elsewhere).
 
@@ -60,7 +67,11 @@ New for local controls: `CONTROL_STEP`, `CONTROL_BASE`, `CONTROL_ICON_ONLY`, `CO
 ```bash
 grep -rnE 'size="(sm|default|icon)"' src --include='*.tsx'        # Button sizes (check the element is a lib Button)
 grep -rnE 'ComponentSize|CONTROL_HEIGHT|CONTROL_SQUARE' src
-grep -rnE '<(Select|ToggleChip|TabsGroup)[^>]*size=' src --include='*.tsx'  # renamed steps on these
+grep -rnE '<(Select|ToggleChip|TabsGroup|TabButtons)[^>]*size=' src --include='*.tsx'  # renamed steps on these
+grep -rnE '<(IconButton|IconLink|SearchBox|PagerButtons)[^>]*size="(sm|md)"' src --include='*.tsx'  # 32 / 36px steps
+grep -rnE '<JSONPathPicker' src --include='*.tsx'                 # gets a size now; check the look
+grep -rnE '<(Button|IconButton)[^>]*size=\{' src --include='*.tsx' # dynamic sizes: check the values passed
+grep -rnE "size: *'(sm|default|icon)'|size=\{?['\"](sm|default|icon)" src # variants maps and wrappers passing old sizes
 grep -rnE 'max-sm:(h|size|px|py|p|text)-' src                     # app-side phone size hacks
 grep -rnE '\b(h|size)-(6|7|8|9|10)\b' src --include='*.tsx'        # app's own controls with fixed heights
 grep -rnE 'text-\[1[1-6]px\]' src                                  # raw text sizes outside the type scale
