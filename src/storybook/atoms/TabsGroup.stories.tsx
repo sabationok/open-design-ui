@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MemoryRouterStory, RouteContent } from '../lib/MemoryRouterStory';
 import { TabsGroup } from '../../atoms/TabsGroup';
-import type { ComponentSize } from '../../lib/componentSize';
+import { CONTROL_STEPS } from '../../lib/componentSize';
 
 const meta = {
   title: 'Atoms/TabsGroup',
@@ -33,12 +33,12 @@ export const InMemory: Story = {
 };
 
 export const Sizes: Story = {
-  name: 'sizes (xs / sm / md)',
+  name: 'sizes (xs / sm / md / lg)',
   render: () => {
     const [value, setValue] = useState<View>('transactions');
     return (
       <div className="flex w-full max-w-xl flex-col gap-6">
-        {(['xs', 'sm', 'md'] as ComponentSize[]).map((size) => (
+        {CONTROL_STEPS.map((size) => (
           <TabsGroup key={size} size={size} label={`Size ${size}`} items={VIEWS} value={value} onChange={setValue} />
         ))}
       </div>

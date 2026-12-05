@@ -11,7 +11,7 @@ export const Tones: Story = {
     const [on, setOn] = useState<Record<ToggleChipTone, boolean>>({ accent: true, warning: false, danger: true });
     return (
       <div className="flex flex-col gap-3 p-4">
-        {(['md', 'sm'] as const).map((size) => (
+        {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
           <div key={size} className="flex flex-wrap items-center gap-1.5">
             {(Object.keys(on) as ToggleChipTone[]).map((tone) => (
               <ToggleChip

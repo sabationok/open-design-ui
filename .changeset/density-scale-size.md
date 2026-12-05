@@ -20,3 +20,17 @@ Density, scale and font size as project tokens.
   Phones keep 15px body and 14px caption (the old phone `--text-sm` override now goes through the font scale).
 - New exports `CONTROL_STEPS` and `ControlSize` (`'xs' | 'sm' | 'md' | 'lg'`).
 - `cn()` knows the `ctl-*` group (steps conflict with each other, not with single properties) and the spacing names.
+
+Controls on the step table (breaking):
+
+- One size vocabulary `xs | sm | md | lg`, default `md`, on Button, Input, Textarea, Select, IconButton, IconLink,
+  ToggleChip, TabsGroup, TabsList, SearchInput, SearchBox, TreePicker, PagerButtons (SearchSelect: `sm | md`).
+- Renames: Button `sm` → `xs`, `default` → `md`, `icon` → boolean `iconOnly`; `ComponentSize` → `ControlSize`
+  (`sm`/`md` → `md`, the 36px step is gone); `CONTROL_HEIGHT` / `CONTROL_SQUARE` → `CONTROL_STEP` + `CONTROL_BASE` /
+  `CONTROL_ICON_ONLY`; Select `sm` → `xs`, `default` → `md`; ToggleChip `sm` → `xs`, `md` → `sm` (new default `sm`);
+  TabsGroup `xs` → `sm`, `sm` → `md`, `md` → `lg` (new default `lg`).
+- Controls use `min-height` from the step instead of a fixed height, and no `max-sm:` size classes: the phone block
+  of the density table does that (Button `xs` keeps its 40px phone hit area).
+- Field text is never below 16px on phones (`--ds-input-text-min`, `CONTROL_FIELD_TEXT`).
+- New exports `CONTROL_STEP`, `CONTROL_BASE`, `CONTROL_ICON_ONLY`, `CONTROL_FIELD_TEXT`, `CONTROL_FIELD_HEIGHT`.
+- Look changes at the defaults: menu rows 40px on phones; CodeInput cells square (44); standalone SearchInput 32 / 40.

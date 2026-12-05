@@ -1,7 +1,7 @@
 import type { ElementType } from 'react';
 import { RouterLink, useRouterAdapter, type LinkComponent } from '../router/RouterAdapter';
 import { cn } from '../lib/utils';
-import { CONTROL_SQUARE, type ComponentSize } from '../lib/componentSize';
+import { CONTROL_BASE, CONTROL_ICON_ONLY, CONTROL_STEP, type ControlSize } from '../lib/componentSize';
 
 export interface IconLinkProps {
   /** Target path. */
@@ -18,14 +18,13 @@ export interface IconLinkProps {
   active?: boolean;
   /** This link's component; wins over `RouterAdapterProvider`'s `linkAs`. */
   as?: LinkComponent;
-  size?: ComponentSize;
+  /** A step of the density table (default `md`): a square of the step's height, like IconButton. */
+  size?: ControlSize;
   className?: string;
 }
 
-const ICON: Record<ComponentSize, string> = { xs: 'size-3.5', sm: 'size-4', md: 'size-4' };
-
 // A quiet square icon-only link, filled while its route is open: shortcuts in a top bar. A button is `IconButton`.
-export function IconLink({ href, to, label, icon: Icon, end, active: activeProp, as, size = 'sm', className }: IconLinkProps) {
+export function IconLink({ href, to, label, icon: Icon, end, active: activeProp, as, size = 'md', className }: IconLinkProps) {
   const { isActive } = useRouterAdapter();
   const target = href ?? to ?? '';
   const active = activeProp ?? isActive(target, { end });
@@ -37,14 +36,16 @@ export function IconLink({ href, to, label, icon: Icon, end, active: activeProp,
       aria-label={label}
       title={label}
       className={cn(
-        'grid shrink-0 place-items-center rounded-md transition-colors hover:bg-ds-gray-100 hover:text-foreground',
+        'inline-flex shrink-0 items-center rounded-md transition-colors hover:bg-ds-gray-100 hover:text-foreground',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        CONTROL_SQUARE[size],
+        CONTROL_STEP[size],
+        CONTROL_BASE,
+        CONTROL_ICON_ONLY,
         active ? 'bg-ds-gray-100 text-foreground' : 'text-muted-foreground',
         className,
       )}
     >
-      <Icon className={ICON[size]} aria-hidden />
+      <Icon aria-hidden />
     </RouterLink>
   );
 }

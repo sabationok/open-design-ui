@@ -1,24 +1,20 @@
 import * as React from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '../../lib/utils';
+import { CONTROL_BASE, CONTROL_FIELD_HEIGHT, CONTROL_FIELD_TEXT, CONTROL_STEP, type ControlSize } from '../../lib/componentSize';
 
 export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
-  /** Geist scale: sm 24px · default 32px · lg 40px — same heights as Button/Input. */
-  size?: 'sm' | 'default' | 'lg';
+  /** A step of the project's density table (default `md`), the same heights as Button and Input. */
+  size?: ControlSize;
   /** Classes for the wrapper (width, margins). `className` goes to the <select> itself. */
   wrapperClassName?: string;
 }
 
-const SIZE = {
-  sm: 'h-6 pl-2 pr-7 text-xs',
-  default: 'h-8 pl-3 pr-8 text-sm max-sm:h-10 max-sm:text-base',
-  lg: 'h-10 pl-3 pr-9 text-sm max-sm:text-base',
-} as const;
-
 // Native <select> styled as a Geist control: keyboard, mobile pickers and autofill work out of the box.
+// The step class sits on the wrapper, so the select and its chevron read the same step.
 const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, wrapperClassName, size = 'default', children, ...props }, ref) => (
-    <div className={cn('relative inline-flex w-full', wrapperClassName)}>
+  ({ className, wrapperClassName, size = 'md', children, ...props }, ref) => (
+    <div className={cn('relative inline-flex w-full', CONTROL_STEP[size], wrapperClassName)}>
       <select
         ref={ref}
         className={cn(
@@ -26,7 +22,11 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           'hover:border-ds-gray-alpha-500 focus-visible:outline-none focus-visible:shadow-ds-input-focus',
           'disabled:cursor-not-allowed disabled:bg-ds-background-200 disabled:text-ds-gray-700',
           'aria-[invalid=true]:border-ds-red-700',
-          SIZE[size],
+          CONTROL_BASE,
+          CONTROL_FIELD_HEIGHT,
+          CONTROL_FIELD_TEXT,
+          // Room for the chevron: its inset + its size + a gap.
+          'pr-[calc(var(--ctl-px)+var(--ctl-icon)+0.25rem*var(--ds-k))]',
           className,
         )}
         {...props}
@@ -35,10 +35,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       </select>
       <ChevronDown
         aria-hidden
-        className={cn(
-          'pointer-events-none absolute top-1/2 -translate-y-1/2 text-ds-gray-700',
-          size === 'sm' ? 'right-2 size-3.5' : 'right-2.5 size-4',
-        )}
+        className="pointer-events-none absolute right-[calc(var(--ctl-gap)+0.125rem*var(--ds-k))] top-1/2 size-(--ctl-icon) -translate-y-1/2 text-ds-gray-700"
       />
     </div>
   ),

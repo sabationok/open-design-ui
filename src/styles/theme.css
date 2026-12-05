@@ -338,6 +338,9 @@
     --ds-sidebar-w: 16rem;
     --ds-page-max-w: 64rem;
 
+    /* Text of a field you type into is never below this (0 on desktop; 16px on phones, where iOS zooms below it). */
+    --ds-input-text-min: 0px;
+
     /* Density `default` (desktop). Per step: px py gap text lh icon min. Height = lh + 2 × py; min for empty and
        icon-only controls. */
     --ds-ctl-xs-px: 0.5rem; --ds-ctl-xs-py: 0.125rem; --ds-ctl-xs-gap: 0.5rem; --ds-ctl-xs-text: 0.75rem; --ds-ctl-xs-lh: 1.25rem; --ds-ctl-xs-icon: 0.875rem; --ds-ctl-xs-min: 1.5rem;  /* 24px */
@@ -379,6 +382,7 @@
       --ds-f: var(--ds-font-scale-phone);
       --text-sm: calc(0.9375rem * var(--ds-f));
       --text-caption: calc(0.875rem * var(--ds-f));
+      --ds-input-text-min: 16px;
 
       /* Density `comfortable` (phone default): touch-sized md and lg. */
       --ds-ctl-xs-px: 0.5rem; --ds-ctl-xs-py: 0.125rem; --ds-ctl-xs-gap: 0.5rem; --ds-ctl-xs-text: 0.75rem; --ds-ctl-xs-lh: 1.25rem; --ds-ctl-xs-icon: 0.875rem; --ds-ctl-xs-min: 1.5rem;  /* 24px */

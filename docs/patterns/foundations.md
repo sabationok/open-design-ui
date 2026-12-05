@@ -1,19 +1,25 @@
 # Foundations: phone vs desktop
 
-One switch point: the `sm` breakpoint. Below 640px is a phone, from 640px up is everything else. Classes are written
-desktop-first with `max-sm:` overrides (`h-8 max-sm:h-10`), not `h-10 sm:h-8`: tailwind-merge removes a plain base
-class when a caller passes `className="h-6"`, but would leave an `sm:` class standing and break the caller's desktop
-size. With `max-sm:` the caller's value wins on desktop; on a phone it still becomes the phone size.
+One switch point: the `sm` breakpoint. Below 640px is a phone, from 640px up is everything else. Control sizes do
+not use `max-sm:` classes any more: the phone block of the density table (`theme.css`, `@media (width < 40rem)`)
+gives every step its phone values, so a control follows the phone by its `ctl-*` step alone. `max-sm:` stays for
+layout that moves (dialog → sheet, a title size, a row that wraps), written desktop-first (`max-sm:…`, not `sm:…`)
+so a caller's plain class still wins on desktop.
 
 ## Sizes
 
+Every control takes `size?: ControlSize` (`xs | sm | md | lg`, default `md`) and reads one step of the density table
+(`CONTROL_STEP` + `CONTROL_BASE`, see `src/lib/componentSize.ts`). Steps at the defaults (desktop `default`, phone
+`comfortable`, scale 1, font `default`):
+
 | What | Desktop | Phone (< 640) | Rule |
 | --- | --- | --- | --- |
-| Button `default`, Input, Select, SearchSelect, ChipPicker input | 32 | 40 | A finger needs ~40–44; 40 keeps rows dense enough for forms |
-| Button `icon` | 32 | 40 | Same |
-| Button `sm` | 28 visible | 28 visible, 40 hit area | A pseudo-element (`before:-inset-2`) grows the tap target without changing the layout |
-| `CONTROL_HEIGHT` `sm` / `md` | 32 / 36 | 40 / 40 | `xs` stays 24 (chips, inline tags) |
-| Input / Select / Textarea text | 14 | 16 | iOS Safari zooms into any field under 16px on focus |
+| step `xs` (Button `xs`, PagerButtons, SelectAllBar, dense rows) | 24 | 24 visible, 40 hit area on Button | A pseudo-element (`before:-inset-2`) grows the tap target without changing the layout |
+| step `sm` (ToggleChip default, TabsList, SearchSelect `sm`) | 28 | 32 | A step below the controls beside it |
+| step `md` (Button, Input, Select, IconButton, SearchInput, menu rows: the default) | 32 | 40 | A finger needs ~40–44; 40 keeps rows dense enough for forms |
+| step `lg` (TabsGroup default, CodeInput cells) | 40 | 40 | |
+| `iconOnly` / IconButton / IconLink | a square of the step | same | `CONTROL_ICON_ONLY` |
+| Input / Select / Textarea text | the step's text (14 at `md`) | never below 16 | iOS Safari zooms into any field under 16px on focus (`CONTROL_FIELD_TEXT`, `--ds-input-text-min`) |
 | Body text `text-sm` | 14 | 15 | Phones are read at arm's length; 15 matches the HIG body size class |
 | `text-caption` (hints, footers, links under fields) | 13 | 14 | A token, not `text-[13px]`, so it scales with the phone rule |
 | Page title (`PageHeader`) | 24 | 20 | A 24 title wraps on 390 with any action next to it |

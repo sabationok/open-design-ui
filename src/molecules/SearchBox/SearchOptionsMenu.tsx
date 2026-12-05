@@ -1,6 +1,4 @@
 import { SlidersHorizontal } from 'lucide-react';
-import { cn } from '../../lib/utils';
-import { type ComponentSize, CONTROL_SQUARE } from '../../lib/componentSize';
 import { Button } from '../../components/ui/button';
 import { DropdownMenu } from '../Menu';
 import { groupedListItems } from './groupedListItems';
@@ -9,7 +7,6 @@ import { useSearchBox, type SearchBoxLabels } from './SearchBoxContext';
 import type { SearchMode } from './searchPath';
 
 const MODE_LABEL: Record<SearchMode, keyof SearchBoxLabels> = { ilike: 'contains', like: 'exact' };
-const BUTTON_SIZE: Record<ComponentSize, string> = { xs: '[&_svg]:size-3.5', sm: '', md: '' };
 
 /** The options menu beside the input: «Search in ›» (the grouped fields), «Match ›», the caller's extras. */
 export function SearchOptionsMenu() {
@@ -26,12 +23,9 @@ export function SearchOptionsMenu() {
         <Button
           type="button"
           variant="outline"
-          size="icon"
-          className={cn(
-            'shrink-0 text-muted-foreground hover:text-foreground data-[state=open]:bg-ds-gray-alpha-100 data-[state=open]:text-foreground',
-            CONTROL_SQUARE[size],
-            BUTTON_SIZE[size],
-          )}
+          size={size}
+          iconOnly
+          className="shrink-0 text-muted-foreground hover:text-foreground data-[state=open]:bg-ds-gray-alpha-100 data-[state=open]:text-foreground"
           aria-label={`${labels.options}: ${fieldFull} · ${modeLabel}`}
           title={`${fieldFull} · ${modeLabel}`}
         >

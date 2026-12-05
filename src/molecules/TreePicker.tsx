@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Check, ChevronLeft, ChevronRight, Info, Loader2, Plus, X } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { CONTROL_HEIGHT, CONTROL_SQUARE } from '../lib/componentSize';
+import { CONTROL_STEP } from '../lib/componentSize';
 import { Input } from '../components/ui/input';
 import { Checkbox } from '../components/ui/checkbox';
 
@@ -89,6 +89,10 @@ const errorOf = (err: unknown, fallback: string) => (err instanceof Error && err
 const ROW_ACTION =
   'rounded-md transition-colors hover:bg-ds-gray-alpha-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring';
 const ERROR_TEXT = 'text-xs text-vui-danger-text';
+// A plain square button of the step on its element (its icon keeps its own size).
+const SQUARE = 'size-(--ctl-min)';
+// The picker's inputs: the `md` step with xs text (the phone 16px floor of Input still holds).
+const SMALL_TEXT = '[--ctl-text:var(--text-xs)]';
 
 export interface TreePickerProps {
   /** The picked node (single pick). */
@@ -373,7 +377,7 @@ export function TreePicker({
         )}
       >
         <Input
-          className={cn(CONTROL_HEIGHT.sm, 'text-xs')}
+          className={SMALL_TEXT}
           placeholder={labels.search}
           aria-label={labels.search}
           value={query}
@@ -587,7 +591,7 @@ export function TreePicker({
                   type="button"
                   aria-label={labels.cancel}
                   title={`${labels.cancel} (Esc)`}
-                  className={cn(ROW_ACTION, CONTROL_SQUARE.xs, 'grid shrink-0 place-items-center text-muted-foreground hover:text-foreground')}
+                  className={cn(ROW_ACTION, CONTROL_STEP.xs, SQUARE, 'grid shrink-0 place-items-center text-muted-foreground hover:text-foreground')}
                   onClick={closeCreate}
                 >
                   <X aria-hidden className="size-4" />
@@ -597,7 +601,7 @@ export function TreePicker({
               <div className="flex items-center gap-1">
                 <Input
                   ref={nameRef}
-                  className={cn(CONTROL_HEIGHT.sm, 'min-w-0 flex-1 text-xs')}
+                  className={cn(SMALL_TEXT, 'min-w-0 flex-1')}
                   aria-label={createLabel}
                   aria-invalid={duplicate || !!createError || undefined}
                   value={draftName}
@@ -614,7 +618,8 @@ export function TreePicker({
                   aria-label={labels.create}
                   title={`${labels.create} (Enter)`}
                   className={cn(
-                    CONTROL_SQUARE.sm,
+                    CONTROL_STEP.md,
+                    SQUARE,
                     'grid shrink-0 place-items-center rounded-md bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-40',
                   )}
                   disabled={!draftName.trim() || duplicate || creating}

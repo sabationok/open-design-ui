@@ -24,17 +24,31 @@ Breaking:
 | `<Button size="sm">` (24px) | `size="xs"` |
 | `<Button size="default">` | drop the prop (`md`) |
 | `<Button size="icon">` | `<Button iconOnly>` (with `size` if not `md`) |
-| `ComponentSize`, `CONTROL_HEIGHT`, `CONTROL_SQUARE` | `ControlSize`, `CONTROL_STEP` |
-| `size="sm"` on `IconButton`, `ToggleChip`, `TabsGroup`, `SearchBox`, `PagerButtons`, `TreePicker`, `IconLink` (32px) | `size="md"` or drop |
+| `ComponentSize`, `CONTROL_HEIGHT`, `CONTROL_SQUARE` | `ControlSize`, `CONTROL_STEP` + `CONTROL_BASE` (+ `CONTROL_ICON_ONLY` for a square) |
+| `size="sm"` on `IconButton`, `SearchBox`, `PagerButtons`, `IconLink` (32px) | `size="md"` or drop |
 | `size="md"` on the same (36px) | drop (renders 32px) or `size="lg"` (40px): look at the screen |
 | `size="xs"` on the same | unchanged |
+| `<Select size="sm">` (24px) / `size="default"` / `size="lg"` | `size="xs"` / drop / unchanged |
+| `<ToggleChip size="sm">` (22px) / `size="md"` (default, 29.5px) | `size="xs"` (24) / drop (default is now `sm`, 28) |
+| `<TabsGroup size="xs">` (28) / `size="sm"` (36) / `size="md"` (default, 40) | `size="sm"` (28) / `size="md"` (32) / drop (default is now `lg`, 40) |
+| `Input`, `Textarea`, `SearchInput`, `TabsList` had no size | take `size` (default `md`; `TabsList` default `sm`) |
 | controls are fixed `height` | `min-height`: a `className="h-9"` on a lib control is a floor only where it is ≥ the step |
+| a field's text made smaller with `text-xs` | `[--ctl-text:var(--text-xs)]`, so the 16px phone floor still holds |
+
+Look changes at the defaults, on purpose: menu rows (`Menu`, `OptionsMenu`) are 40px on phones (were 32);
+`CodeInput` cells are squares of the `lg` step (44, were 40×48 desktop / 48×56 phone); a standalone `SearchInput` is
+32 / 40 (was ~36 / 40); `SearchSelect size="sm"` is 32 on phones (was 28); an `xs` field's text is 16px on phones
+(was 12).
+
+New for local controls: `CONTROL_STEP`, `CONTROL_BASE`, `CONTROL_ICON_ONLY`, `CONTROL_FIELD_TEXT`,
+`CONTROL_FIELD_HEIGHT` (one-line fields), and the token `--ds-input-text-min` (16px on phones, 0 elsewhere).
 
 ## Find
 
 ```bash
 grep -rnE 'size="(sm|default|icon)"' src --include='*.tsx'        # Button sizes (check the element is a lib Button)
 grep -rnE 'ComponentSize|CONTROL_HEIGHT|CONTROL_SQUARE' src
+grep -rnE '<(Select|ToggleChip|TabsGroup)[^>]*size=' src --include='*.tsx'  # renamed steps on these
 grep -rnE 'max-sm:(h|size|px|py|p|text)-' src                     # app-side phone size hacks
 grep -rnE '\b(h|size)-(6|7|8|9|10)\b' src --include='*.tsx'        # app's own controls with fixed heights
 grep -rnE 'text-\[1[1-6]px\]' src                                  # raw text sizes outside the type scale

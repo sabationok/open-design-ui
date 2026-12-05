@@ -13,6 +13,7 @@ import * as DM from '@radix-ui/react-dropdown-menu';
 import * as CM from '@radix-ui/react-context-menu';
 import { Check, ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { CONTROL_BASE, CONTROL_STEP } from '../lib/componentSize';
 import { Button } from '../components/ui/button';
 
 /** One item list for every menu: DropdownMenu (a button) and CtxMenu (right click / long press, optional preview). */
@@ -59,12 +60,17 @@ export type MenuLabels = typeof MENU_LABELS;
 
 const panel =
   'z-50 min-w-52 scroll-pt-10 overflow-y-auto rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-ds-medium';
-const row =
-  'flex cursor-default select-none items-center gap-2 whitespace-nowrap rounded-md px-2 py-1.5 text-sm outline-none data-[highlighted]:bg-ds-gray-alpha-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50';
+// A borderless control row of the `md` step: full vertical padding, the inner gap as the side inset.
+const row = cn(
+  'flex cursor-default select-none items-center whitespace-nowrap rounded-md outline-none data-[highlighted]:bg-ds-gray-alpha-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+  CONTROL_STEP.md,
+  CONTROL_BASE,
+  'px-(--ctl-gap) py-(--ctl-py)',
+);
 const dangerRow = 'text-vui-danger-text data-[highlighted]:bg-vui-danger-bg';
 const metaText = 'ml-auto pl-4 text-xs text-ds-gray-700';
 const separator = 'my-1 h-px bg-border';
-const slot = 'grid size-4 shrink-0 place-items-center';
+const slot = 'grid size-(--ctl-icon) shrink-0 place-items-center';
 // Indent per depth under a group header.
 const DEPTH_PAD = ['', 'pl-4', 'pl-8'];
 const padOf = (depth = 0) => DEPTH_PAD[Math.min(depth, DEPTH_PAD.length - 1)];
@@ -341,7 +347,7 @@ export function DropdownMenu({ items, trigger, align = 'end', nested = 'flyout',
           <Button
             type="button"
             variant="outline"
-            size="icon"
+            iconOnly
             aria-label={text.trigger}
             title={text.trigger}
             className="text-muted-foreground hover:text-foreground data-[state=open]:bg-ds-gray-alpha-100 data-[state=open]:text-foreground"

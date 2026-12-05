@@ -1,7 +1,19 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Pencil, Plus, Settings } from 'lucide-react';
 import { CONTROL_STEPS, type ControlSize } from '../../lib/componentSize';
 import { cn } from '../../lib/utils';
+import { Button } from '../../components/ui/button';
+import { Input } from '../../components/ui/input';
+import { Select } from '../../components/ui/select';
+import { Textarea } from '../../components/ui/textarea';
+import { IconButton } from '../../atoms/IconButton';
+import { IconLink } from '../../atoms/IconLink';
+import { ToggleChip } from '../../atoms/ToggleChip';
+import { TabsGroup } from '../../atoms/TabsGroup';
+import { SearchInput } from '../../molecules/SearchInput';
+import { SearchSelect } from '../../molecules/SearchSelect';
+import { MemoryRouterStory } from '../lib/MemoryRouterStory';
 
 const meta = {
   title: 'Foundations/Density',
@@ -222,5 +234,127 @@ export const Tokens: Story = {
         <span className="text-xs text-muted-foreground">xs</span>
       </p>
     </div>
+  ),
+};
+
+const CURRENCIES = [
+  { value: 'USD', label: 'USD' },
+  { value: 'EUR', label: 'EUR' },
+];
+
+/** One row per control: the same component at every step. A dash: the control does not take that step. */
+const CONTROLS: { name: string; render: (step: ControlSize) => React.ReactNode }[] = [
+  { name: 'Button', render: (s) => <Button size={s}>Save</Button> },
+  {
+    name: 'Button outline',
+    render: (s) => (
+      <Button size={s} variant="outline">
+        <Plus />
+        Add
+      </Button>
+    ),
+  },
+  {
+    name: 'Button iconOnly',
+    render: (s) => (
+      <Button size={s} variant="outline" iconOnly aria-label="Add">
+        <Plus />
+      </Button>
+    ),
+  },
+  {
+    name: 'IconButton',
+    render: (s) => (
+      <IconButton size={s} label="Edit">
+        <Pencil />
+      </IconButton>
+    ),
+  },
+  { name: 'IconLink', render: (s) => <IconLink size={s} href="/settings" label="Settings" icon={Settings} /> },
+  { name: 'Input', render: (s) => <Input size={s} placeholder="Name" className="w-36" /> },
+  {
+    name: 'Select',
+    render: (s) => (
+      <Select size={s} wrapperClassName="w-36" defaultValue="card">
+        <option value="card">Card</option>
+      </Select>
+    ),
+  },
+  { name: 'Textarea', render: (s) => <Textarea size={s} placeholder="Note" className="w-36" rows={1} /> },
+  {
+    name: 'SearchInput',
+    render: (s) => <SearchInput size={s} placeholder="Search" className="w-36 min-w-0 flex-none" />,
+  },
+  {
+    name: 'SearchSelect',
+    render: (s) =>
+      s === 'sm' || s === 'md' ? (
+        <div className="w-36">
+          <SearchSelect size={s} value="USD" options={CURRENCIES} onChange={() => {}} label="Currency" />
+        </div>
+      ) : (
+        <span className="text-muted-foreground">–</span>
+      ),
+  },
+  {
+    name: 'ToggleChip',
+    render: (s) => (
+      <ToggleChip size={s} pressed onClick={() => {}}>
+        Active
+      </ToggleChip>
+    ),
+  },
+  {
+    name: 'TabsGroup',
+    render: (s) => (
+      <TabsGroup
+        size={s}
+        label={`Tabs ${s}`}
+        items={[
+          { key: 'a', label: 'One' },
+          { key: 'b', label: 'Two' },
+        ]}
+        value="a"
+        onChange={() => {}}
+      />
+    ),
+  },
+];
+
+/**
+ * Every control at every step. Controls of one step (one column) are the same height side by side; switch Density,
+ * Scale and Font in the toolbar, or the viewport to a phone, and the columns follow (on phones a field's text stays
+ * at least 16px).
+ */
+export const Controls: Story = {
+  render: () => (
+    <MemoryRouterStory initialPath="/">
+      <div className="overflow-x-auto">
+        <table className="border-collapse text-sm">
+          <thead>
+            <tr className="text-left text-caption text-muted-foreground">
+              <th className="py-1 pr-6 font-medium">control</th>
+              {CONTROL_STEPS.map((step) => (
+                <th key={step} className="py-1 pr-6 font-mono font-medium">
+                  {step}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {CONTROLS.map(({ name, render }) => (
+              <tr key={name} className="border-t border-border">
+                <td className="py-2 pr-6 font-mono text-xs">{name}</td>
+                {CONTROL_STEPS.map((step) => (
+                  <td key={step} className="py-2 pr-6 align-middle">
+                    <div className="flex items-center">{render(step)}</div>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </MemoryRouterStory>
   ),
 };

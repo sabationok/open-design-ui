@@ -39,7 +39,7 @@ export const Sizes: Story = {
     const [value, setValue] = useState<SearchParams>();
     return (
       <div className="flex max-w-md flex-col gap-3 p-4">
-        {(['xs', 'sm', 'md'] as const).map((size) => (
+        {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
           <SearchBox key={size} size={size} value={value} onChange={setValue} fields={FIELDS} groups={GROUPS} display="flat" placeholder={`Size ${size}`} />
         ))}
       </div>

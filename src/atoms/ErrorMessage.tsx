@@ -33,7 +33,7 @@ export function ErrorMessage({
 }: ErrorMessageProps) {
   const heading = title ?? msg ?? 'Something went wrong';
   const retry = onRetry && (
-    <Button type="button" variant="destructive" size="sm" onClick={onRetry}>
+    <Button type="button" variant="destructive" size="xs" onClick={onRetry}>
       {retryLabel}
     </Button>
   );

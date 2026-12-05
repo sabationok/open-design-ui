@@ -19,7 +19,7 @@ export const Default: Story = {
           <p className="text-xs text-muted-foreground">{state === 'done' ? 'Closed.' : 'Kept open.'}</p>
         )}
         <Button
-          size="sm"
+          size="xs"
           variant="outline"
           onClick={() => {
             setRun((n) => n + 1);

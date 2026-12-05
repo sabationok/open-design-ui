@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { IconButton } from '../atoms/IconButton';
 import { cn } from '../lib/utils';
-import type { ComponentSize } from '../lib/componentSize';
+import type { ControlSize } from '../lib/componentSize';
 
 export interface PagerButtonsProps {
   /** Step back; missing disables the button. */
@@ -15,7 +15,8 @@ export interface PagerButtonsProps {
   nextLabel?: string;
   /** Window ← / → step too, unless focus is in a field, select, menu or listbox. Default true. */
   keys?: boolean;
-  size?: ComponentSize;
+  /** The arrows' step of the density table (default `xs`). */
+  size?: ControlSize;
   className?: string;
 }
 

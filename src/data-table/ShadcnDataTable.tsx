@@ -183,7 +183,7 @@ export function ShadcnDataTable<T extends { id: string }>({
         <div className="flex flex-wrap items-center gap-2 text-[13px]">
           <span className="tabular-nums text-muted-foreground">{text.count(tableRows.length, rows.length)}</span>
           {filtered && (
-            <Button variant="ghost" size="sm" onClick={() => table.resetColumnFilters()}>
+            <Button variant="ghost" size="xs" onClick={() => table.resetColumnFilters()}>
               {text.resetFilters}
             </Button>
           )}

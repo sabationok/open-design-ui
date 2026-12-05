@@ -61,7 +61,7 @@ export const Controls: Story = {
     return (
       <div className="flex w-72 flex-col gap-4">
         <div className="flex gap-2">
-          <Select size="sm" wrapperClassName="w-auto">
+          <Select size="xs" wrapperClassName="w-auto">
             <option>sm</option>
           </Select>
           <Select wrapperClassName="w-auto">

@@ -1,5 +1,6 @@
 import { forwardRef, useState } from 'react';
 import { cn } from '../lib/utils';
+import { CONTROL_FIELD_TEXT, CONTROL_STEP } from '../lib/componentSize';
 
 export interface CodeInputProps {
   /** Number of cells (default 6). */
@@ -20,7 +21,7 @@ export interface CodeInputProps {
 
 // A one-time code as separate cells over ONE real input: paste, SMS / mail autofill (`one-time-code`),
 // backspace and screen readers work as in a plain field; the cells only draw its value.
-// Cells 40×48 from sm up, 48×56 on phones; mono 20.
+// Square cells on the `lg` step: 1.1 × its min height (44px at defaults, desktop and phone); mono 20.
 export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(function CodeInput(
   { length = 6, value, onChange, onComplete, mode = 'numeric', disabled, invalid, autoFocus, label = 'Verification code', className },
   ref,
@@ -33,13 +34,13 @@ export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(function C
   const active = Math.min(value.length, length - 1);
 
   return (
-    <div className={cn('relative inline-flex gap-2', disabled && 'opacity-50', className)}>
+    <div className={cn('relative inline-flex gap-(--ctl-gap)', CONTROL_STEP.lg, disabled && 'opacity-50', className)}>
       {Array.from({ length }, (_, i) => (
         <span
           key={i}
           aria-hidden
           className={cn(
-            'grid h-12 w-10 place-items-center rounded-md border bg-background font-mono text-xl text-foreground transition-shadow max-sm:h-14 max-sm:w-12',
+            'grid aspect-square w-[calc(var(--ctl-min)*1.1)] place-items-center rounded-md border bg-background font-mono text-xl text-foreground transition-shadow',
             invalid ? 'border-ds-red-700' : 'border-input',
             focused && i === active && !invalid && 'border-ds-gray-alpha-600 shadow-ds-input-focus',
           )}
@@ -66,8 +67,11 @@ export const CodeInput = forwardRef<HTMLInputElement, CodeInputProps>(function C
           onChange(next);
           if (next.length === length && next !== value) onComplete?.(next);
         }}
-        // Covers the cells so a tap anywhere focuses it; its own text and caret are invisible (16px: no iOS zoom).
-        className="absolute inset-0 w-full cursor-text bg-transparent text-base text-transparent caret-transparent outline-none selection:bg-transparent disabled:cursor-not-allowed"
+        // Covers the cells so a tap anywhere focuses it; its own text and caret are invisible (16px+ on phones: no iOS zoom).
+        className={cn(
+          'absolute inset-0 w-full cursor-text bg-transparent text-transparent caret-transparent outline-none selection:bg-transparent disabled:cursor-not-allowed',
+          CONTROL_FIELD_TEXT,
+        )}
       />
     </div>
   );

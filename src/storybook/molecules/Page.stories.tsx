@@ -26,7 +26,7 @@ export const Basic: Story = {
       description="UAH · updated 2 min ago"
       actions={<Button variant="outline">Edit</Button>}
     >
-      <Section title="Recent" description="Last 7 days" actions={<Button variant="ghost" size="sm">All</Button>} framed>
+      <Section title="Recent" description="Last 7 days" actions={<Button variant="ghost" size="xs">All</Button>} framed>
         {rows(4)}
       </Section>
       <Section title="Unframed section">

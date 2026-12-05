@@ -117,7 +117,7 @@ export function ActionButton({
   };
 
   const variant = tone === 'primary' ? 'default' : 'outline';
-  const btnSize = size === 'xs' ? 'sm' : 'default';
+  const btnSize = size === 'xs' ? 'xs' : 'md';
   const hasMenu = items.length > 0;
 
   return (
