@@ -5,7 +5,7 @@
 **Goal:** every size in `@open_design/ui` comes from project tokens (density step table, composite spacing,
 layout) times two multipliers (scale, font), and the `size` prop only picks a step.
 
-**Architecture:** tokens and presets live in `src/styles/theme.css`; `ctl-sm|md|lg` utilities copy one step of
+**Architecture:** tokens and presets live in `src/styles/theme.css`; `ctl-xs|sm|md|lg` utilities copy one step of
 the table into `--ctl-*` variables; each control has one base class list reading those variables. Composite
 pieces use spacing utilities (`gap-form`, `p-card`, …); layout pieces use layout tokens. Phone values come from
 the phone preset, not from `max-sm:` classes.
@@ -44,10 +44,11 @@ the phone preset, not from `max-sm:` classes.
 Today: `Button` `default|sm|lg|icon` = 32 / 24 / 40 / square; `ComponentSize` `xs|sm|md` = 24 / 32 / 36 (11 files).
 Decided by the owner (2026-12-05): **A**.
 
-- **A — one vocabulary (recommended, major).** Every control takes `size?: 'sm' | 'md' | 'lg'`, default `md`.
-  Button `default`→`md`, `icon`→ new boolean `iconOnly` (square). `ComponentSize` `xs`→`sm`, `sm`→`md`,
-  `md`→`md` (36px goes; it renders 32 at defaults). `ComponentSize` becomes `ControlSize = 'sm'|'md'|'lg'`.
-  Changeset major with a table of renames.
+- **A — one vocabulary (recommended, major).** Every control takes `size?: ControlSize`
+  (`'xs'|'sm'|'md'|'lg'`, an open list — owner: a fourth step and room for more), default `md`.
+  Button `sm`→`xs` (24px kept), `default`→`md`, `lg`→`lg`, `icon`→ new boolean `iconOnly` (square).
+  `ComponentSize` `xs`→`xs`, `sm`→`md`, `md`→`md` (36px goes; it renders 32 at defaults). `ComponentSize`
+  becomes `ControlSize`. Changeset major with a table of renames.
 - **B — keep both names (minor).** Button: `sm`→ctl-sm, `default`→ctl-md, `lg`→ctl-lg, `icon`→ctl-md square.
   `ComponentSize`: `xs`→ctl-sm, `sm`→ctl-md, `md`→ctl-md plus `min-h-[calc(36px*var(--ds-scale))]`.
 
@@ -65,16 +66,17 @@ Task 2 below is written for A. Every changeset of this plan is major.
 
 **Interfaces — Produces:**
 - CSS inputs: `--ds-scale`, `--ds-scale-phone`, `--ds-font-scale`, `--ds-font-scale-phone`.
-- Step table per density: `--ds-ctl-{sm|md|lg}-{px|py|gap|text|lh|icon|min}`.
+- Step table per density: `--ds-ctl-{xs|sm|md|lg}-{px|py|gap|text|lh|icon|min}`.
 - Composite: `--ds-field-gap`, `--ds-form-gap`, `--ds-stack`, `--ds-card-p`, `--ds-dialog-p`, `--ds-row-py`, `--ds-row-px`.
 - Layout: `--ds-page-gutter`, `--ds-page-gutter-phone`, `--ds-sidebar-w`, `--ds-page-max-w`.
-- Utilities `ctl-sm|ctl-md|ctl-lg` setting only `--ctl-px --ctl-py --ctl-gap --ctl-text --ctl-lh --ctl-icon --ctl-min` (already × scale, text and lh also × font).
+- Utilities `ctl-xs|ctl-sm|ctl-md|ctl-lg` setting only `--ctl-px --ctl-py --ctl-gap --ctl-text --ctl-lh --ctl-icon --ctl-min` (already × scale, text and lh also × font).
 - Spacing names `field form stack card dialog row` (`gap-form`, `p-card`, `py-row`, `px-row`, …).
 - Attributes on `<html>`: `data-density`, `data-density-phone`, `data-scale` (`0.875|1|1.125|1.25`), `data-font` (`small|default|large`).
 
 - [ ] **Step 1:** Add the `default` desktop preset under `:root` and the `comfortable` phone preset in
   `@media (width < 40rem)`, both in `@layer base`, with values that reproduce today:
-  `md` = py 6 / px 12 / text 14 / lh 20 / min 32; `sm` = py 2 / px 8 / text 12 / lh 20 / min 24 / icon 14;
+  `md` = py 6 / px 12 / text 14 / lh 20 / min 32; `xs` = py 2 / px 8 / text 12 / lh 20 / min 24 / icon 14;
+  `sm` (new, no old equivalent) = py 4 / px 10 / text 13 / lh 20 / min 28 / icon 14;
   `lg` = py 10 / px 16 / text 14 / lh 20 / min 40; phone `md` = min 40, px 16, text 15. Composite defaults equal
   today's classes: field 6px (`gap-1.5`), form 16px, stack 12px, card 24px (phone 16), dialog 20px, row py 10 / px 16.
 - [ ] **Step 2:** Add `[data-density=compact]`, `[data-density=comfortable]`, `[data-density-phone=default]`
@@ -83,9 +85,9 @@ Task 2 below is written for A. Every changeset of this plan is major.
 - [ ] **Step 3:** Multiply the type scale: `--text-xs … --text-2xl`, `--text-caption` = base × `--ds-font-scale`
   (phone: × `--ds-font-scale-phone`, keeping today's 15px body). Remove the old phone `--text-sm` override.
   `--radius` derived × `--ds-scale`.
-- [ ] **Step 4:** Add `@utility ctl-sm|md|lg` and register `--spacing-field … --spacing-row` in `@theme inline`
+- [ ] **Step 4:** Add `@utility ctl-xs|sm|md|lg` (one per entry of `CONTROL_STEPS`; a comment above them says a new step = this list + a token block per density + `CONTROL_STEPS` + the merge group) and register `--spacing-field … --spacing-row` in `@theme inline`
   pointing at the derived (× scale) composite values.
-- [ ] **Step 5:** In `src/lib/utils.ts` extend tailwind-merge: `classGroups: { ctl: ['ctl-sm','ctl-md','ctl-lg'] }`,
+- [ ] **Step 5:** In `src/lib/utils.ts` extend tailwind-merge: `classGroups: { ctl: CONTROL_STEPS.map((s) => `ctl-${s}`) }`,
   `theme: { text: ['caption'], spacing: ['field','form','stack','card','dialog','row'] }`.
 - [ ] **Step 6:** Pin merge behaviour in a story-free check — add to `Density.stories.tsx` a `play`-less
   render that shows `cn('ctl-md','ctl-lg')` → `ctl-lg`, `cn('gap-form','gap-4')` → `gap-4`,
@@ -107,22 +109,23 @@ Task 2 below is written for A. Every changeset of this plan is major.
 
 **Interfaces:**
 - Consumes: `ctl-*` utilities and `--ctl-*` variables from Task 1.
-- Produces: `type ControlSize = 'sm' | 'md' | 'lg'` and `CONTROL_STEP: Record<ControlSize, 'ctl-sm'|'ctl-md'|'ctl-lg'>`
+- Produces: `export const CONTROL_STEPS = ['xs', 'sm', 'md', 'lg'] as const`, `type ControlSize = (typeof CONTROL_STEPS)[number]`
+  and `CONTROL_STEP: Record<ControlSize, `ctl-${ControlSize}`>`
   in `src/lib/componentSize.ts` (replaces `ComponentSize`, `CONTROL_HEIGHT`, `CONTROL_SQUARE`); `Button` prop `iconOnly?: boolean`.
 
 - [ ] **Step 1:** Shared base list for controls: `min-h-(--ctl-min) px-(--ctl-px) py-(--ctl-py) gap-(--ctl-gap)
   text-(length:--ctl-text) leading-(--ctl-lh) [&_svg]:size-(--ctl-icon)`; icon-only adds `aspect-square px-0 justify-center`.
   Export it from `componentSize.ts` as `CONTROL_BASE` / `CONTROL_ICON_ONLY`.
-- [ ] **Step 2:** `button.tsx`: size variant `sm|md|lg` → `CONTROL_STEP`, default `md`; `iconOnly` variant; drop
+- [ ] **Step 2:** `button.tsx`: size variant `xs|sm|md|lg` → `CONTROL_STEP`, default `md`; `iconOnly` variant; drop
   `h-*`, `max-sm:*` and the `sm` touch-target `before:` hack (phone preset handles target size).
 - [ ] **Step 3:** `input`, `select` trigger, `textarea`, tabs trigger, menu items, `IconButton`, `ToggleChip`,
   `IconLink`, `TabsGroup`, `SearchInput`, SearchBox, `PagerButtons`, `TreePicker`: same move, remove every `max-sm:` size class.
 - [ ] **Step 4:** Inputs on phone: text = `max(16px, var(--ctl-text))` inside the phone media block for
   `input, select, textarea` and `CodeInput` cells. `CodeInput` cell width = `calc(var(--ctl-min) * 1.1)`, square cells via `aspect`.
-  Add to `Density.stories.tsx` a "Controls" matrix (each control × sm/md/lg) incl. an icon-only button row.
-- [ ] **Step 5:** Rename callers (`size="icon"` → `iconOnly`, `default` → drop, `xs` → `sm`) with WebStorm rename / usages;
+  Add to `Density.stories.tsx` a "Controls" matrix (each control × xs/sm/md/lg) incl. an icon-only button row.
+- [ ] **Step 5:** Rename callers (Button `size="sm"` → `"xs"`, `size="icon"` → `iconOnly`, `size="default"` → drop; `ComponentSize` `sm` → `md`) with WebStorm rename / usages;
   `ComponentSize` → `ControlSize` by `rename_refactoring`. `grep -rn "max-sm:" src/components src/atoms` → no size classes left.
-- [ ] **Step 6:** Verify at defaults in Storybook (desktop 1280 and phone 390): in devtools Button md 32px, sm 24px,
+- [ ] **Step 6:** Verify at defaults in Storybook (desktop 1280 and phone 390): in devtools Button md 32px, sm 28px, xs 24px,
   lg 40px, icon-only 32×32; phone md 40px, input text 16px. Then `data-font=large` on phone: input text still 16px+, not more than the step × 1.143.
 - [ ] **Step 7:** `pnpm typecheck && pnpm build`; changeset (major, with the rename table); commit
   `feat(controls)!: sizes from the density step table`.

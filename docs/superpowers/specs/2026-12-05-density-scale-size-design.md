@@ -15,7 +15,7 @@ None of them replaces another.
 
 | Axis | Who sets it | What it changes |
 |------|-------------|-----------------|
-| **Density** | the project, once (desktop and phone apart) | the project's step table: for each step `sm` / `md` / `lg` its paddings, inner gap (text to icon) and font size; plus the spacing inside composite pieces: label to input, between fields of a form, card and dialog padding, list and table row padding, between blocks of a section |
+| **Density** | the project, once (desktop and phone apart) | the project's step table: for each step `xs` / `sm` / `md` / `lg` its paddings, inner gap (text to icon) and font size; plus the spacing inside composite pieces: label to input, between fields of a form, card and dialog padding, list and table row padding, between blocks of a section |
 | **Scale** | the project (desktop and phone apart) | a zoom of everything in a component: min size, paddings, gaps, icon, radius, font. At scale 1.25 a `sm` button gets other pixels |
 | **Font size** | the project (desktop and phone apart) | text only (size + line height). Paddings stay; bigger text pushes the control from inside, so it grows a little |
 | **Component size** | the call site, `size` prop | which step of the density table this one component uses (`<Button size="lg">` in one dialog) |
@@ -60,9 +60,16 @@ All in `src/styles/theme.css`. Names are final shape; numbers are placeholders t
 - Density preset = a block of base values selected by `[data-density=…]` (and the phone block inside
   `@media (width < 40rem)` by `[data-density-phone=…]`).
 
-**Step table (per density, per step `sm` / `md` / `lg`), base values before scale:**
+**Step table (per density, per step `xs` / `sm` / `md` / `lg`), base values before scale:**
 `--ds-ctl-{step}-px`, `--ds-ctl-{step}-py`, `--ds-ctl-{step}-gap`, `--ds-ctl-{step}-text`, `--ds-ctl-{step}-lh`,
 `--ds-ctl-{step}-icon`, `--ds-ctl-{step}-min`.
+
+**Steps are an open list (owner, 2026-12-05).** Four ship: `xs` (dense rows, 24px at defaults), `sm` (28),
+`md` (32, default), `lg` (40). One list in the lib (`CONTROL_STEPS` in `src/lib/componentSize.ts`, mirrored by
+the `ctl-*` utilities and the tailwind-merge group) defines them; adding a fifth (`xl`) is that list plus its
+token block per density, no component edits. A component that makes sense only in some steps types its prop as
+`Extract<ControlSize, 'sm' | 'md'>` (Badge, Kbd); controls (Button, Input, Select, IconButton…) take all.
+A project can retune any step's tokens but cannot add a step without a lib release.
 
 **Composite spacing (per density):** `--ds-field-gap` (label to input, input to hint), `--ds-form-gap` (between
 fields), `--ds-stack` (between blocks), `--ds-card-p`, `--ds-dialog-p`, `--ds-row-py`, `--ds-row-px`.
@@ -74,7 +81,7 @@ fields), `--ds-stack` (between blocks), `--ds-card-p`, `--ds-dialog-p`, `--ds-ro
 
 ## How components use the tokens
 
-- Tailwind v4 custom utilities in `theme.css`: `ctl-sm`, `ctl-md`, `ctl-lg` set **only variables** (`--ctl-px`,
+- Tailwind v4 custom utilities in `theme.css`: `ctl-xs`, `ctl-sm`, `ctl-md`, `ctl-lg` set **only variables** (`--ctl-px`,
   `--ctl-py`, `--ctl-gap`, `--ctl-text`, `--ctl-lh`, `--ctl-min`, `--ctl-icon`); one base class list per control
   reads them (`px-(--ctl-px) py-(--ctl-py) min-h-(--ctl-min) text-(length:--ctl-text) …`). So a caller's single
   `px-6` or `text-xs` overrides one property cleanly, and `ctl-lg` from `className` swaps the whole step (my call). `button`, `input`, `select`, `textarea`,
@@ -85,7 +92,7 @@ fields), `--ds-stack` (between blocks), `--ds-card-p`, `--ds-dialog-p`, `--ds-ro
   `p-card`, `py-row`. Composite pieces (`FormField`, `FormCard`, `Modal`, `Sheet`, `Card`/`SectionCard`,
   `ListRow`, table cells, `SettingsGroup`, `PageHeader`, `EmptyState`) use them instead of `gap-2`, `p-4`, `p-6`.
 - Layout pieces (`AppShell`, `Page`) use the layout tokens.
-- `cn` (tailwind-merge) learns: one new class group `ctl` (`ctl-sm|md|lg` conflict with each other), and
+- `cn` (tailwind-merge) learns: one new class group `ctl` (`ctl-xs|sm|md|lg` conflict with each other), and
   `theme.spacing: ['field','form','stack','card','dialog','row']` so `gap-form` conflicts with `gap-4`.
 - Presets and the phone block live in `@layer base` (as the phone block does today), so a project's unlayered
   `:root { --ds-… }` always beats a preset.
@@ -125,9 +132,9 @@ fields), `--ds-stack` (between blocks), `--ds-card-p`, `--ds-dialog-p`, `--ds-ro
 
 - Defaults reproduce today's sizes within a pixel, for consumers that do not set attributes (apart from the renamed sizes). Controls switch from `height` to `min-height`: a caller's `h-9` is a floor-and-ceiling only where it is at least
   the step's min height; on a phone preset whose min is 40px it renders 40px.
-- **One size vocabulary (owner, 2026-12-05):** every control takes `size?: 'sm' | 'md' | 'lg'`, default `md`.
-  Button `default` → `md`, `icon` → boolean `iconOnly`; `ComponentSize` `xs` → `sm`, `sm`/`md` → `md` (the 36px
-  step goes); the type becomes `ControlSize`. This makes the release **major**.
+- **One size vocabulary (owner, 2026-12-05):** every control takes `size?: ControlSize` (`'xs' | 'sm' | 'md' | 'lg'`),
+  default `md`. Button `sm` → `xs` (same 24px), `default` → `md`, `lg` → `lg`, `icon` → boolean `iconOnly`;
+  `ComponentSize` `xs` → `xs`, `sm`/`md` → `md` (the 36px step goes); the type becomes `ControlSize`. This makes the release **major**.
 - Changeset: major, with the attributes, token names and the rename table.
 - Skill `~/.claude/skills/open-design-ui` and the integrator agent learn the axes (the integrator picks density
   and scale per app during integrate mode).
