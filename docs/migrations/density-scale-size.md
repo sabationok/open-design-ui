@@ -118,3 +118,12 @@ and why), so the next upgrade does not ask again.
 - no `max-sm:` size classes in the app (layout switches may stay);
 - the app's `CLAUDE.md` has the "UI tuning" section;
 - screens checked at both widths, and the report lists what stayed local and the requests sent to the maintainer.
+
+## Known limits
+
+- Table cells and dialog headers keep a fixed `py-4` (16px): `py-row` (10px at the defaults) would shrink them. They
+  do not follow density or scale. If an app needs that, override with a class at the call site; a pair of tokens
+  with a 1rem default is the lib's way to add it later.
+- Per-subtree density (`data-density` on a wrapper) works for the step table only; composite spacing, `--ds-k`
+  and the type scale are resolved on `:root`. It is a showcase trick (Storybook `Foundations/Density`), not an
+  app feature.

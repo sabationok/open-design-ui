@@ -360,15 +360,15 @@
 
   [data-density='compact'] {
     --ds-ctl-xs-px: 0.375rem; --ds-ctl-xs-py: 0.125rem; --ds-ctl-xs-gap: 0.25rem; --ds-ctl-xs-text: 0.75rem; --ds-ctl-xs-lh: 1rem; --ds-ctl-xs-icon: 0.75rem; --ds-ctl-xs-min: 1.25rem;  /* 20px */
-    --ds-ctl-sm-px: 0.5rem; --ds-ctl-sm-py: 0.1875rem; --ds-ctl-sm-gap: 0.25rem; --ds-ctl-sm-text: 0.75rem; --ds-ctl-sm-lh: 1rem; --ds-ctl-sm-icon: 0.875rem; --ds-ctl-sm-min: 1.375rem;  /* 22px */
+    --ds-ctl-sm-px: 0.5rem; --ds-ctl-sm-py: 0.125rem; --ds-ctl-sm-gap: 0.25rem; --ds-ctl-sm-text: 0.75rem; --ds-ctl-sm-lh: 1rem; --ds-ctl-sm-icon: 0.875rem; --ds-ctl-sm-min: 1.25rem;  /* 20px */
     --ds-ctl-md-px: 0.75rem; --ds-ctl-md-py: 0.25rem; --ds-ctl-md-gap: 0.25rem; --ds-ctl-md-text: 0.8125rem; --ds-ctl-md-lh: 1.125rem; --ds-ctl-md-icon: 0.875rem; --ds-ctl-md-min: 1.625rem;  /* 26px */
-    --ds-ctl-lg-px: 0.875rem; --ds-ctl-lg-py: 0.5rem; --ds-ctl-lg-gap: 0.375rem; --ds-ctl-lg-text: 0.8125rem; --ds-ctl-lg-lh: 1.125rem; --ds-ctl-lg-icon: 1rem; --ds-ctl-lg-min: 2.125rem;  /* 34px */
+    --ds-ctl-lg-px: 1.125rem; --ds-ctl-lg-py: 0.5rem; --ds-ctl-lg-gap: 0.375rem; --ds-ctl-lg-text: 0.8125rem; --ds-ctl-lg-lh: 1.125rem; --ds-ctl-lg-icon: 1rem; --ds-ctl-lg-min: 2.125rem;  /* 34px */
     --ds-field-gap: 0.25rem; --ds-form-gap: 0.75rem; --ds-stack: 0.5rem; --ds-card-p: 1rem; --ds-dialog-p: 1rem; --ds-row-py: 0.375rem; --ds-row-px: 0.75rem;
   }
 
   [data-density='comfortable'] {
     --ds-ctl-xs-px: 0.625rem; --ds-ctl-xs-py: 0.25rem; --ds-ctl-xs-gap: 0.375rem; --ds-ctl-xs-text: 0.8125rem; --ds-ctl-xs-lh: 1.25rem; --ds-ctl-xs-icon: 0.875rem; --ds-ctl-xs-min: 1.75rem;  /* 28px */
-    --ds-ctl-sm-px: 0.875rem; --ds-ctl-sm-py: 0.4375rem; --ds-ctl-sm-gap: 0.375rem; --ds-ctl-sm-text: 0.875rem; --ds-ctl-sm-lh: 1.375rem; --ds-ctl-sm-icon: 1rem; --ds-ctl-sm-min: 2.25rem;  /* 36px */
+    --ds-ctl-sm-px: 0.75rem; --ds-ctl-sm-py: 0.5rem; --ds-ctl-sm-gap: 0.375rem; --ds-ctl-sm-text: 0.875rem; --ds-ctl-sm-lh: 1.25rem; --ds-ctl-sm-icon: 1rem; --ds-ctl-sm-min: 2.25rem;  /* 36px */
     --ds-ctl-md-px: 1.125rem; --ds-ctl-md-py: 0.625rem; --ds-ctl-md-gap: 0.5rem; --ds-ctl-md-text: 0.9375rem; --ds-ctl-md-lh: 1.375rem; --ds-ctl-md-icon: 1rem; --ds-ctl-md-min: 2.625rem;  /* 42px */
     --ds-ctl-lg-px: 1.5rem; --ds-ctl-lg-py: 0.875rem; --ds-ctl-lg-gap: 0.5rem; --ds-ctl-lg-text: 0.9375rem; --ds-ctl-lg-lh: 1.375rem; --ds-ctl-lg-icon: 1.125rem; --ds-ctl-lg-min: 3.125rem;  /* 50px */
     --ds-field-gap: 0.5rem; --ds-form-gap: 1.25rem; --ds-stack: 1rem; --ds-card-p: 1.75rem; --ds-dialog-p: 1.5rem; --ds-row-py: 0.875rem; --ds-row-px: 1.25rem;
@@ -415,7 +415,9 @@
   --text-caption--line-height: calc(1.125 / 0.8125);
 }
 
-/* Row padding (lists, settings rows, table cells): two density values, so two utilities. */
+/* Row padding (lists, settings rows): two density values, so two utilities. Table cells and dialog headers keep
+   their own `py-4` (16px) on purpose: `py-row` is 10px at the defaults and would shrink them. They follow neither
+   density nor scale yet; a `--ds-cell-py` / `--ds-dialog-header-py` pair (default 1rem) is the way to add that. */
 @utility py-row {
   padding-block: calc(var(--ds-row-py) * var(--ds-k));
 }
