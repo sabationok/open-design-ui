@@ -41,9 +41,6 @@ Look changes at the defaults, on purpose: menu rows (`Menu`, `OptionsMenu`) are 
 `xs` field's text is 16px on phones (was 12); `TabsList` (default `sm`) is 36 on desktop with 13px text and 10px
 side padding (was 14px and 12px, so ~15px narrower) and 40 on phones (was a fixed 36): the old trigger matched no
 step (the `sm` height with the `md` text), pass `size="md"` for the `md` text at 40 / 48.
-Dialogs pad by `--ds-dialog-p` (20px): a plain `Dialog` / `AlertDialog` and the `useDialogs()` confirm,
-alert and prompt are 20 on desktop (were 24) and on phones (were 16); a `Modal` on phones lost the extra 16px frame
-it got from the dialog's phone padding (its header, body and footer now reach the sheet's edges, as on desktop).
 Table cells take their side padding from `--ds-row-px`; their vertical padding stays 16px (`--ds-row-py` is 10).
 
 New for local controls: `CONTROL_STEP`, `CONTROL_BASE`, `CONTROL_ICON_ONLY`, `CONTROL_FIELD_TEXT`,

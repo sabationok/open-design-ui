@@ -42,8 +42,9 @@ export function Modal({
       <DialogContent
         hideClose
         aria-describedby={undefined}
+        // Desktop: the parts pad themselves (p-dialog). Phone: the sheet keeps the dialog's card frame and home-indicator inset.
         className={cn(
-          'flex w-[calc(100%-2rem)] flex-col gap-0 rounded-xl bg-popover p-0 pb-[env(safe-area-inset-bottom)] text-popover-foreground',
+          'flex w-[calc(100%-2rem)] flex-col gap-0 rounded-xl bg-popover sm:p-0 text-popover-foreground',
           tall ? 'h-[80vh]' : 'max-h-[85vh]',
           wide ? 'max-w-[880px]' : 'max-w-[560px]',
           className,

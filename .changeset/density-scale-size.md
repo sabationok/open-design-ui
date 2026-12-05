@@ -41,6 +41,4 @@ Composite spacing from the density tokens:
 - `FormField` (`gap-field`), `FormCard` (`p-card`, `gap-form`, footer `px-card`), `AuthCard` (`p-card`), `Section`
   and `ErrorScreen` (`gap-stack`), `PageHeader` toolbar (`gap-stack`), `ListRow`, `SettingsGroup`, `OverviewCard` rows
   (`px-row py-row`), `SettingsRow` and table cells (`px-row`), `Modal` / `Sheet` (`p-dialog`, `px-dialog`), `Dialog`,
-  `AlertDialog` (`p-dialog`), `DialogBody` (`gap-form`). No `max-sm:` padding left in them.
-- Look changes at the defaults: plain dialogs and `useDialogs()` confirms pad 20px (were 24 desktop / 16 phone); a
-  `Modal` on phones has no extra 16px frame.
+  `AlertDialog` (`p-card`), `DialogBody` (`gap-form`). No `max-sm:` padding left in them.
