@@ -16,11 +16,12 @@ const buttonVariants = cva(
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
-        // Geist scale: tiny 24 · small 32 · medium 40. Dashboards default to "small".
-        default: 'h-8 px-3',
-        sm: 'h-6 px-2 text-xs [&_svg]:size-3.5',
+        // Geist scale: tiny 24 · small 32 · medium 40. Dashboards default to "small" from `sm` (640px) up;
+        // on phones the default is medium (40), a touch-sized target. `sm` keeps 24 but grows its hit area to 40.
+        default: 'h-8 px-3 max-sm:h-10 max-sm:px-4',
+        sm: "h-6 px-2 text-xs [&_svg]:size-3.5 max-sm:relative max-sm:before:absolute max-sm:before:-inset-2 max-sm:before:content-['']",
         lg: 'h-10 px-4',
-        icon: 'h-8 w-8 p-0',
+        icon: 'size-8 p-0 max-sm:size-10',
       },
     },
     defaultVariants: {

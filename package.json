@@ -12,7 +12,8 @@
     "access": "public"
   },
   "files": [
-    "dist"
+    "dist",
+    "docs/patterns"
   ],
   "scripts": {
     "prepare": "tsup",
@@ -40,6 +41,10 @@
     "./data-table": {
       "types": "./dist/data-table/index.d.ts",
       "import": "./dist/data-table/index.js"
+    },
+    "./patterns": {
+      "types": "./dist/patterns/index.d.ts",
+      "import": "./dist/patterns/index.js"
     },
     "./styles/theme.css": "./dist/styles/theme.css"
   },

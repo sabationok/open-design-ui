@@ -98,7 +98,7 @@ export function SearchSelect<V extends string = string>({
         disabled={disabled}
         className={cn(
           'flex items-center gap-2 rounded-md border border-input bg-background px-2 text-foreground transition-colors hover:border-ds-gray-alpha-500 focus-visible:outline-none focus-visible:shadow-ds-input-focus disabled:cursor-not-allowed disabled:bg-ds-background-200 disabled:text-ds-gray-700',
-          size === 'md' ? 'h-8 w-full text-sm' : 'h-7 min-w-28 text-xs',
+          size === 'md' ? 'h-8 w-full text-sm max-sm:h-10 max-sm:text-base' : 'h-7 min-w-28 text-xs',
         )}
         onClick={() => {
           if (open) return close(false);

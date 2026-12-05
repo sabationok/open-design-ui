@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../lib/utils';
+import { InfoTip } from '../atoms/InfoTip';
 
 export interface PageHeaderProps {
   /**
@@ -8,7 +9,10 @@ export interface PageHeaderProps {
    */
   children?: ReactNode;
   title?: ReactNode;
+  /** One short line under the title. Explanations go to `hint`, not here. */
   description?: ReactNode;
+  /** How the page works: an (i) next to the title that shows this text on hover / tap. */
+  hint?: ReactNode;
   actions?: ReactNode;
   /** Small line above the title (back link, breadcrumb). */
   eyebrow?: ReactNode;
@@ -17,16 +21,22 @@ export interface PageHeaderProps {
 
 // Two shapes: `children` → full-width bordered bar (dashboard toolbar);
 // `title`/`description`/`actions`/`eyebrow` → page heading block (used by `Page`).
-export function PageHeader({ children, title, description, actions, eyebrow, className }: PageHeaderProps) {
+export function PageHeader({ children, title, description, hint, actions, eyebrow, className }: PageHeaderProps) {
   const structured = title != null || description != null || actions != null || eyebrow != null;
   if (!structured) {
     return <div className={cn('flex items-center gap-3 border-b border-border px-6 py-4', className)}>{children}</div>;
   }
   return (
-    <header className={cn('mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3', className)}>
+    // Phones: the action goes under the title; from sm up it sits at the end of the title row.
+    <header className={cn('mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-4', className)}>
       <div className="min-w-0">
         {eyebrow && <div className="mb-1 text-[13px] text-muted-foreground">{eyebrow}</div>}
-        {title && <h1 className="truncate text-2xl font-semibold tracking-tight text-foreground">{title}</h1>}
+        {title && (
+          <div className="flex min-w-0 items-center gap-1.5">
+            <h1 className="truncate text-2xl font-semibold tracking-tight text-foreground max-sm:text-xl">{title}</h1>
+            {hint && <InfoTip text={hint} />}
+          </div>
+        )}
         {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -40,6 +50,8 @@ export type PageWidth = keyof typeof PAGE_WIDTH;
 export interface PageProps {
   title?: ReactNode;
   description?: ReactNode;
+  /** (i) next to the title with how the page works. */
+  hint?: ReactNode;
   actions?: ReactNode;
   /** Small line above the title (back link, breadcrumb). */
   eyebrow?: ReactNode;
@@ -53,11 +65,12 @@ export interface PageProps {
 }
 
 // Standard page frame: header (title, meta, actions) + padded, centred body with vertical rhythm.
-export function Page({ title, description, actions, eyebrow, toolbar, sticky, width = 'md', children, className }: PageProps) {
+export function Page({ title, description, hint, actions, eyebrow, toolbar, sticky, width = 'md', children, className }: PageProps) {
   const header = (title || actions) && (
     <PageHeader
       title={title}
       description={description}
+      hint={hint}
       actions={actions}
       eyebrow={eyebrow}
       className={sticky ? 'mb-0' : toolbar ? 'mb-4' : undefined}

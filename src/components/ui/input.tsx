@@ -17,7 +17,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type,
       type={type}
       list={withList ? listId : list}
       className={cn(
-        'border-input bg-background placeholder:text-ds-gray-700 flex h-8 w-full rounded-md border px-3 py-1 text-sm transition-shadow file:border-0 file:bg-transparent file:text-sm file:font-medium hover:border-ds-gray-alpha-500 focus-visible:outline-none focus-visible:shadow-ds-input-focus disabled:cursor-not-allowed disabled:bg-ds-background-200 disabled:text-ds-gray-700 aria-[invalid=true]:border-ds-red-700',
+        'border-input bg-background placeholder:text-ds-gray-700 flex h-8 w-full rounded-md border px-3 py-1 text-sm transition-shadow max-sm:h-10 max-sm:text-base file:border-0 file:bg-transparent file:text-sm file:font-medium hover:border-ds-gray-alpha-500 focus-visible:outline-none focus-visible:shadow-ds-input-focus disabled:cursor-not-allowed disabled:bg-ds-background-200 disabled:text-ds-gray-700 aria-[invalid=true]:border-ds-red-700',
         className,
       )}
       ref={ref}

@@ -8,6 +8,7 @@ export default defineConfig({
     'atoms/index': 'src/atoms/index.ts',
     'molecules/index': 'src/molecules/index.ts',
     'data-table/index': 'src/data-table/index.ts',
+    'patterns/index': 'src/patterns/index.ts',
   },
   format: ['esm'],
   dts: true,

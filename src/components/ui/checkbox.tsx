@@ -7,13 +7,15 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
   indeterminate?: boolean;
   /** Inline label; clicking it toggles the box. */
   label?: React.ReactNode;
+  /** One muted helper line under the label (consent details, what the option does). Needs `label`. */
+  description?: React.ReactNode;
   /** Classes for the outer <label>/<span> wrapper. */
   wrapperClassName?: string;
 }
 
 // Native checkbox with a Geist face: 16px, 4px radius, gray-1000 when checked.
 const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
-  ({ className, wrapperClassName, indeterminate = false, label, disabled, ...props }, ref) => {
+  ({ className, wrapperClassName, indeterminate = false, label, description, disabled, ...props }, ref) => {
     const inner = React.useRef<HTMLInputElement>(null);
     React.useImperativeHandle(ref, () => inner.current!);
     React.useEffect(() => {
@@ -22,7 +24,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
 
     const Icon = indeterminate ? Minus : Check;
     const box = (
-      <span className="relative inline-flex size-4 shrink-0">
+      <span className={cn('relative inline-flex size-4 shrink-0', label && 'mt-[calc((1lh-1rem)/2)]')}>
         <input
           ref={inner}
           type="checkbox"
@@ -53,13 +55,17 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     return (
       <label
         className={cn(
-          'inline-flex items-center gap-2 text-sm text-foreground',
+          // items-start + the box's 1lh offset: the box sits on the first text line when the label wraps.
+          'inline-flex items-start gap-2 text-sm text-foreground',
           disabled ? 'cursor-not-allowed text-ds-gray-700' : 'cursor-pointer',
           wrapperClassName,
         )}
       >
         {box}
-        <span className="min-w-0">{label}</span>
+        <span className="flex min-w-0 flex-col gap-0.5">
+          <span>{label}</span>
+          {description && <span className="text-caption text-muted-foreground">{description}</span>}
+        </span>
       </label>
     );
   },

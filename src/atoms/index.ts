@@ -28,6 +28,7 @@ export { Sparkline, type SparklineProps, type SparklineTone } from './Sparkline'
 export { IconTile, type IconTileProps } from './IconTile';
 export { PathLabel, PathFlow, type PathLabelProps, type PathFlowProps } from './PathLabel';
 export { InfoTip, type InfoTipProps } from './InfoTip';
+export { Avatar, type AvatarProps, type AvatarSize } from './Avatar';
 export { TabsGroup, type TabsGroupProps, type TabsGroupItem, type TabsGroupLink, type TabsGroupInMemoryProps, type TabsGroupUrlProps, type TabsGroupHashProps } from './TabsGroup';
 export { IconButton, type IconButtonProps } from './IconButton';
 export { IconLink, type IconLinkProps } from './IconLink';

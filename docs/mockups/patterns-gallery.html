@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<title>@open_design/ui · patterns gallery — mockup</title>
+<link rel="stylesheet" href="../../src/styles/theme.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--ds-background-200); color: var(--ds-gray-1000); font-size: 14px; -webkit-font-smoothing: antialiased; }
+  .sheet { display: none; gap: 32px; padding: 32px; align-items: flex-start; }
+  .sheet.on { display: flex; }
+  .col { display: flex; flex-direction: column; gap: 12px; }
+  .colTitle { font-size: 15px; font-weight: 600; }
+  .colTitle small { font-weight: 400; color: var(--ds-gray-900); margin-left: 6px; }
+  .pair { display: flex; gap: 20px; align-items: flex-start; }
+  .tag { font: 500 11px ui-monospace, Menlo, monospace; color: var(--ds-gray-900); margin-bottom: 6px; }
+  .note { font-size: 12.5px; line-height: 1.5; color: var(--ds-gray-900); max-width: 100%; }
+  .note b { color: var(--ds-gray-1000); font-weight: 600; }
+  .note code, .mono { font: 11.5px ui-monospace, Menlo, monospace; }
+
+  /* device frames */
+  .phone { width: 390px; min-height: 300px; background: var(--ds-background-200); border: 1px solid var(--ds-gray-alpha-400); border-radius: 28px; padding: 44px 16px 28px; position: relative; font-size: 15px; }
+  .phone::before { content: ''; position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 96px; height: 22px; border-radius: 12px; background: var(--ds-gray-1000); opacity: .9; }
+  .desk { background: var(--ds-background-200); border: 1px solid var(--ds-gray-alpha-400); border-radius: 12px; padding: 40px 24px 24px; position: relative; }
+  .desk::before { content: '● ● ●'; position: absolute; top: 10px; left: 14px; font-size: 8px; letter-spacing: 2px; color: var(--ds-gray-600); }
+  .desk.page { background: var(--ds-background-100); }
+
+  /* primitives (lib look) */
+  .card { background: var(--ds-background-100); border: 1px solid var(--ds-gray-alpha-400); border-radius: 12px; box-shadow: var(--ds-shadow-small); }
+  .stack { display: flex; flex-direction: column; }
+  .g1 { gap: 4px; } .g2 { gap: 8px; } .g3 { gap: 12px; } .g4 { gap: 16px; } .g6 { gap: 24px; }
+  .rowf { display: flex; align-items: center; }
+  .center { text-align: center; align-items: center; }
+  .h-title { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .h-page { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .h-card { font-size: 16px; font-weight: 600; }
+  .muted { color: var(--ds-gray-900); }
+  .t13 { font-size: 13px; } .t12 { font-size: 12px; } .t14 { font-size: 14px; }
+  .lbl { font-size: 13px; font-weight: 500; }
+  .input { height: 32px; border: 1px solid var(--ds-gray-alpha-400); border-radius: 6px; background: var(--ds-background-100); padding: 0 10px; display: flex; align-items: center; font-size: 14px; color: var(--ds-gray-700); width: 100%; }
+  .btn { height: 32px; border-radius: 6px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 500; white-space: nowrap; border: 1px solid transparent; }
+  .btn.sm { height: 24px; padding: 0 8px; font-size: 12px; }
+  .btn.w { width: 100%; }
+  .primary { background: var(--ds-gray-1000); color: var(--ds-background-100); }
+  .outline { background: var(--ds-background-100); border-color: var(--ds-gray-alpha-400); }
+  .danger { background: var(--ds-red-800, #e5484d); background: var(--ds-red-700); color: #fff; }
+  .dangerOutline { background: var(--ds-background-100); border-color: var(--ds-red-400); color: var(--ds-red-900); }
+  .link { color: var(--ds-gray-1000); text-decoration: underline; text-underline-offset: 4px; }
+  .linkMuted { color: var(--ds-gray-900); text-decoration: underline; text-underline-offset: 4px; }
+  .divider { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--ds-gray-900); }
+  .divider::before, .divider::after { content: ''; height: 1px; flex: 1; background: var(--ds-gray-alpha-400); }
+  .box { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--ds-gray-alpha-600); flex-shrink: 0; background: var(--ds-background-100); }
+  .box.on { background: var(--ds-gray-1000); border-color: var(--ds-gray-1000); position: relative; }
+  .box.on::after { content: '✓'; color: #fff; font-size: 11px; position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; }
+  .badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .b-ok { background: var(--vui-success-bg); color: var(--vui-success-text); }
+  .b-warn { background: var(--vui-warning-bg); color: var(--vui-warning-text); }
+  .b-neu { border: 1px solid var(--ds-gray-alpha-500); color: var(--ds-gray-900); }
+  .avatar { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 500; flex-shrink: 0; }
+  .av1 { background: var(--ds-blue-700); } .av2 { background: var(--ds-green-700); } .av3 { background: var(--ds-purple-700, #8e4ec6); }
+  .frame { background: var(--ds-background-100); border: 1px solid var(--ds-gray-alpha-400); border-radius: 12px; overflow: hidden; }
+  .lrow { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--ds-gray-alpha-400); min-height: 52px; }
+  .lrow:first-child { border-top: 0; }
+  .grow { flex: 1; min-width: 0; }
+  .trunc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kebab { width: 32px; height: 32px; border-radius: 6px; display: grid; place-items: center; color: var(--ds-gray-900); font-weight: 700; letter-spacing: 1px; flex-shrink: 0; }
+  .icon { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--ds-gray-alpha-400); display: grid; place-items: center; color: var(--ds-gray-900); background: var(--ds-background-100); font-size: 18px; }
+  .info { width: 16px; height: 16px; border-radius: 999px; border: 1px solid var(--ds-gray-alpha-500); display: inline-grid; place-items: center; font-size: 10px; color: var(--ds-gray-900); vertical-align: middle; margin-left: 6px; }
+  .footer { border-top: 1px solid var(--ds-gray-alpha-400); background: var(--ds-background-200); border-radius: 0 0 12px 12px; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .cell { width: 40px; height: 48px; border: 1px solid var(--ds-gray-alpha-400); border-radius: 6px; background: var(--ds-background-100); display: grid; place-items: center; font: 500 20px ui-monospace, Menlo, monospace; }
+  .cell.focus { box-shadow: var(--ds-input-focus); }
+  .scrim { background: rgb(0 0 0 / .32); border-radius: 0 0 27px 27px; }
+  .sheetUp { background: var(--ds-background-100); border-radius: 16px 16px 0 0; padding: 8px 16px 20px; }
+  .grabber { width: 36px; height: 5px; border-radius: 3px; background: var(--ds-gray-alpha-500); margin: 0 auto 12px; }
+  .dialog { background: var(--ds-background-100); border-radius: 8px; box-shadow: var(--ds-shadow-large), 0 0 0 1px var(--ds-gray-alpha-400); width: 400px; }
+
+  /* phone sizing (proposal) */
+  .phone .input { height: 40px; font-size: 16px; }
+  .phone .btn { height: 40px; font-size: 15px; }
+  .phone .btn.sm { height: 32px; font-size: 13px; }
+  .phone .lbl { font-size: 14px; }
+  .phone .t13 { font-size: 14px; }
+  .phone .lrow { min-height: 56px; }
+  .phone .kebab { width: 40px; height: 40px; }
+  .phone .cell { width: 48px; height: 56px; }
+
+  /* change marks (global mockup legend) */
+  .new { outline: 2px solid var(--ds-blue-700); outline-offset: 3px; border-radius: 8px; position: relative; }
+  .moves { outline: 2px dashed var(--ds-purple-700, #8e4ec6); outline-offset: 3px; border-radius: 8px; position: relative; }
+  .mark { position: absolute; top: -12px; right: -6px; font: 600 10px ui-sans-serif, system-ui; padding: 2px 6px; border-radius: 999px; color: #fff; white-space: nowrap; z-index: 2; }
+  .mark.n { background: var(--ds-blue-700); }
+  .mark.m { background: var(--ds-purple-700, #8e4ec6); }
+
+  /* panel */
+  .panel { width: 420px; background: var(--ds-background-100); border: 1px solid var(--ds-gray-alpha-400); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 13px; line-height: 1.5; }
+  .panel h3 { font-size: 14px; font-weight: 600; }
+  .panel ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+  table.rules { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  table.rules td, table.rules th { border-top: 1px solid var(--ds-gray-alpha-400); padding: 6px 6px; text-align: left; vertical-align: top; }
+  table.rules th { font-weight: 600; color: var(--ds-gray-900); font-size: 11.5px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ SHEET 1: foundation + auth + verify ═══════════════════════ -->
+<section class="sheet" id="s1">
+
+  <div class="col" style="width:460px">
+    <div class="colTitle">Основа · телефон і десктоп <small>правила для всіх патернів</small></div>
+    <div class="panel" style="width:460px">
+      <table class="rules">
+        <tr><th></th><th>Телефон (&lt; 640)</th><th>Десктоп (≥ 640)</th></tr>
+        <tr><td>Кнопка, інпут, селект (md)</td><td><b>40</b> px</td><td>32 px (як зараз)</td></tr>
+        <tr><td>Шрифт у полі вводу</td><td><b>16</b> px (iOS не зумить)</td><td>14 px</td></tr>
+        <tr><td>Основний текст</td><td><b>15</b> px</td><td>14 px</td></tr>
+        <tr><td>Підпис, вторинний</td><td>14 px</td><td>13 px</td></tr>
+        <tr><td>Рядок списку</td><td>≥ <b>56</b> px, ⋯ = 40 px</td><td>≥ 52 px, ⋯ = 32 px</td></tr>
+        <tr><td>Поля сторінки / картки</td><td>16 / 16 px</td><td>24 / 24 px</td></tr>
+        <tr><td>Дії форми</td><td>на всю ширину, стопкою, головна зверху</td><td>у футері картки, справа, по ширині тексту</td></tr>
+        <tr><td>2+ дії в рядку</td><td>в одне ⋯ → нижній лист</td><td>кнопки в рядку</td></tr>
+        <tr><td>Меню, селект, підтвердження</td><td>нижній лист (sheet)</td><td>поповер / діалог по центру</td></tr>
+        <tr><td>Бічна панель деталей, фільтри</td><td>повноекранний лист</td><td>панель збоку / рядок фільтрів</td></tr>
+        <tr><td>Дрібні контроли (xs/sm) у таблицях, чіпах</td><td>без змін, але зона дотику ≥ 40</td><td>без змін</td></tr>
+      </table>
+      <h3>Flex чи grid</h3>
+      <ul>
+        <li><b>flex</b> — одна лінія: рядок списку, шапка «заголовок + дія», ряд кнопок, чіпи, стопка полів.</li>
+        <li><b>grid</b> — дві осі: картки огляду (1 → 2 → 3 колонки), пари коротких полів (1 → 2), кнопки провайдерів (1 → 2), плитки метрик (2 → 4).</li>
+        <li>Сітка завжди заповнює рядок: непарна остання картка тягнеться на всю ширину.</li>
+      </ul>
+      <h3>Джерела</h3>
+      <ul>
+        <li>Geist: шкала контролів 24 / 32 / 40 / 48, картки з футером, Danger zone.</li>
+        <li>shadcn: інпут <span class="mono">text-base md:text-sm</span>, блоки login / otp, ⋯ на мобільному.</li>
+        <li>Apple HIG: ціль дотику 44 pt, листи знизу замість поповерів, кнопки стопкою в алертах.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="colTitle">Auth · вхід <small>еталон — сторінка входу Mia ID</small></div>
+    <div class="pair">
+      <div>
+        <div class="tag">phone · 390</div>
+        <div class="phone" style="min-height:820px">
+          <div class="stack g6 center">
+            <div class="rowf g2" style="font-weight:600"><span class="avatar av1" style="width:24px;height:24px;font-size:12px">M</span> Mia ID</div>
+            <div class="card stack g6" style="padding:16px;width:100%;text-align:left">
+              <div class="stack g1 center"><div class="h-title">Sign in</div><div class="t13 muted">to continue to Fintrack</div></div>
+              <div class="stack g4">
+                <div class="stack g2"><div class="lbl">Email</div><div class="input">you@example.com</div></div>
+                <div class="stack g1"><div class="stack g2"><div class="lbl">Password</div><div class="input">••••••••</div></div><div class="t13 linkMuted" style="align-self:flex-end">Forgot password?</div></div>
+                <div class="rowf g2"><span class="box on"></span><span>Remember me</span></div>
+                <div class="new"><span class="mark n">40 на телефоні</span><div class="btn primary w">Sign in</div></div>
+              </div>
+              <div class="stack g3">
+                <div class="divider">or</div>
+                <div class="stack g2"><div class="btn outline w">G&nbsp; Google</div><div class="btn outline w">◐&nbsp; GitHub</div><div class="btn outline w">A&nbsp; Apple</div></div>
+              </div>
+            </div>
+            <div class="t13 muted">No Mia ID yet? <span class="link">Create one</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">desktop · 1024</div>
+        <div class="desk" style="width:640px;min-height:820px">
+          <div class="stack g6 center" style="padding-top:24px">
+            <div class="rowf g2" style="font-weight:600"><span class="avatar av1" style="width:24px;height:24px;font-size:12px">M</span> Mia ID</div>
+            <div class="card stack g6" style="padding:24px;width:384px;text-align:left">
+              <div class="stack g1 center"><div class="h-title">Sign in</div><div class="t13 muted">to continue to Fintrack</div></div>
+              <div class="stack g4">
+                <div class="stack g2"><div class="lbl">Email</div><div class="input">you@example.com</div></div>
+                <div class="stack g1"><div class="stack g2"><div class="lbl">Password</div><div class="input">••••••••</div></div><div class="t13 linkMuted" style="align-self:flex-end">Forgot password?</div></div>
+                <div class="rowf g2"><span class="box on"></span><span>Remember me</span></div>
+                <div class="btn primary w">Sign in</div>
+              </div>
+              <div class="stack g3">
+                <div class="divider">or</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn outline w">G&nbsp; Google</div><div class="btn outline w">◐&nbsp; GitHub</div><div class="btn outline w" style="grid-column:1/-1">A&nbsp; Apple</div></div>
+              </div>
+            </div>
+            <div class="t13 muted">No Mia ID yet? <span class="link">Create one</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note" style="width:1050px"><b>Порядок:</b> знак → картка (заголовок + підзаголовок по центру → поля → своя головна дія на всю ширину → «or» → провайдери) → рядок посилань по центру під карткою. Картка до <span class="mono">384</span>, відступ <span class="mono">24</span> (телефон <span class="mono">16</span>), між зонами <span class="mono">24</span>, між полями <span class="mono">16</span>, заголовок <span class="mono">20/600</span>. Провайдери: одна колонка на телефоні, дві з <span class="mono">640</span>; непарний останній на весь рядок. «Forgot password?» — під полем пароля справа, бо стосується саме поля. Закрита реєстрація → посилання «Create one» сховане.</div>
+  </div>
+
+  <div class="col">
+    <div class="colTitle">Auth · код підтвердження <small>нове</small></div>
+    <div class="pair">
+      <div>
+        <div class="tag">phone · 390</div>
+        <div class="phone" style="min-height:520px">
+          <div class="card stack g6" style="padding:16px">
+            <div class="stack g1 center"><div class="h-title">Check your email</div><div class="t13 muted">We sent a 6-digit code to<br/><b style="color:var(--ds-gray-1000);font-weight:500">olena@example.com</b></div></div>
+            <div class="rowf" style="gap:6px;justify-content:center"><div class="cell">4</div><div class="cell">8</div><div class="cell focus"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+            <div class="btn primary w">Verify</div>
+            <div class="t13 muted" style="text-align:center">Didn’t get it? Resend in 0:42 · <span class="link">Change email</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">desktop</div>
+        <div class="desk" style="width:440px;min-height:520px">
+          <div class="card stack g6" style="padding:24px;width:384px;margin:0 auto">
+            <div class="stack g1 center"><div class="h-title">Check your email</div><div class="t13 muted">We sent a 6-digit code to <b style="color:var(--ds-gray-1000);font-weight:500">olena@example.com</b></div></div>
+            <div class="rowf" style="gap:8px;justify-content:center"><div class="cell">4</div><div class="cell">8</div><div class="cell focus"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+            <div class="btn primary w">Verify</div>
+            <div class="t13 muted" style="text-align:center">Didn’t get it? Resend in 0:42 · <span class="link">Change email</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note" style="width:860px">Та сама картка входу. Клітинки <span class="mono">40×48</span> (телефон <span class="mono">48×56</span>), моно-шрифт <span class="mono">20</span>, одне поле під капотом (вставка коду цілим, автозаповнення з SMS / пошти), автопідтвердження після останньої цифри. «Надіслати ще раз» — текст із таймером, потім посилання.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SHEET 2: settings ═══════════════════════ -->
+<section class="sheet" id="s2">
+  <div class="col">
+    <div class="colTitle">Settings · огляд <small>картки-розділи</small></div>
+    <div class="pair">
+      <div>
+        <div class="tag">phone · 390</div>
+        <div class="phone" style="min-height:760px">
+          <div class="stack g4">
+            <div class="h-title">Account</div>
+            <div class="card"><div class="rowf" style="justify-content:space-between;padding:14px 16px 6px"><b class="t14">Profile</b><span class="t13 link">Open</span></div>
+              <div class="rowf" style="justify-content:space-between;padding:10px 16px;border-top:1px solid var(--ds-gray-alpha-400)"><span>Name</span><span class="muted">Olena K.</span></div>
+              <div class="rowf" style="justify-content:space-between;padding:10px 16px;border-top:1px solid var(--ds-gray-alpha-400)"><span>Email</span><span class="muted trunc" style="max-width:170px">olena@example.com</span></div></div>
+            <div class="card"><div class="rowf" style="justify-content:space-between;padding:14px 16px 6px"><b class="t14">Security</b><span class="t13 link">Open</span></div>
+              <div class="rowf" style="justify-content:space-between;padding:10px 16px;border-top:1px solid var(--ds-gray-alpha-400)"><div class="stack"><span>Password</span><span class="t13 muted">Changed 3 months ago</span></div></div>
+              <div class="rowf" style="justify-content:space-between;padding:10px 16px;border-top:1px solid var(--ds-gray-alpha-400)"><span>Two-factor</span><span class="badge b-warn">Off</span></div></div>
+            <div class="card"><div class="rowf" style="justify-content:space-between;padding:14px 16px 6px"><b class="t14">Sessions</b><span class="t13 link">Open</span></div>
+              <div class="rowf" style="justify-content:space-between;padding:10px 16px;border-top:1px solid var(--ds-gray-alpha-400)"><span>Active devices</span><span class="muted">3</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">desktop · 1024 (md: 2 колонки, xl: 3)</div>
+        <div class="desk page" style="width:760px;min-height:760px">
+          <div class="stack g6">
+            <div class="h-page">Account</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="card"><div class="rowf" style="justify-content:space-between;padding:14px 16px 6px"><b class="t14">Profile</b><span class="t13 link">Open</span></div>
+                <div class="rowf" style="justify-content:space-between;padding:10px 16px;border-top:1px solid var(--ds-gray-alpha-400)"><span>Name</span><span class="muted">Olena K.</span></div>
+                <div class="rowf" style="justify-content:space-between;padding:10px 16px;border-top:1px solid var(--ds-gray-alpha-400)"><span>Email</span><span class="muted">olena@example.com</span></div></div>
+              <div class="card"><div class="rowf" style="justify-content:space-between;padding:14px 16px 6px"><b class="t14">Security</b><span class="t13 link">Open</span></div>
+                <div class="rowf" style="justify-content:space-between;padding:10px 16px;border-top:1px solid var(--ds-gray-alpha-400)"><div class="stack"><span>Password</span><span class="t13 muted">Changed 3 months ago</span></div></div>
+                <div class="rowf" style="justify-content:space-between;padding:10px 16px;border-top:1px solid var(--ds-gray-alpha-400)"><span>Two-factor</span><span class="badge b-warn">Off</span></div></div>
+              <div class="card new" style="grid-column:1/-1"><span class="mark n">непарна — на весь рядок</span><div class="rowf" style="justify-content:space-between;padding:14px 16px 6px"><b class="t14">Sessions</b><span class="t13 link">Open</span></div>
+                <div class="rowf" style="justify-content:space-between;padding:10px 16px;border-top:1px solid var(--ds-gray-alpha-400)"><span>Active devices</span><span class="muted">3</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note" style="width:1190px">grid <span class="mono">1 → 2 (md) → 3 (xl)</span>, проміжок <span class="mono">16</span>, непарна остання — на весь рядок. Шапка картки: назва <span class="mono">14/600</span> + одне «Open». Рядок: мітка (+ один рядок стану) на початку, значення чи дія в кінці. Картка з одним рядком зливається з сусідньою.</div>
+  </div>
+
+  <div class="col">
+    <div class="colTitle">Settings · картка форми із Save <small>нове, з Geist</small></div>
+    <div class="pair">
+      <div>
+        <div class="tag">phone</div>
+        <div class="phone" style="min-height:360px">
+          <div class="card">
+            <div class="stack g3" style="padding:16px">
+              <div class="h-card">Display name</div>
+              <div class="t13 muted">How you appear to other members of the workspace.</div>
+              <div class="input" style="color:var(--ds-gray-1000)">Olena K.</div>
+            </div>
+            <div class="footer moves" style="flex-direction:column;align-items:stretch;padding:12px 16px;gap:10px"><span class="mark m">стопкою на телефоні</span><span class="t13 muted">Up to 32 characters.</span><div class="btn primary w">Save</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">desktop</div>
+        <div class="desk page" style="width:620px;min-height:360px">
+          <div class="card">
+            <div class="stack g3" style="padding:24px">
+              <div class="h-card">Display name</div>
+              <div class="t14 muted">How you appear to other members of the workspace.</div>
+              <div class="input" style="color:var(--ds-gray-1000);max-width:300px">Olena K.</div>
+            </div>
+            <div class="footer"><span class="t13 muted">Up to 32 characters.</span><div class="btn primary">Save</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note" style="width:1050px">Одна картка = одне налаштування і одна кнопка. Тіло: назва <span class="mono">16/600</span>, опис <span class="mono">14</span> сірим, поле до <span class="mono">300</span>. Футер на сірому тлі з лінією: підказка зліва, Save справа; Save неактивна, поки нічого не змінено. Телефон: підказка, під нею Save на всю ширину.</div>
+  </div>
+
+  <div class="col">
+    <div class="colTitle">Settings · небезпечна зона <small>нове</small></div>
+    <div class="pair">
+      <div>
+        <div class="tag">desktop · картка</div>
+        <div class="desk page" style="width:560px">
+          <div class="card" style="border-color:var(--ds-red-400)">
+            <div class="stack g3" style="padding:24px"><div class="h-card">Delete project</div><div class="t14 muted">Permanently removes the project, its deployments and domains. This cannot be undone.</div></div>
+            <div class="footer" style="background:var(--ds-red-100);border-top-color:var(--ds-red-400)"><span></span><div class="btn danger">Delete project</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">desktop · підтвердження</div>
+        <div class="desk" style="width:480px;background:rgb(0 0 0 / .32)">
+          <div class="dialog" style="margin:0 auto">
+            <div class="stack g3" style="padding:24px">
+              <div class="h-card">Delete project?</div>
+              <div class="t14 muted">This permanently removes <b style="color:var(--ds-gray-1000)">fintrack-web</b> and its 14 deployments.</div>
+              <div class="stack g2 new"><span class="mark n">впиши назву</span><div class="lbl">Type <span class="mono">fintrack-web</span> to confirm</div><div class="input"></div></div>
+            </div>
+            <div class="footer" style="border-radius:0 0 8px 8px;justify-content:flex-end"><div class="btn outline">Cancel</div><div class="btn danger" style="opacity:.5">Delete</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note" style="width:1060px">Червона рамка і футер — лише тут. Кнопка в картці не видаляє, а відкриває підтвердження; «Delete» активна, коли назву вписано точно. Телефон: та сама картка, футер стопкою; підтвердження — нижній лист (див. наступний аркуш).</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SHEET 3: lists, header, dialogs, states ═══════════════════════ -->
+<section class="sheet" id="s3">
+  <div class="col">
+    <div class="colTitle">List · рядок із діями</div>
+    <div class="pair">
+      <div>
+        <div class="tag">phone</div>
+        <div class="phone" style="min-height:560px;padding-bottom:0">
+          <div class="frame">
+            <div class="lrow"><div class="grow stack"><b class="t14 trunc">api.fintrack.dev</b><span class="t13 muted trunc">Production · 2 min ago</span></div><span class="badge b-ok">Live</span><div class="kebab moves" style="outline-offset:1px"><span class="mark m">2 дії → ⋯</span>⋯</div></div>
+            <div class="lrow"><div class="grow stack"><b class="t14 trunc">worker-eu-west-1</b><span class="t13 muted trunc">Preview · 1 h ago</span></div><span class="badge b-neu">Paused</span><div class="kebab">⋯</div></div>
+          </div>
+          <div class="scrim" style="margin:24px -16px 0;padding-top:120px">
+            <div class="sheetUp stack g2"><div class="grabber"></div><div class="t13 muted" style="text-align:center;padding-bottom:4px">api.fintrack.dev</div><div class="btn outline w">Restart</div><div class="btn dangerOutline w">Delete…</div><div class="btn w" style="margin-top:4px">Cancel</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">desktop</div>
+        <div class="desk page" style="width:620px">
+          <div class="frame">
+            <div class="lrow"><div class="grow stack"><b class="t14 trunc">api.fintrack.dev</b><span class="t13 muted trunc">Production · 2 min ago</span></div><span class="badge b-ok">Live</span><div class="btn outline sm">Restart</div><div class="btn dangerOutline sm">Delete</div></div>
+            <div class="lrow"><div class="grow stack"><b class="t14 trunc">worker-eu-west-1</b><span class="t13 muted trunc">Preview · 1 h ago</span></div><span class="badge b-neu">Paused</span><div class="btn outline sm">Resume</div><div class="btn dangerOutline sm">Delete</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note" style="width:1050px">flex: назва + мета (<span class="mono">min-w-0</span>, обрізка) → статус → дії (<span class="mono">shrink-0</span>). Телефон: дві й більше дій — одне ⋯, воно відкриває нижній лист; руйнівна дія червона і веде до підтвердження. Назва ніколи не стискається до кількох літер.</div>
+  </div>
+
+  <div class="col">
+    <div class="colTitle">Auth · вибір акаунта</div>
+    <div class="phone" style="min-height:420px">
+      <div class="stack g4">
+        <div class="frame">
+          <div class="lrow"><span class="avatar av1">O</span><div class="grow stack"><b class="t14 trunc">Olena Kovalenko</b><span class="t13 muted trunc">olena@example.com</span></div><span class="badge b-ok">Signed in</span><div class="kebab">⋯</div></div>
+          <div class="lrow"><span class="avatar av2">T</span><div class="grow stack"><b class="t14 trunc">Taras</b><span class="t13 muted trunc">taras.work@company-with-long-name.com</span></div><span class="badge b-warn">Sign in again</span><div class="kebab">⋯</div></div>
+          <div class="lrow"><span class="avatar" style="background:var(--ds-gray-100);color:var(--ds-gray-900);font-size:18px">+</span><b class="t14 grow">Use another account</b></div>
+        </div>
+        <div class="t13 link" style="text-align:center">Sign out of all</div>
+      </div>
+    </div>
+    <div class="note" style="width:390px">Колонка аватарів є завжди (фото або літера на тоні з токенів). «Додати ще» стоїть у тій самій колонці. Пошта обрізається, бейдж і ⋯ лишаються.</div>
+  </div>
+
+  <div class="col">
+    <div class="colTitle">Page · шапка з підказкою</div>
+    <div class="pair">
+      <div>
+        <div class="tag">phone</div>
+        <div class="phone" style="min-height:220px"><div class="stack g3"><div class="stack g1"><div class="h-title">Webhooks <span class="info">i</span></div><div class="t13 muted">Endpoints that receive events.</div></div><div class="btn primary moves" style="align-self:flex-start"><span class="mark m">під заголовок</span>New endpoint</div></div></div>
+      </div>
+      <div>
+        <div class="tag">desktop</div>
+        <div class="desk page" style="width:560px;min-height:220px"><div class="rowf" style="justify-content:space-between;align-items:flex-start"><div class="stack g1"><div class="h-page">Webhooks <span class="info">i</span></div><div class="t14 muted">Endpoints that receive events.</div></div><div class="btn primary">New endpoint</div></div></div>
+      </div>
+    </div>
+    <div class="note" style="width:970px">Заголовок + (i) → один короткий рядок → дія сторінки. Пояснення живе в підказці (i), а не в підзаголовку. Десктоп: дія в кінці рядка заголовка; телефон: під заголовком.</div>
+
+    <div class="colTitle" style="margin-top:16px">Dialog · підтвердження</div>
+    <div class="pair">
+      <div>
+        <div class="tag">phone · нижній лист</div>
+        <div class="phone" style="min-height:330px;padding:0;overflow:hidden">
+          <div class="scrim" style="height:100%;min-height:330px;padding-top:120px;border-radius:27px;display:flex;flex-direction:column;justify-content:flex-end">
+            <div class="sheetUp stack g3"><div class="grabber"></div><div class="h-card">Sign out of all devices?</div><div class="t14 muted">You will need to sign in again on 3 devices.</div><div class="stack g2" style="margin-top:4px"><div class="btn danger w">Sign out of all</div><div class="btn outline w">Cancel</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">desktop · діалог</div>
+        <div class="desk" style="width:480px;min-height:330px;background:rgb(0 0 0 / .32)">
+          <div class="dialog" style="margin:40px auto 0">
+            <div class="stack g2" style="padding:24px"><div class="h-card">Sign out of all devices?</div><div class="t14 muted">You will need to sign in again on 3 devices.</div></div>
+            <div class="footer" style="border-radius:0 0 8px 8px;justify-content:flex-end"><div class="btn outline">Cancel</div><div class="btn danger">Sign out of all</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note" style="width:970px">Заголовок — сама дія зі знаком питання; тіло — наслідок одним реченням; кнопка називає дію, червона, коли губляться дані чи доступ. Десктоп: Cancel зліва, дія справа. Телефон: дія зверху на всю ширину, Cancel під нею.</div>
+  </div>
+
+  <div class="col">
+    <div class="colTitle">State · порожньо / помилка</div>
+    <div class="desk page" style="width:440px;min-height:240px"><div class="stack g3 center" style="padding:32px 0"><div class="icon">⌁</div><div class="stack g1 center"><b class="t14">No webhooks yet</b><div class="t13 muted">Add an endpoint to start receiving events.</div></div><div class="btn outline">New endpoint</div></div></div>
+    <div class="note" style="width:440px">Порожній список: значок, один рядок про те, чого нема, одна дія вперед. Сервер ще не готовий — той самий вигляд, без дії, текст «Coming soon».</div>
+    <div class="desk page" style="width:440px;min-height:280px"><div class="stack g4 center new" style="padding:40px 0"><span class="mark n">нове</span><div class="h-page">Page not found</div><div class="t14 muted">The link may be broken, or the page was moved.</div><div class="rowf g2"><div class="btn primary">Back to dashboard</div></div></div></div>
+    <div class="note" style="width:440px">Сторінка помилки: заголовок, один рядок, одна дія назад. Без кодів, шляхів і стеку. «Немає доступу» — той самий вигляд, дія «Switch account».</div>
+  </div>
+
+  <div class="col">
+    <div class="colTitle">Form · згода-чекбокс</div>
+    <div class="phone" style="min-height:200px"><div class="stack g4">
+      <div class="rowf g2" style="align-items:flex-start"><span class="box on" style="margin-top:3px"></span><div class="stack g1"><span>I agree to the <span class="link">Terms</span></span><span class="t13 muted">We email you only about your account.</span></div></div>
+      <div class="rowf g2" style="align-items:flex-start;opacity:.5;text-decoration:line-through"><span class="box"></span><b style="font-size:17px">I have read and agree to the terms and the privacy policy</b></div>
+    </div></div>
+    <div class="note" style="width:390px">Квадрат вирівняний з першим рядком тексту; мітка коротка, звичайна вага, розмір тексту; деталі — сірим рядком нижче. Закреслене — як не треба.</div>
+  </div>
+
+  <div class="col">
+    <div class="colTitle">Панель</div>
+    <div class="panel">
+      <h3>Легенда</h3>
+      <div class="rowf g2"><span style="width:28px;height:16px;border:2px solid var(--ds-blue-700);border-radius:4px"></span> нове або інше значення на телефоні</div>
+      <div class="rowf g2"><span style="width:28px;height:16px;border:2px dashed var(--ds-purple-700,#8e4ec6);border-radius:4px"></span> переїжджає на телефоні</div>
+      <div class="rowf g2"><span style="text-decoration:line-through;opacity:.5">так</span>&nbsp; як не треба</div>
+      <h3>Правило</h3>
+      <div>Застосунок бере готову композицію з ліби і доробляє її, а не збирає екран із примітивів. Цифри — у специфікації кожного патерну.</div>
+      <h3>Як це живе в лібі</h3>
+      <ul>
+        <li>Новий вхід <span class="mono">@open_design/ui/patterns</span>, сторіз у розділі <span class="mono">Patterns/…</span>, кожна на телефоні й десктопі.</li>
+        <li>Як у shadcn: готовий блок працює одразу, а збудований з експортованих частин, тож його можна доробити або зібрати інакше.</li>
+        <li>Специфікація з цифрами їде в пакеті, агент читає її з встановленої версії.</li>
+      </ul>
+      <h3>Не впевнений</h3>
+      <ul>
+        <li>Телефонні розміри вмикати за шириною екрана (простіше, видно в сторіз) чи за дотиковим екраном (планшет теж отримає великі)? Пропоную за шириною.</li>
+        <li>Основний текст на телефоні <b>15</b> — чи лишити 14, як у Geist, і збільшити лише поля?</li>
+        <li>Великі контроли на телефоні — для всієї ліби (кнопка, поле, селект) чи лише всередині патернів? Пропоную для всієї ліби, розмір md.</li>
+        <li>Тексти в мокапі — плейсхолдери.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const n = (location.hash || '#1').slice(1);
+  document.getElementById('s' + n).classList.add('on');
+</script>
+</body>
+</html>

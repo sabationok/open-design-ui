@@ -266,6 +266,10 @@
   --color-ds-gray-alpha-600: var(--ds-gray-alpha-600);
   --color-ds-blue-100: var(--ds-blue-100);
   --color-ds-blue-700: var(--ds-blue-700);
+  --color-ds-green-700: var(--ds-green-700);
+  --color-ds-amber-700: var(--ds-amber-700);
+  --color-ds-purple-700: var(--ds-purple-700);
+  --color-ds-pink-700: var(--ds-pink-700);
   --color-ds-blue-900: var(--ds-blue-900);
   --color-ds-red-100: var(--ds-red-100);
   --color-ds-red-400: var(--ds-red-400);
@@ -294,6 +298,25 @@
   --color-vui-accent-bg: var(--vui-accent-bg);
   --color-vui-accent-text: var(--vui-accent-text);
   --color-vui-accent-border: var(--vui-accent-border);
+}
+
+/* Type scale additions. Not `inline`: the class reads the variable, so the phone override below reaches it.
+   `text-caption` is secondary text (subtitles, hints, helper lines): 13px on desktop, 14px on phones. */
+@theme {
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: calc(1.125 / 0.8125);
+}
+
+/* Phones (below the `sm` breakpoint, 640px): body text 15px, secondary 14px. Controls get their touch size
+   in the components themselves (`max-sm:h-10`, inputs `max-sm:text-base` so iOS does not zoom on focus).
+   In @layer base: it beats Tailwind's theme layer, and an app can still override it. */
+@layer base {
+  @media (width < 40rem) {
+    :root {
+      --text-sm: 0.9375rem;
+      --text-caption: 0.875rem;
+    }
+  }
 }
 
 @keyframes vui-pulse {
