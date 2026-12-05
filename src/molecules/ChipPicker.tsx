@@ -128,7 +128,7 @@ export function ChipPicker({
       )}
       <div ref={fieldRef} className="relative flex gap-2">
         <input
-          className="h-8 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-sm text-foreground transition-shadow placeholder:text-ds-gray-700 hover:border-ds-gray-alpha-500 focus-visible:outline-none focus-visible:shadow-ds-input-focus aria-[invalid=true]:border-ds-red-700"
+          className="h-8 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-sm max-sm:h-10 max-sm:text-base text-foreground transition-shadow placeholder:text-ds-gray-700 hover:border-ds-gray-alpha-500 focus-visible:outline-none focus-visible:shadow-ds-input-focus aria-[invalid=true]:border-ds-red-700"
           placeholder={placeholder}
           aria-label={placeholder}
           value={text}

@@ -100,6 +100,13 @@ the library sets `aria-current` itself, so `NavLink` adds nothing. No provider a
 anchors and the active state follows `window.location`. Components use `useRouterAdapter()` (`Link`, `pathname`,
 `hash`, `navigate`, `isActive`) and `RouterLink` from `@open_design/ui` for their own links.
 
+## Screen patterns
+
+`@open_design/ui/patterns` holds ready screens shared across apps, grouped by module (auth: sign in, verify code;
+forms: form card, danger zone; settings: overview; states: error screen), each built from exported parts the app can recompose. The rules and numbers,
+including what changes on a phone (below the `sm` breakpoint: 40px controls, 16px inputs, 15px body text, dialogs as
+bottom sheets), are in [`docs/patterns/`](docs/patterns/README.md), shipped in the package.
+
 ## DataTable
 
 `ShadcnDataTable` (from `@open_design/ui/data-table`) renders `DataTableColumn`s — `key`, `header`, `getValue`,

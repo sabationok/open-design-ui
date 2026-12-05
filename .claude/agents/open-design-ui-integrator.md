@@ -42,6 +42,10 @@ session in another project uses it by briefing a general agent to read and follo
   (`npm view @open_design/ui@<version> readme` or `node_modules/@open_design/ui/README.md`).
 - The lib CHANGELOG (`node_modules/@open_design/ui/CHANGELOG.md`) for update mode.
 - `~/.claude/skills/open-design-ui/SKILL.md` for components, tokens and conventions.
+- The screen patterns gallery: specs in `node_modules/@open_design/ui/docs/patterns/` (shipped in the package; start
+  at its `README.md`) and the Storybook `Patterns/*` stories (phone and desktop). Pick a screen pattern (sign in,
+  verify code, settings overview, form card, danger zone, error / empty / confirm) there before building one in
+  the app.
 - The app's CLAUDE.md. If it says the app keeps local primitives and has no lib dependency, stop and ask the
   user before installing: that rule is theirs to change.
 
@@ -58,6 +62,20 @@ Copy the README block: `tailwindcss`, `tw-animate-css`, `@open_design/ui/styles/
 `@source` pointing at the lib's `dist` (path relative to the CSS file), the `dark` custom variant. App-wide
 defaults (`* { border-color }`, `body { font-family }`) go inside `@layer base`: an unlayered rule beats every
 utility and silently breaks lib borders and fonts. Check that the app has no second Tailwind setup or a v3 config.
+
+## Phone sizing (lib ≥ the release with `/patterns`)
+
+Below 640px the lib makes controls 40px, field text 16px, `text-sm` 15px and `text-caption` 14px, and opens dialogs
+as bottom sheets. Nothing to wire: it comes with `theme.css`. When migrating or updating, look at the app's screens
+at phone width: an explicit `className` height on a lib control becomes 40px there, and the app's own hardcoded
+`text-[13px]` stays 13px (use `text-caption`). The rules: `docs/patterns/foundations.md`.
+
+## Screen patterns
+
+Import ready screens from the `@open_design/ui/patterns` entry (no new peers). Each is built from exported parts:
+use the ready one, or recompose its parts when the app needs another order; never copy a pattern's markup into the
+app. A pattern that does not fit by props goes to open-design-ui-maintainer as a request. In migrate mode, an app's
+hand-built sign in, settings home or save-per-section card is a candidate to swap for the pattern.
 
 ## Own look (token overrides)
 
@@ -94,7 +112,7 @@ list of what is left local and why in the report.
 ## Checks
 
 App typecheck, build, lint; start the app (dev-dashboard-leased port) and look at a screen with links, a dialog
-and a table in light and dark. Report what you saw, not what should work.
+and a table in light and dark, at desktop and phone (390) width. Report what you saw, not what should work.
 
 ## Git
 

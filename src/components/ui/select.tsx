@@ -11,8 +11,8 @@ export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectE
 
 const SIZE = {
   sm: 'h-6 pl-2 pr-7 text-xs',
-  default: 'h-8 pl-3 pr-8 text-sm',
-  lg: 'h-10 pl-3 pr-9 text-sm',
+  default: 'h-8 pl-3 pr-8 text-sm max-sm:h-10 max-sm:text-base',
+  lg: 'h-10 pl-3 pr-9 text-sm max-sm:text-base',
 } as const;
 
 // Native <select> styled as a Geist control: keyboard, mobile pickers and autofill work out of the box.
