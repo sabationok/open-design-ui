@@ -34,16 +34,19 @@ export const CONTROL_ICON_ONLY = 'aspect-square min-w-(--ctl-min) px-0 justify-c
 
 /**
  * Text of a field you type into (input, textarea, select): the step's text, never below 16px on phones (iOS zooms the
- * page on focus below that; `--ds-input-text-min` is 16px in the phone block of theme.css). Goes after
- * `CONTROL_BASE`. To make one field's text smaller, override `--ctl-text` (`[--ctl-text:var(--text-xs)]`), not the
+ * page on focus below that; `--ds-input-text-min` is 16px in the phone block of theme.css), and the step's line
+ * height, never below 1.5× that floor (24px on phones, as the old `text-base`). It repeats the line height because
+ * tailwind-merge treats a font-size class as conflicting with an earlier `leading-*`, so `cn(CONTROL_BASE, …)` would
+ * otherwise drop `leading-(--ctl-lh)`. Goes after `CONTROL_BASE`. To make one field's text smaller, override `--ctl-text` (`[--ctl-text:var(--text-xs)]`), not the
  * font size, so the phone floor still holds.
  */
-export const CONTROL_FIELD_TEXT = 'text-[length:max(var(--ds-input-text-min),var(--ctl-text))]';
+export const CONTROL_FIELD_TEXT =
+  'text-[length:max(var(--ds-input-text-min),var(--ctl-text))] leading-[max(var(--ctl-lh),calc(var(--ds-input-text-min)*1.5))]';
 
 /**
- * Height of a one-line field (input, select): the step's line + paddings, never below its min. Browsers grow a native
- * field's content box to the font's normal line height (about 1.5× the text, more than the step's line height), so
- * without it an input renders 1–4px taller than a button of the same step. Scales with density, scale and font like
- * the rest of the step. Goes after `CONTROL_BASE`; not for textarea.
+ * Height of a one-line field (input, select): the step's line + paddings, never below its min. A guard that pins the
+ * box to the step even if a caller's class changes the line height or the browser sizes a native field's content box
+ * from its own metrics, so an input never renders taller than a button of the same step. Scales with density, scale
+ * and font like the rest of the step. Goes after `CONTROL_BASE`; not for textarea.
  */
 export const CONTROL_FIELD_HEIGHT = 'h-[max(var(--ctl-min),calc(var(--ctl-lh)+var(--ctl-py)*2))]';

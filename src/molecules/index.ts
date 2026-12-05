@@ -16,7 +16,7 @@ export { DetailSidePanel } from './DetailSidePanel';
 export { FilterBar } from './FilterBar';
 /** @deprecated Use Select. */
 export { FilterSelect } from './FilterSelect';
-export { SearchInput } from './SearchInput';
+export { SearchInput, type SearchInputProps } from './SearchInput';
 export { TabBar, NavTabs, type TabBarProps, type NavTabsProps, type NavTabItem } from './TabBar';
 export { TabButton } from './TabButton';
 export { FormField, type FormFieldProps } from './FormField';
