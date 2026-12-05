@@ -30,6 +30,7 @@ Breaking:
 | `size="xs"` on the same | unchanged |
 | `<Select size="sm">` (24px) / `size="default"` / `size="lg"` | `size="xs"` / drop / unchanged |
 | `<ToggleChip size="sm">` (22px) / `size="md"` (default, 29.5px) | `size="xs"` (24) / drop (default is now `sm`, 28) |
+| `<TabButtons size="sm">` (28) / `size="md"` (default, 33.5) | `size="xs"` (30) / drop (default is now `sm`, 34) |
 | `<TabsGroup size="xs">` (28) / `size="sm"` (36) / `size="md"` (default, 40) | `size="sm"` (28) / `size="md"` (32) / drop (default is now `lg`, 40) |
 | `Input`, `Textarea`, `SearchInput`, `TabsList` had no size | take `size` (default `md`; `TabsList` default `sm`) |
 | controls are fixed `height` | `min-height`: a `className="h-9"` on a lib control is a floor only where it is ≥ the step |
@@ -38,7 +39,7 @@ Breaking:
 Look changes at the defaults, on purpose: menu rows (`Menu`, `OptionsMenu`) are 40px on phones (were 32);
 `CodeInput` cells are squares of the `lg` step (44, were 40×48 desktop / 48×56 phone); a standalone `SearchInput` is
 32 / 40 (was ~36 / 40); `SearchSelect size="sm"` is 32 on phones (was 28) and its text 13px on desktop (was 12); an
-`xs` field's text is 16px on phones (was 12); `TabsList` (default `sm`) is 36 on desktop with 13px text and 10px
+`xs` field's text is 16px on phones (was 12); `TabButtons` is 34 on desktop (was 33.5) and 38 on phones (was 33.5; the `sm` step is 32 there); `JSONPathPicker` button and field are the `md` step, 32 / 40 (the button was ~34 with 12px text). `TabsList` (default `sm`) is 36 on desktop with 13px text and 10px
 side padding (was 14px and 12px, so ~15px narrower) and 40 on phones (was a fixed 36): the old trigger matched no
 step (the `sm` height with the `md` text), pass `size="md"` for the `md` text at 40 / 48.
 Table cells take their side padding from `--ds-row-px`; their vertical padding stays 16px (`--ds-row-py` is 10).

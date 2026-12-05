@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ListTree } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { CONTROL_BASE, CONTROL_STEP, type ControlSize } from '../lib/componentSize';
 import { JSONViewer } from './JSONViewer';
 import { SearchInput } from './SearchInput';
 
@@ -10,6 +11,8 @@ export interface JSONPathPickerProps {
   onChange: (path: string) => void;
   /** Sample JSON to pick a path from. Omit to fall back to manual entry only. */
   sample?: unknown;
+  /** A step of the density table (default `md`), shared by the field and the button so they line up. */
+  size?: ControlSize;
   placeholder?: string;
   className?: string;
 }
@@ -19,7 +22,7 @@ export interface JSONPathPickerProps {
  * tree and click a node to fill it in. Used wherever a `by_path` condition needs
  * a path (DataFilter, ContextFilter) — both flavors share the same path protocol.
  */
-export function JSONPathPicker({ value, onChange, sample, placeholder, className }: JSONPathPickerProps) {
+export function JSONPathPicker({ value, onChange, sample, placeholder, size = 'md', className }: JSONPathPickerProps) {
   const [treeOpen, setTreeOpen] = useState(false);
 
   return (
@@ -29,6 +32,7 @@ export function JSONPathPicker({ value, onChange, sample, placeholder, className
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder ?? 'e.g. data.customer.email'}
+          size={size}
           className="flex-1"
         />
         {sample !== undefined && (
@@ -36,13 +40,15 @@ export function JSONPathPicker({ value, onChange, sample, placeholder, className
             type="button"
             onClick={() => setTreeOpen((o) => !o)}
             className={cn(
-              'flex shrink-0 items-center gap-1 rounded-md border border-border px-2 py-[7px] text-[12px] text-muted-foreground hover:bg-ds-gray-alpha-100',
+              'flex shrink-0 items-center rounded-md border border-border text-muted-foreground hover:bg-ds-gray-alpha-100',
+              CONTROL_STEP[size],
+              CONTROL_BASE,
               treeOpen && 'bg-ds-background-200',
             )}
           >
-            <ListTree className="size-3.5" />
+            <ListTree />
             Pick from JSON
-            <ChevronDown className={cn('size-3 transition-transform', treeOpen && 'rotate-180')} />
+            <ChevronDown className={cn('transition-transform', treeOpen && 'rotate-180')} />
           </button>
         )}
       </div>

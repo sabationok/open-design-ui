@@ -28,7 +28,8 @@ Controls on the step table (breaking):
 - Renames: Button `sm` → `xs`, `default` → `md`, `icon` → boolean `iconOnly`; `ComponentSize` → `ControlSize`
   (`sm`/`md` → `md`, the 36px step is gone); `CONTROL_HEIGHT` / `CONTROL_SQUARE` → `CONTROL_STEP` + `CONTROL_BASE` /
   `CONTROL_ICON_ONLY`; Select `sm` → `xs`, `default` → `md`; ToggleChip `sm` → `xs`, `md` → `sm` (new default `sm`);
-  TabsGroup `xs` → `sm`, `sm` → `md`, `md` → `lg` (new default `lg`).
+  TabsGroup `xs` → `sm`, `sm` → `md`, `md` → `lg` (new default `lg`); TabButtons `sm` → `xs`, `md` → `sm` (new default
+  `sm`, `lg` is new); JSONPathPicker gets `size` (default `md`).
 - Controls use `min-height` from the step instead of a fixed height, and no `max-sm:` size classes: the phone block
   of the density table does that (Button `xs` keeps its 40px phone hit area).
 - Field text is never below 16px on phones (`--ds-input-text-min`, `CONTROL_FIELD_TEXT`).

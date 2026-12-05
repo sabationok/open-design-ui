@@ -25,7 +25,8 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           CONTROL_BASE,
           CONTROL_FIELD_HEIGHT,
           CONTROL_FIELD_TEXT,
-          // Room for the chevron: its inset + its size + a gap.
+          // Room for the chevron: its inset + its size + a gap. Comes after CONTROL_BASE on purpose, but a caller's `px-*`
+          // in className drops it through tailwind-merge (the chevron then overlaps long text).
           'pr-[calc(var(--ctl-px)+var(--ctl-icon)+0.25rem*var(--ds-k))]',
           className,
         )}

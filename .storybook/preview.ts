@@ -42,7 +42,7 @@ const preview: Preview = {
   initialGlobals: { density: 'default', densityPhone: 'comfortable', scale: '1', font: 'default' },
   decorators: [withAxes],
   parameters: {
-    // Patterns are checked at both widths: below 640px the lib switches to phone sizing (40px controls, sheets).
+    // Patterns are checked at both widths: below 640px the lib applies the phone density preset (`densityPhone`, sheets).
     viewport: {
       options: {
         phone: { name: 'Phone 390', styles: { width: '390px', height: '844px' }, type: 'mobile' },

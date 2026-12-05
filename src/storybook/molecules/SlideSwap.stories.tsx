@@ -16,7 +16,7 @@ export const Default: Story = {
       <div className="flex max-w-sm flex-col gap-3">
         <TabButtons
           label="Month"
-          size="sm"
+          size="xs"
           tabs={MONTHS.map((m) => ({ key: m, label: m }))}
           value={month}
           onChange={setMonth}
