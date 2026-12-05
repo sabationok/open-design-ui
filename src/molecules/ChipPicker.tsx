@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { CONTROL_BASE, CONTROL_FIELD_HEIGHT, CONTROL_FIELD_TEXT, CONTROL_STEP } from '../lib/componentSize';
 import { useDismiss } from '../lib/useDismiss';
 import { Button } from '../components/ui/button';
 
@@ -128,7 +129,13 @@ export function ChipPicker({
       )}
       <div ref={fieldRef} className="relative flex gap-2">
         <input
-          className="h-8 min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-sm max-sm:h-10 max-sm:text-base text-foreground transition-shadow placeholder:text-ds-gray-700 hover:border-ds-gray-alpha-500 focus-visible:outline-none focus-visible:shadow-ds-input-focus aria-[invalid=true]:border-ds-red-700"
+          className={cn(
+            'min-w-0 flex-1 rounded-md border border-input bg-background text-foreground transition-shadow placeholder:text-ds-gray-700 hover:border-ds-gray-alpha-500 focus-visible:outline-none focus-visible:shadow-ds-input-focus aria-[invalid=true]:border-ds-red-700',
+            CONTROL_STEP.md,
+            CONTROL_BASE,
+            CONTROL_FIELD_HEIGHT,
+            CONTROL_FIELD_TEXT,
+          )}
           placeholder={placeholder}
           aria-label={placeholder}
           value={text}
@@ -160,7 +167,7 @@ export function ChipPicker({
         <Button
           type="button"
           variant="outline"
-          size={iconAdd ? 'icon' : 'default'}
+          iconOnly={!!iconAdd}
           disabled={!text.trim()}
           title={iconAdd}
           aria-label={iconAdd ?? ui.add}

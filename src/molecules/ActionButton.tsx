@@ -4,6 +4,7 @@ import { cn } from '../lib/utils';
 import { fixedOrigin } from '../lib/fixedOrigin';
 import { useDismiss } from '../lib/useDismiss';
 import { Button } from '../components/ui/button';
+import type { ControlSize } from '../lib/componentSize';
 
 export interface ActionButtonItem {
   key: string;
@@ -24,8 +25,8 @@ export interface ActionButtonProps {
   menuLabel?: string;
   /** `primary` fills it (a form's submit). */
   tone?: 'neutral' | 'primary';
-  /** `xs` (24px) fits a field's toolbar; `sm` is the 32px control height. */
-  size?: 'xs' | 'sm';
+  /** `xs` (24px at the defaults) fits a field's toolbar; `md` (the default) is the 32px control height. */
+  size?: Extract<ControlSize, 'xs' | 'md'>;
   /** Menu side: `auto` picks the one it fits on. */
   placement?: 'down' | 'up' | 'auto';
   /** Menu edge: the button's left / right; `auto` keeps it inside the window. */
@@ -46,7 +47,7 @@ export function ActionButton({
   title,
   menuLabel = 'More actions',
   tone = 'neutral',
-  size = 'sm',
+  size = 'md',
   placement = 'auto',
   align = 'auto',
   className,
@@ -117,7 +118,6 @@ export function ActionButton({
   };
 
   const variant = tone === 'primary' ? 'default' : 'outline';
-  const btnSize = size === 'xs' ? 'sm' : 'default';
   const hasMenu = items.length > 0;
 
   return (
@@ -125,10 +125,10 @@ export function ActionButton({
       <Button
         type="button"
         variant={variant}
-        size={btnSize}
+        size={size}
         title={title}
         disabled={disabled}
-        className={cn(hasMenu && 'rounded-r-none', size === 'sm' && 'text-xs')}
+        className={cn(hasMenu && 'rounded-r-none', size === 'md' && '[--ctl-text:var(--text-xs)]')}
         onClick={onClick}
       >
         {label}
@@ -138,14 +138,14 @@ export function ActionButton({
           ref={chevron}
           type="button"
           variant={variant}
-          size={btnSize}
+          size={size}
           aria-label={menuLabel}
           aria-haspopup="menu"
           aria-expanded={open}
           disabled={disabled}
           className={cn(
             'rounded-l-none',
-            size === 'sm' ? 'px-2' : 'px-1.5',
+            size === 'md' ? 'px-2' : 'px-1.5',
             tone === 'primary' ? 'border-l border-primary-foreground/30' : '-ml-px',
             open && tone === 'neutral' && 'bg-ds-gray-alpha-100',
           )}

@@ -128,7 +128,7 @@ export function FilterPopover<T>({ column, kind, anchor, anchorRect, labels, onC
         )}
       </div>
       <div className="flex justify-end">
-        <Button variant="ghost" size="sm" onClick={() => column.setFilterValue(undefined)} disabled={!column.getIsFiltered()}>
+        <Button variant="ghost" size="xs" onClick={() => column.setFilterValue(undefined)} disabled={!column.getIsFiltered()}>
           {labels.clear}
         </Button>
       </div>

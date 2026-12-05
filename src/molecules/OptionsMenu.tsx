@@ -40,7 +40,7 @@ export function OptionsMenu({ items, label = 'View options', icon, align = 'righ
         ref={trigger}
         type="button"
         variant="outline"
-        size="icon"
+        iconOnly
         aria-label={label}
         title={label}
         aria-expanded={open}

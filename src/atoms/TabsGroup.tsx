@@ -1,14 +1,8 @@
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { RouterLink, useRouterAdapter, type LinkComponent } from '../router/RouterAdapter';
 import { cn } from '../lib/utils';
-import type { ComponentSize } from '../lib/componentSize';
+import { CONTROL_BASE, CONTROL_STEP, type ControlSize } from '../lib/componentSize';
 import { Dot } from './Dot';
-
-const SIZE: Record<ComponentSize, string> = {
-  xs: 'px-1.5 py-1.5 text-xs',
-  sm: 'px-2 py-2 text-[13px]',
-  md: 'px-2 py-2.5 text-sm',
-};
 
 export interface TabsGroupItem<K extends string> {
   key: K;
@@ -39,7 +33,8 @@ export type TabsGroupLink = TabsGroupLinkBase &
 const linkHref = (t: TabsGroupLink) => t.href ?? t.to ?? '';
 
 interface TabsGroupCommon {
-  size?: ComponentSize;
+  /** A step of the density table. Default `lg` (40px at defaults): an underlined tab row is as tall as a large control. */
+  size?: ControlSize;
   /** Accessible name of the tab row. */
   label?: string;
   /** Per tab (its `key`; a url tab: its `href`): something is set in it (filled dot) or not (hollow). */
@@ -94,7 +89,7 @@ function InMemoryTabs<K extends string>({
   items,
   value,
   onChange,
-  size = 'md',
+  size = 'lg',
   label,
   marks,
   className,
@@ -147,7 +142,7 @@ function InMemoryTabs<K extends string>({
 }
 
 // Its own component: the router hooks run only for route tabs, so value tabs read no location.
-function UrlTabs({ items, size = 'md', label, marks, linkAs, className }: TabsGroupUrlProps) {
+function UrlTabs({ items, size = 'lg', label, marks, linkAs, className }: TabsGroupUrlProps) {
   const { isActive } = useRouterAdapter();
   return (
     <nav aria-label={label} className={cn(ROW, className)}>
@@ -176,7 +171,7 @@ function UrlTabs({ items, size = 'md', label, marks, linkAs, className }: TabsGr
 function HashTabs<K extends string>({
   items,
   defaultValue,
-  size = 'md',
+  size = 'lg',
   label,
   marks,
   linkAs,
@@ -216,11 +211,14 @@ function TabLabel({ label, mark }: { label: ReactNode; mark: boolean | undefined
 const ROW = 'flex shrink-0 gap-1 overflow-x-auto border-b border-border [scrollbar-width:none]';
 const DISABLED_LINK = 'pointer-events-none opacity-50';
 
-const tabClass = (size: ComponentSize, selected: boolean) =>
+// A borderless control of the step: full vertical padding, the inner gap as the side inset.
+const tabClass = (size: ControlSize, selected: boolean) =>
   cn(
-    'relative shrink-0 whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50',
+    'relative inline-flex shrink-0 items-center whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-    SIZE[size],
+    CONTROL_STEP[size],
+    CONTROL_BASE,
+    'px-(--ctl-gap) py-(--ctl-py)',
     selected
       ? 'font-medium text-foreground after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:bg-foreground'
       : 'text-muted-foreground hover:text-foreground',

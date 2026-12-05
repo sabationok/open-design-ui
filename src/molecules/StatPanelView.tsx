@@ -271,12 +271,12 @@ export function StatPanelView({ config, chartData, isLoading, onEdit, onDelete, 
         <div className="flex shrink-0 items-center gap-1">
           <ChartTypeToggle value={config.chartType} onChange={onChartTypeChange} />
           {onEdit && (
-            <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onEdit}>
+            <Button variant="ghost" size="sm" iconOnly onClick={onEdit}>
               <Pencil className="h-3.5 w-3.5" />
             </Button>
           )}
           {onDelete && (
-            <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={onDelete}>
+            <Button variant="ghost" size="sm" iconOnly className="text-destructive" onClick={onDelete}>
               <Trash2 className="h-3.5 w-3.5" />
             </Button>
           )}

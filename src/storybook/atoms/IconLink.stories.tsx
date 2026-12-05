@@ -28,13 +28,14 @@ export const TopBar: Story = {
 };
 
 export const Sizes: Story = {
-  name: 'sizes (xs / sm / md)',
+  name: 'sizes (xs / sm / md / lg)',
   render: () => (
     <MemoryRouterStory initialPath="/">
       <div className="flex items-center gap-2">
         <IconLink size="xs" href="/a" label="Settings" icon={Settings} />
         <IconLink size="sm" href="/b" label="Settings" icon={Settings} />
         <IconLink size="md" href="/c" label="Settings" icon={Settings} />
+        <IconLink size="lg" href="/d" label="Settings" icon={Settings} />
       </div>
     </MemoryRouterStory>
   ),

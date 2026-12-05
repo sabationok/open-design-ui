@@ -15,12 +15,13 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Sizes: Story = {
-  name: 'sizes (xs / sm / md)',
+  name: 'sizes (xs / sm / md / lg)',
   render: () => (
     <div className="flex items-center gap-2">
       <IconButton size="xs" label="Edit"><Pencil /></IconButton>
       <IconButton size="sm" label="Edit"><Pencil /></IconButton>
       <IconButton size="md" label="Edit"><Pencil /></IconButton>
+      <IconButton size="lg" label="Edit"><Pencil /></IconButton>
     </div>
   ),
 };

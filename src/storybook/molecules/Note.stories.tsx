@@ -44,7 +44,7 @@ export const WithAction: Story = {
     title: 'Could not load accounts',
     children: 'The server did not respond.',
     action: (
-      <Button variant="destructive" size="sm">
+      <Button variant="destructive" size="xs">
         Retry
       </Button>
     ),

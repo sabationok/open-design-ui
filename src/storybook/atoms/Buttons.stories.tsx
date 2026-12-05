@@ -17,8 +17,9 @@ const meta = {
     },
     size: {
       control: 'select',
-      options: ['default', 'sm', 'lg', 'icon'],
+      options: ['xs', 'sm', 'md', 'lg'],
     },
+    iconOnly: { control: 'boolean' },
   },
 } satisfies Meta<typeof Button>;
 

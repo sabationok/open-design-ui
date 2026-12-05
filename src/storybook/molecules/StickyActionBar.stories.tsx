@@ -25,7 +25,7 @@ function DeleteModeList() {
   return (
     <div className="flex h-96 w-full max-w-xl flex-col overflow-auto rounded-md border border-border bg-background p-2">
       {!deleting && (
-        <Button size="sm" variant="outline" className="mb-2 self-end" onClick={() => setDeleting(true)}>
+        <Button size="xs" variant="outline" className="mb-2 self-end" onClick={() => setDeleting(true)}>
           Delete rules…
         </Button>
       )}
@@ -43,10 +43,10 @@ function DeleteModeList() {
             </>
           }
         >
-          <Button size="sm" variant="ghost" onClick={() => setDeleting(false)}>
+          <Button size="xs" variant="ghost" onClick={() => setDeleting(false)}>
             Cancel
           </Button>
-          <Button size="sm" variant="destructive" disabled={marked.size === 0}>
+          <Button size="xs" variant="destructive" disabled={marked.size === 0}>
             <Trash2 /> Delete {marked.size || ''}
           </Button>
         </StickyActionBar>

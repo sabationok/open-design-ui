@@ -26,8 +26,8 @@ export const InFrame: Story = {
             subtitle="Not clickable as a whole"
             actions={
               <>
-                <Button size="icon" variant="ghost" aria-label="Edit"><Pencil /></Button>
-                <Button size="icon" variant="ghost" aria-label="Delete"><Trash2 /></Button>
+                <Button iconOnly variant="ghost" aria-label="Edit"><Pencil /></Button>
+                <Button iconOnly variant="ghost" aria-label="Delete"><Trash2 /></Button>
               </>
             }
           />

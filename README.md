@@ -37,6 +37,49 @@ and every other border color in the library, and a bare `body { font-family }` r
 Re-theme by overriding the semantic tokens (`--background`, `--border`, `--ring`, `--vui-*`) after the import. The
 `--ds-*` scales are Geist primitives.
 
+## Tuning a project
+
+Sizes are tokens, not hardcoded classes. A project sets them once; with nothing set the lib looks as it always did, apart from the look changes listed in the changeset and the migration guide.
+
+Four attributes on `<html>` (all optional):
+
+| Attribute | Values | What it changes |
+|-----------|--------|-----------------|
+| `data-density` | `compact` / `default` / `comfortable` | desktop step table and spacing |
+| `data-density-phone` | `default` / `comfortable` (below 640px) | the same on phones |
+| `data-scale` | `0.875` / `1` / `1.125` / `1.25` | zoom of every component size |
+| `data-font` | `small` / `default` / `large` | text only |
+
+Tokens (all `--ds-*`, defined in `theme.css`):
+
+- **Step table**, per step `xs | sm | md | lg`: `--ds-ctl-{step}-{px|py|gap|text|lh|icon|min}`. The `ctl-xs|sm|md|lg` utilities copy one step into `--ctl-*` for a control.
+- **Composite spacing**: `--ds-field-gap`, `--ds-form-gap`, `--ds-stack`, `--ds-card-p`, `--ds-dialog-p`, `--ds-row-py`, `--ds-row-px`; used as `gap-field`, `gap-form`, `gap-stack`, `p-card`, `p-dialog`, `px-row` / `py-row`.
+- **Layout** (never scaled): `--ds-page-gutter`, `--ds-page-gutter-phone`, `--ds-sidebar-w`, `--ds-page-max-w`.
+- **Axes**: `--ds-scale`, `--ds-scale-phone`, `--ds-font-scale`, `--ds-font-scale-phone`.
+
+Any token can be overridden in an unlayered block after the theme import (the presets are in `@layer base`):
+
+```css
+@import '@open_design/ui/styles/theme.css';
+
+/* An unlayered :root block applies to every width, phones included, because it also beats the phone preset. */
+:root {
+  --ds-page-gutter: 1.25rem;
+  --ds-card-p: 1.25rem;
+  --ds-ctl-md-min: 2.25rem; /* desktop md = 36px ... */
+}
+@media (width < 40rem) {
+  :root {
+    --ds-card-p: 1rem;
+    --ds-ctl-md-min: 2.5rem; /* ... and phones keep their 40px touch size */
+  }
+}
+```
+
+The `size` prop picks a step at one call site: `xs | sm | md | lg`, default `md`. Never write `max-sm:` classes for
+sizes (the phone block of the density table does it) and never a fixed `h-*` on a control. `iconOnly` makes a control a
+square of its step. Moving an app from the old sizes: [`docs/migrations/density-scale-size.md`](docs/migrations/density-scale-size.md).
+
 ## Routing
 
 The library imports no router. Links, active states and navigation read plain values the app hands to

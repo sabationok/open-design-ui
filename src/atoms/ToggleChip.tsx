@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { cva } from 'class-variance-authority';
 import { cn } from '../lib/utils';
-import type { ComponentSize } from '../lib/componentSize';
+import { CONTROL_BASE, CONTROL_STEP, type ControlSize } from '../lib/componentSize';
 
 export type ToggleChipTone = 'accent' | 'warning' | 'danger';
-export type ToggleChipSize = Extract<ComponentSize, 'sm' | 'md'>;
+export type ToggleChipSize = ControlSize;
 
 const ON: Record<ToggleChipTone, string> = {
   accent: 'border-vui-accent-border bg-vui-accent-bg text-vui-accent-text',
@@ -13,12 +13,13 @@ const ON: Record<ToggleChipTone, string> = {
 };
 
 const chipVariants = cva(
-  'inline-flex items-center whitespace-nowrap rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+  cn(
+    'inline-flex items-center whitespace-nowrap rounded-md border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+    CONTROL_BASE,
+  ),
   {
-    variants: {
-      size: { sm: 'px-2 py-0.5 text-xs', md: 'px-2.5 py-1 text-[13px]' },
-    },
-    defaultVariants: { size: 'md' },
+    variants: { size: CONTROL_STEP },
+    defaultVariants: { size: 'sm' },
   },
 );
 
@@ -27,7 +28,8 @@ export interface ToggleChipProps {
   onClick: () => void;
   /** Colours the chip when it is on. */
   tone?: ToggleChipTone;
-  size?: ToggleChipSize;
+  /** A step of the density table. Default `sm` (28px at defaults): a chip sits a step below the controls beside it. */
+  size?: ControlSize;
   title?: string;
   disabled?: boolean;
   className?: string;

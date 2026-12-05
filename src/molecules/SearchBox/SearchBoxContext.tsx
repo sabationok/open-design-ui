@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
-import type { ComponentSize } from '../../lib/componentSize';
+import type { ControlSize } from '../../lib/componentSize';
 import type { MenuItem } from '../Menu';
 import {
   parseSearchPath,
@@ -47,7 +47,8 @@ export interface SearchBoxConfig {
   defaultMode?: SearchMode;
   /** The caller's own options after the field and mode sub-menus, behind a separator. */
   extraItems?: MenuItem[];
-  size?: ComponentSize;
+  /** The input's and the options button's step of the density table (default `md`). */
+  size?: ControlSize;
   labels?: Partial<SearchBoxLabels>;
 }
 
@@ -57,7 +58,7 @@ type SearchBoxContextValue = {
   fields: SearchField[];
   groups?: SearchGroups;
   display: SearchFieldDisplay;
-  size: ComponentSize;
+  size: ControlSize;
   placeholder?: string;
   labels: SearchBoxLabels;
   extraItems?: MenuItem[];
@@ -88,7 +89,7 @@ export function SearchBoxProvider({
   defaultField = SEARCH_ALL_FIELDS,
   defaultMode = 'ilike',
   extraItems,
-  size = 'sm',
+  size = 'md',
   labels,
   children,
 }: SearchBoxConfig & { children: ReactNode }) {

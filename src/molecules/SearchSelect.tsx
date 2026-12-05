@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { CONTROL_BASE, CONTROL_FIELD_HEIGHT, CONTROL_FIELD_TEXT, CONTROL_STEP, type ControlSize } from '../lib/componentSize';
 import { useDismiss } from '../lib/useDismiss';
 
 export interface SearchSelectOption<V extends string = string> {
@@ -22,8 +23,8 @@ export interface SearchSelectProps<V extends string = string> {
   emptyText?: string;
   /** aria-label of the button. */
   label?: string;
-  /** `md`: a form field (full width, input height); `sm`: inline in a toolbar. */
-  size?: 'sm' | 'md';
+  /** `md`: a form field (full width, input height); `sm`: inline in a toolbar. Steps of the density table. */
+  size?: Extract<ControlSize, 'sm' | 'md'>;
   disabled?: boolean;
   /** Locale for case-insensitive matching (e.g. "uk"). */
   locale?: string;
@@ -97,8 +98,11 @@ export function SearchSelect<V extends string = string>({
         aria-expanded={open}
         disabled={disabled}
         className={cn(
-          'flex items-center gap-2 rounded-md border border-input bg-background px-2 text-foreground transition-colors hover:border-ds-gray-alpha-500 focus-visible:outline-none focus-visible:shadow-ds-input-focus disabled:cursor-not-allowed disabled:bg-ds-background-200 disabled:text-ds-gray-700',
-          size === 'md' ? 'h-8 w-full text-sm max-sm:h-10 max-sm:text-base' : 'h-7 min-w-28 text-xs',
+          'flex items-center rounded-md border border-input bg-background text-foreground transition-colors hover:border-ds-gray-alpha-500 focus-visible:outline-none focus-visible:shadow-ds-input-focus disabled:cursor-not-allowed disabled:bg-ds-background-200 disabled:text-ds-gray-700',
+          CONTROL_STEP[size],
+          CONTROL_BASE,
+          'px-(--ctl-gap)',
+          size === 'md' ? 'w-full' : 'min-w-28',
         )}
         onClick={() => {
           if (open) return close(false);
@@ -125,7 +129,14 @@ export function SearchSelect<V extends string = string>({
             aria-autocomplete="list"
             aria-activedescendant={shown[active] ? optId(active) : undefined}
             aria-label={searchPlaceholder}
-            className="mb-1 h-7 rounded-md border border-input bg-background px-2 text-xs text-foreground placeholder:text-ds-gray-700 focus-visible:outline-none focus-visible:shadow-ds-input-focus"
+            className={cn(
+              'mb-1 rounded-md border border-input bg-background text-foreground placeholder:text-ds-gray-700 focus-visible:outline-none focus-visible:shadow-ds-input-focus',
+              CONTROL_STEP.sm,
+              CONTROL_BASE,
+              CONTROL_FIELD_HEIGHT,
+              CONTROL_FIELD_TEXT,
+              'px-(--ctl-gap)',
+            )}
             placeholder={searchPlaceholder}
             value={query}
             onChange={(e) => {

@@ -26,15 +26,15 @@ export interface FormCardProps {
 export function FormCard({ title, description, children, footerHint, action, onSubmit, className }: FormCardProps) {
   const body = (
     <>
-      <div className="flex flex-col gap-4 p-6 max-sm:p-4">
+      <div className="flex flex-col gap-form p-card">
         <div className="flex flex-col gap-1">
           <h2 className="text-base font-semibold text-foreground">{title}</h2>
           {description && <p className="text-sm text-muted-foreground">{description}</p>}
         </div>
-        {children && <div className="flex flex-col gap-4 [&_input]:max-w-[300px] max-sm:[&_input]:max-w-none">{children}</div>}
+        {children && <div className="flex flex-col gap-form [&_input]:max-w-[300px] max-sm:[&_input]:max-w-none">{children}</div>}
       </div>
       {action && (
-        <div className="flex items-center justify-between gap-3 border-t border-border bg-ds-background-200 px-6 py-3 max-sm:px-4">
+        <div className="flex items-center justify-between gap-3 border-t border-border bg-ds-background-200 px-card py-3">
           <div className="min-w-0 text-caption text-muted-foreground">{footerHint}</div>
           <div className="flex shrink-0 items-center gap-2">{action}</div>
         </div>

@@ -56,7 +56,7 @@ export interface SectionProps {
 // Titled block inside a `Page`: heading row outside, body below (optionally framed).
 export function Section({ title, info, description, actions, framed, children, className }: SectionProps) {
   return (
-    <section className={cn('flex flex-col gap-3', className)}>
+    <section className={cn('flex flex-col gap-stack', className)}>
       {(title || actions) && (
         <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">

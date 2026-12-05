@@ -39,10 +39,10 @@ export function SelectAllBar({ ids, picked, onChange, labels, className }: Selec
   };
   return (
     <div className={cn('flex items-center gap-2 text-xs', className)}>
-      <Button type="button" variant="outline" size="sm" disabled={on === ids.length} onClick={() => set(true)}>
+      <Button type="button" variant="outline" size="xs" disabled={on === ids.length} onClick={() => set(true)}>
         {ui.select}
       </Button>
-      <Button type="button" variant="outline" size="sm" disabled={on === 0} onClick={() => set(false)}>
+      <Button type="button" variant="outline" size="xs" disabled={on === 0} onClick={() => set(false)}>
         {ui.clear}
       </Button>
       <span className="whitespace-nowrap text-muted-foreground tabular-nums" aria-live="polite">

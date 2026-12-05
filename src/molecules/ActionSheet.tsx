@@ -33,7 +33,7 @@ export function ActionSheet({ open, onClose, title, showTitle = true, descriptio
       <DialogContent
         hideClose
         {...(description ? {} : { 'aria-describedby': undefined })}
-        className={cn('max-w-sm gap-0 p-2 max-sm:p-2 max-sm:pb-[max(0.5rem,env(safe-area-inset-bottom))]', className)}
+        className={cn('max-w-sm gap-0 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]', className)}
       >
         <div className={cn('px-3 pb-2 pt-2', !showTitle && !description && 'sr-only')}>
           <DialogTitle className={cn('truncate text-sm font-semibold leading-snug', !showTitle && 'sr-only')}>{title}</DialogTitle>

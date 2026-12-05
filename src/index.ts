@@ -1,5 +1,13 @@
 export { cn } from './lib/utils';
-export { CONTROL_HEIGHT, CONTROL_SQUARE, type ComponentSize } from './lib/componentSize';
+export {
+  CONTROL_BASE,
+  CONTROL_FIELD_HEIGHT,
+  CONTROL_FIELD_TEXT,
+  CONTROL_ICON_ONLY,
+  CONTROL_STEP,
+  CONTROL_STEPS,
+  type ControlSize,
+} from './lib/componentSize';
 export * from './components/ui/alert-dialog';
 export * from './components/ui/button';
 export * from './components/ui/card';

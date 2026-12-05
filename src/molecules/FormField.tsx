@@ -35,7 +35,7 @@ export function FormField({ label, hint, error, required, htmlFor, className, ch
     : children;
 
   return (
-    <div className={cn('flex flex-col gap-1.5', className)}>
+    <div className={cn('flex flex-col gap-field', className)}>
       <label htmlFor={child ? id : htmlFor} className="text-[13px] font-medium text-muted-foreground">
         {label}
         {required && (

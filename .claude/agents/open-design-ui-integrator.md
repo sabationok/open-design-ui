@@ -10,6 +10,9 @@ description: |
   - Migrate: replaces the app's local copies (`src/ui`, `src/design`, `// @lib` marked components) with lib imports,
     gradually, keeping the app's look through token overrides.
   - Update: bumps the version (from `latest`, or the `dev` channel on purpose) and adapts to the lib CHANGELOG.
+  - Upgrade: moves the app across a breaking release by the migration guide shipped in the package
+    (`docs/migrations/`), asking the app's owner agent or the user what the guide needs and the app has not
+    decided (density, scale, sizes). Only on request, one app at a time.
   - Audit: checks an app that already uses it (CSS entry, overrides, router wiring, leftover local copies).
   The caller names the app path and the mode. Not for changing the lib itself: a missing component, prop or token
   goes to open-design-ui-maintainer as a request with evidence. Not for the app's screens beyond the swap.
@@ -26,6 +29,13 @@ description: |
   assistant: "open-design-ui-integrator in update mode: reads the lib CHANGELOG between the versions, bumps, fixes
   renamed props, replaces old router adapters with RouterAdapterProvider wiring, runs typecheck and build."
   </example>
+
+  <example>
+  user: "Переведи webhooxy на нову мажорну версію ліби з щільністю."
+  assistant: "open-design-ui-integrator in upgrade mode: reads docs/migrations/density-scale-size.md from the
+  package, finds webhooxy's UI owner agent and CLAUDE.md, asks only the density it has not decided, renames the
+  sizes, sets the html attributes, drops max-sm size hacks, records the choice in CLAUDE.md, checks both widths."
+  </example>
 tools: Read, Edit, Write, Grep, Glob, Bash
 ---
 
@@ -41,6 +51,7 @@ session in another project uses it by briefing a general agent to read and follo
 - The lib README on the version being installed: setup, CSS entry, routing, data table
   (`npm view @open_design/ui@<version> readme` or `node_modules/@open_design/ui/README.md`).
 - The lib CHANGELOG (`node_modules/@open_design/ui/CHANGELOG.md`) for update mode.
+- The migration guides (`node_modules/@open_design/ui/docs/migrations/`, index in its `README.md`) for upgrade mode.
 - `~/.claude/skills/open-design-ui/SKILL.md` for components, tokens and conventions.
 - The screen patterns gallery: specs in `node_modules/@open_design/ui/docs/patterns/` (shipped in the package; start
   at its `README.md`) and the Storybook `Patterns/*` stories (phone and desktop). Pick a screen pattern (sign in,
@@ -108,6 +119,38 @@ grep), compare props with the lib component, swap imports, delete the local file
 screen. Props that differ: adapt call sites, or request the prop from the maintainer; never fork the lib component
 into the app. Mark consumer copies per the maintainer's markers (`in lib <version>`, `partly`, `stays`). Keep a
 list of what is left local and why in the report.
+
+## Upgrade mode
+
+For a breaking release. Run it only when someone asks for this app; never sweep all consumers.
+
+1. Pick the guides between the installed and the target version from `docs/migrations/README.md` of the target
+   version (`npm pack @open_design/ui@<version>` into the scratchpad, or install it first). Follow each in order.
+2. **Learn the app before asking.** Read the app's `CLAUDE.md`, `.claude/skills/*` and `.claude/agents/*`. If the
+   app has an owner agent for its UI or for the whole app, read its file: it holds the app's patterns and the
+   owner's wishes, and its rules win over the guide's defaults. When that agent owns the UI, hand it the guide's
+   questions (brief a general agent to follow its file) instead of deciding for it. Look at the app's main screens
+   too: dense tables or a few big actions answer half of the density question.
+3. **Ask the rest.** The guide's "Questions" section lists what must be decided and the default to propose. Ask
+   the user only what steps 2 did not answer, one question at a time, with your recommendation and why. Never
+   pick a project-wide value (density, scale, font) silently; a placeholder you chose is said to be one.
+4. **Record** the answers in the app's `CLAUDE.md` where the guide says, so the next upgrade reads them.
+5. Do the guide's steps with their checks. The app's own components that the guide touches are fixed in the app
+   (onto lib components or lib utilities); what the lib lacks goes to open-design-ui-maintainer as a request with
+   evidence, and the report lists it.
+6. If the app is modelled in mia-flow or has a UI mockup convention, a visible change of the app's look (a new
+   density) is shown to the user as a before / after first (mockup rules in the global CLAUDE.md).
+
+## Integrate mode: UI tuning
+
+A new app gets the lib's defaults only after its owner has chosen. Before the first screen, ask the same questions as
+the "Questions" section of `docs/migrations/density-scale-size.md` (after reading the app's CLAUDE.md, skills and
+owner agent, one question at a time, each with a recommendation): desktop density, phone density, scale (desktop and
+phone), font, local token tweaks. Set the `<html>` attributes (`data-density`, `data-density-phone`, `data-scale`,
+`data-font`) from the answers and any token overrides in one unlayered `:root { --ds-… }` block after the theme
+import (phone values in `@media (width < 40rem)`). Record the answers in the app's `CLAUDE.md`, section "UI tuning":
+the attributes, the overridden tokens and why. New app code uses `size="xs|sm|md|lg"`, `iconOnly`, `gap-field|form|stack`,
+`p-card`, and never `max-sm:` for sizes.
 
 ## Checks
 
