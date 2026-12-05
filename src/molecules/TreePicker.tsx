@@ -92,6 +92,7 @@ const ERROR_TEXT = 'text-xs text-vui-danger-text';
 // A plain square button of the step on its element (its icon keeps its own size).
 const SQUARE = 'size-(--ctl-min)';
 // The picker's inputs: the `md` step with xs text (the phone 16px floor of Input still holds).
+// Wins over the Input's `ctl-md`: Tailwind sorts this arbitrary property after the `ctl-*` utilities (12px in Storybook).
 const SMALL_TEXT = '[--ctl-text:var(--text-xs)]';
 
 export interface TreePickerProps {

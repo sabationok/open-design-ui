@@ -33,4 +33,5 @@ Controls on the step table (breaking):
   of the density table does that (Button `xs` keeps its 40px phone hit area).
 - Field text is never below 16px on phones (`--ds-input-text-min`, `CONTROL_FIELD_TEXT`).
 - New exports `CONTROL_STEP`, `CONTROL_BASE`, `CONTROL_ICON_ONLY`, `CONTROL_FIELD_TEXT`, `CONTROL_FIELD_HEIGHT`.
-- Look changes at the defaults: menu rows 40px on phones; CodeInput cells square (44); standalone SearchInput 32 / 40.
+- Look changes at the defaults: menu rows 40px on phones; CodeInput cells square (44); standalone SearchInput 32 / 40;
+  SearchSelect `sm` text 13px (was 12); TabsList 13px text on desktop and 40px on phones (was 14px, fixed 36).

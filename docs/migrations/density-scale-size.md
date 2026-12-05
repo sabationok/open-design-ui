@@ -37,8 +37,10 @@ Breaking:
 
 Look changes at the defaults, on purpose: menu rows (`Menu`, `OptionsMenu`) are 40px on phones (were 32);
 `CodeInput` cells are squares of the `lg` step (44, were 40×48 desktop / 48×56 phone); a standalone `SearchInput` is
-32 / 40 (was ~36 / 40); `SearchSelect size="sm"` is 32 on phones (was 28); an `xs` field's text is 16px on phones
-(was 12).
+32 / 40 (was ~36 / 40); `SearchSelect size="sm"` is 32 on phones (was 28) and its text 13px on desktop (was 12); an
+`xs` field's text is 16px on phones (was 12); `TabsList` (default `sm`) is 36 on desktop with 13px text and 10px
+side padding (was 14px and 12px, so ~15px narrower) and 40 on phones (was a fixed 36): the old trigger matched no
+step (the `sm` height with the `md` text), pass `size="md"` for the `md` text at 40 / 48.
 
 New for local controls: `CONTROL_STEP`, `CONTROL_BASE`, `CONTROL_ICON_ONLY`, `CONTROL_FIELD_TEXT`,
 `CONTROL_FIELD_HEIGHT` (one-line fields), and the token `--ds-input-text-min` (16px on phones, 0 elsewhere).
