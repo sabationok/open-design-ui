@@ -42,9 +42,8 @@ export function Modal({
       <DialogContent
         hideClose
         aria-describedby={undefined}
-        // Desktop: the parts pad themselves (p-dialog). Phone: the sheet keeps the dialog's card frame and home-indicator inset.
+        // sm:p-0 drops the dialog frame's p-card from 640px up (the parts pad themselves, p-dialog); below it the phone sheet keeps the frame and the home-indicator inset.
         className={cn(
-          // sm:p-0 drops the dialog frame's p-card from 640px up (the parts pad themselves); below it the phone frame stays.
           'flex w-[calc(100%-2rem)] flex-col gap-0 rounded-xl bg-popover sm:p-0 text-popover-foreground',
           tall ? 'h-[80vh]' : 'max-h-[85vh]',
           wide ? 'max-w-[880px]' : 'max-w-[560px]',

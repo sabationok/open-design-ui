@@ -36,12 +36,20 @@ Breaking:
 | controls are fixed `height` | `min-height`: a `className="h-9"` on a lib control is a floor only where it is ≥ the step |
 | a field's text made smaller with `text-xs` | `[--ctl-text:var(--text-xs)]`, so the 16px phone floor still holds |
 
-Look changes at the defaults, on purpose: menu rows (`Menu`, `OptionsMenu`) are 40px on phones (were 32);
-`CodeInput` cells are squares of the `lg` step (44, were 40×48 desktop / 48×56 phone); a standalone `SearchInput` is
-32 / 40 (was ~36 / 40); `SearchSelect size="sm"` is 32 on phones (was 28) and its text 13px on desktop (was 12); an
-`xs` field's text is 16px on phones (was 12); `TabButtons` is 34 on desktop (was 33.5) and 38 on phones (was 33.5; the `sm` step is 32 there); `JSONPathPicker` button and field are the `md` step, 32 / 40 (the button was ~34 with 12px text). `TabsList` (default `sm`) is 36 on desktop with 13px text and 10px
-side padding (was 14px and 12px, so ~15px narrower) and 40 on phones (was a fixed 36): the old trigger matched no
-step (the `sm` height with the `md` text), pass `size="md"` for the `md` text at 40 / 48.
+Look changes at the defaults, on purpose:
+
+- Menu rows (`Menu`, `OptionsMenu`): 40px on phones (were 32).
+- `CodeInput` cells: squares of the `lg` step (44, were 40×48 desktop / 48×56 phone).
+- Standalone `SearchInput`: 32 / 40 (was ~36 / 40).
+- `SearchSelect size="sm"`: 32 on phones (was 28), text 13px on desktop (was 12).
+- `xs` field: text 16px on phones (was 12).
+- `TabButtons`: 34 on desktop (was 33.5), 38 on phones (was 33.5; the `sm` step is 32 there); `xs` is about +2px; the
+  gap between buttons is 8px (was 6).
+- `JSONPathPicker`: button and field are the `md` step, 32 / 40 (the button was ~34 with 12px text).
+- `TabsList` (default `sm`): 36 on desktop with 13px text and 10px side padding (was 14px and 12px, so ~15px
+  narrower), 40 on phones (was a fixed 36). The old trigger matched no step (the `sm` height with the `md` text);
+  pass `size="md"` for the `md` text at 40 / 48.
+
 Table cells take their side padding from `--ds-row-px`; their vertical padding stays 16px (`--ds-row-py` is 10).
 
 New for local controls: `CONTROL_STEP`, `CONTROL_BASE`, `CONTROL_ICON_ONLY`, `CONTROL_FIELD_TEXT`,
