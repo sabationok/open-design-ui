@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<title>@open_design/ui · shared pieces — mockup</title>
+<link rel="stylesheet" href="../../src/styles/theme.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--ds-background-200); color: var(--ds-gray-1000); font-size: 14px; -webkit-font-smoothing: antialiased; }
+  .sheet { display: none; gap: 32px; padding: 32px; align-items: flex-start; }
+  .sheet.on { display: flex; }
+  .col { display: flex; flex-direction: column; gap: 12px; }
+  .colTitle { font-size: 15px; font-weight: 600; }
+  .colTitle small { font-weight: 400; color: var(--ds-gray-900); margin-left: 6px; }
+  .pair { display: flex; gap: 20px; align-items: flex-start; }
+  .tag { font: 500 11px ui-monospace, Menlo, monospace; color: var(--ds-gray-900); margin-bottom: 6px; }
+  .note { font-size: 12.5px; line-height: 1.5; color: var(--ds-gray-900); max-width: 100%; }
+  .note b { color: var(--ds-gray-1000); font-weight: 600; }
+  .note code, .mono { font: 11.5px ui-monospace, Menlo, monospace; }
+
+  /* device frames */
+  .phone { width: 390px; min-height: 300px; background: var(--ds-background-200); border: 1px solid var(--ds-gray-alpha-400); border-radius: 28px; padding: 44px 16px 28px; position: relative; font-size: 15px; }
+  .phone::before { content: ''; position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 96px; height: 22px; border-radius: 12px; background: var(--ds-gray-1000); opacity: .9; }
+  .desk { background: var(--ds-background-200); border: 1px solid var(--ds-gray-alpha-400); border-radius: 12px; padding: 40px 24px 24px; position: relative; }
+  .desk::before { content: '● ● ●'; position: absolute; top: 10px; left: 14px; font-size: 8px; letter-spacing: 2px; color: var(--ds-gray-600); }
+  .desk.page { background: var(--ds-background-100); }
+
+  /* primitives (lib look) */
+  .card { background: var(--ds-background-100); border: 1px solid var(--ds-gray-alpha-400); border-radius: 12px; box-shadow: var(--ds-shadow-small); }
+  .stack { display: flex; flex-direction: column; }
+  .g1 { gap: 4px; } .g2 { gap: 8px; } .g3 { gap: 12px; } .g4 { gap: 16px; } .g6 { gap: 24px; }
+  .rowf { display: flex; align-items: center; }
+  .center { text-align: center; align-items: center; }
+  .h-title { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .h-page { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .h-card { font-size: 16px; font-weight: 600; }
+  .muted { color: var(--ds-gray-900); }
+  .t13 { font-size: 13px; } .t12 { font-size: 12px; } .t14 { font-size: 14px; }
+  .lbl { font-size: 13px; font-weight: 500; }
+  .input { height: 32px; border: 1px solid var(--ds-gray-alpha-400); border-radius: 6px; background: var(--ds-background-100); padding: 0 10px; display: flex; align-items: center; font-size: 14px; color: var(--ds-gray-700); width: 100%; }
+  .btn { height: 32px; border-radius: 6px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 500; white-space: nowrap; border: 1px solid transparent; }
+  .btn.sm { height: 24px; padding: 0 8px; font-size: 12px; }
+  .btn.w { width: 100%; }
+  .primary { background: var(--ds-gray-1000); color: var(--ds-background-100); }
+  .outline { background: var(--ds-background-100); border-color: var(--ds-gray-alpha-400); }
+  .danger { background: var(--ds-red-800, #e5484d); background: var(--ds-red-700); color: #fff; }
+  .dangerOutline { background: var(--ds-background-100); border-color: var(--ds-red-400); color: var(--ds-red-900); }
+  .link { color: var(--ds-gray-1000); text-decoration: underline; text-underline-offset: 4px; }
+  .linkMuted { color: var(--ds-gray-900); text-decoration: underline; text-underline-offset: 4px; }
+  .divider { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--ds-gray-900); }
+  .divider::before, .divider::after { content: ''; height: 1px; flex: 1; background: var(--ds-gray-alpha-400); }
+  .box { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--ds-gray-alpha-600); flex-shrink: 0; background: var(--ds-background-100); }
+  .box.on { background: var(--ds-gray-1000); border-color: var(--ds-gray-1000); position: relative; }
+  .box.on::after { content: '✓'; color: #fff; font-size: 11px; position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; }
+  .badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .b-ok { background: var(--vui-success-bg); color: var(--vui-success-text); }
+  .b-warn { background: var(--vui-warning-bg); color: var(--vui-warning-text); }
+  .b-neu { border: 1px solid var(--ds-gray-alpha-500); color: var(--ds-gray-900); }
+  .avatar { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 500; flex-shrink: 0; }
+  .av1 { background: var(--ds-blue-700); } .av2 { background: var(--ds-green-700); } .av3 { background: var(--ds-purple-700, #8e4ec6); }
+  .frame { background: var(--ds-background-100); border: 1px solid var(--ds-gray-alpha-400); border-radius: 12px; overflow: hidden; }
+  .lrow { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--ds-gray-alpha-400); min-height: 52px; }
+  .lrow:first-child { border-top: 0; }
+  .grow { flex: 1; min-width: 0; }
+  .trunc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kebab { width: 32px; height: 32px; border-radius: 6px; display: grid; place-items: center; color: var(--ds-gray-900); font-weight: 700; letter-spacing: 1px; flex-shrink: 0; }
+  .icon { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--ds-gray-alpha-400); display: grid; place-items: center; color: var(--ds-gray-900); background: var(--ds-background-100); font-size: 18px; }
+  .info { width: 16px; height: 16px; border-radius: 999px; border: 1px solid var(--ds-gray-alpha-500); display: inline-grid; place-items: center; font-size: 10px; color: var(--ds-gray-900); vertical-align: middle; margin-left: 6px; }
+  .footer { border-top: 1px solid var(--ds-gray-alpha-400); background: var(--ds-background-200); border-radius: 0 0 12px 12px; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .cell { width: 40px; height: 48px; border: 1px solid var(--ds-gray-alpha-400); border-radius: 6px; background: var(--ds-background-100); display: grid; place-items: center; font: 500 20px ui-monospace, Menlo, monospace; }
+  .cell.focus { box-shadow: var(--ds-input-focus); }
+  .scrim { background: rgb(0 0 0 / .32); border-radius: 0 0 27px 27px; }
+  .sheetUp { background: var(--ds-background-100); border-radius: 16px 16px 0 0; padding: 8px 16px 20px; }
+  .grabber { width: 36px; height: 5px; border-radius: 3px; background: var(--ds-gray-alpha-500); margin: 0 auto 12px; }
+  .dialog { background: var(--ds-background-100); border-radius: 8px; box-shadow: var(--ds-shadow-large), 0 0 0 1px var(--ds-gray-alpha-400); width: 400px; }
+
+  /* phone sizing (proposal) */
+  .phone .input { height: 40px; font-size: 16px; }
+  .phone .btn { height: 40px; font-size: 15px; }
+  .phone .btn.sm { height: 32px; font-size: 13px; }
+  .phone .lbl { font-size: 14px; }
+  .phone .t13 { font-size: 14px; }
+  .phone .lrow { min-height: 56px; }
+  .phone .kebab { width: 40px; height: 40px; }
+  .phone .cell { width: 48px; height: 56px; }
+
+  /* change marks (global mockup legend) */
+  .new { outline: 2px solid var(--ds-blue-700); outline-offset: 3px; border-radius: 8px; position: relative; }
+  .moves { outline: 2px dashed var(--ds-purple-700, #8e4ec6); outline-offset: 3px; border-radius: 8px; position: relative; }
+  .mark { position: absolute; top: -12px; right: -6px; font: 600 10px ui-sans-serif, system-ui; padding: 2px 6px; border-radius: 999px; color: #fff; white-space: nowrap; z-index: 2; }
+  .mark.n { background: var(--ds-blue-700); }
+  .mark.m { background: var(--ds-purple-700, #8e4ec6); }
+
+  /* panel */
+  .panel { width: 420px; background: var(--ds-background-100); border: 1px solid var(--ds-gray-alpha-400); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 13px; line-height: 1.5; }
+  .panel h3 { font-size: 14px; font-weight: 600; }
+  .panel ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+  table.rules { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  table.rules td, table.rules th { border-top: 1px solid var(--ds-gray-alpha-400); padding: 6px 6px; text-align: left; vertical-align: top; }
+  table.rules th { font-weight: 600; color: var(--ds-gray-900); font-size: 11.5px; }
+</style>
+<style>
+  .sheet.on { flex-wrap: wrap; width: 1960px; }
+  .ghost { background: transparent; }
+  .kbd { font: 11px ui-monospace, Menlo, monospace; color: var(--ds-gray-900); }
+  .menu { width: 240px; padding: 4px; }
+  .mi { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: 6px; font-size: 14px; }
+  .mi.hover { background: var(--ds-gray-alpha-100); }
+  .mi.red { color: var(--ds-red-900); }
+  .sep { height: 1px; background: var(--ds-gray-alpha-400); margin: 4px 0; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 4px; border-radius: 999px; border: 1px solid var(--ds-gray-alpha-400); background: var(--ds-background-100); font-size: 13px; }
+  .pill .avatar { width: 24px; height: 24px; font-size: 11px; }
+  .banner { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; background: var(--vui-warning-bg); color: var(--vui-warning-text); font-size: 13px; }
+  .banner .grow { color: inherit; }
+  .errBox { border: 1px solid var(--ds-gray-alpha-400); border-radius: 12px; background: var(--ds-background-100); padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  .sk { height: 12px; border-radius: 4px; background: var(--ds-gray-alpha-200); }
+  .skc { width: 32px; height: 32px; border-radius: 999px; background: var(--ds-gray-alpha-200); flex-shrink: 0; }
+  .eye { color: var(--ds-gray-900); font-size: 13px; margin-left: auto; }
+  .copy { width: 24px; height: 24px; border-radius: 4px; display: grid; place-items: center; color: var(--ds-gray-900); border: 1px solid var(--ds-gray-alpha-400); background: var(--ds-background-100); font-size: 12px; margin-left: auto; flex-shrink: 0; }
+  .toast { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--ds-gray-1000); color: var(--ds-background-100); font-size: 13px; box-shadow: var(--ds-shadow-large); }
+  .w420 { width: 420px; }
+  .phone .copy { width: 32px; height: 32px; }
+</style>
+</head>
+<body>
+<div class="sheet on">
+
+  <!-- 1. Dialog footer -->
+  <div class="col w420">
+    <div class="colTitle">Діалоги · футер <small>Modal</small></div>
+    <div class="tag">desktop</div>
+    <div class="desk">
+      <div class="dialog" style="width:372px">
+        <div class="stack g2" style="padding:20px">
+          <div class="h-card">Rename project</div>
+          <div class="muted t13">The address stays the same.</div>
+          <div class="input" style="color:var(--ds-gray-1000)">acme-web</div>
+        </div>
+        <div class="new" style="margin:0;border-radius:0 0 8px 8px">
+          <span class="mark n">нове</span>
+          <div class="rowf g2" style="justify-content:flex-end;border-top:1px solid var(--ds-gray-alpha-400);padding:12px 20px">
+            <span class="btn ghost">Cancel</span><span class="btn outline">Save draft</span><span class="btn primary">Rename</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tag">phone · той самий діалог як шит</div>
+    <div class="phone" style="padding:0;min-height:0;overflow:hidden">
+      <div class="scrim" style="height:140px;border-radius:27px 27px 0 0"></div>
+      <div class="sheetUp" style="border-radius:16px 16px 27px 27px">
+        <div class="grabber"></div>
+        <div class="stack g2"><div class="h-card">Rename project</div><div class="input" style="color:var(--ds-gray-1000)">acme-web</div></div>
+        <div class="rowf g2" style="justify-content:flex-end;margin-top:16px"><span class="btn ghost">Cancel</span><span class="btn outline">Save draft</span><span class="btn primary">Rename</span></div>
+      </div>
+    </div>
+    <div class="note"><b>Що:</b> футер діалогу з даних — <code>actions=[cancel, secondary, primary]</code>. Порядок і вирівнювання праворуч задає ліба, не екран. На телефоні кнопки лишаються праворуч. Є у п'яти аппах, у кожного своя копія.</div>
+  </div>
+
+  <!-- 2. Bottom sheet -->
+  <div class="col w420">
+    <div class="colTitle">Шит знизу <small>Sheet side="bottom"</small></div>
+    <div class="tag">phone</div>
+    <div class="phone" style="padding:0;min-height:0;overflow:hidden">
+      <div class="scrim" style="height:70px;border-radius:27px 27px 0 0"></div>
+      <div class="sheetUp new" style="border-radius:16px 16px 27px 27px;padding:0;outline-offset:-2px">
+        <span class="mark n" style="top:8px;right:12px">нове</span>
+        <div style="padding:8px 16px 0"><div class="grabber"></div><div class="h-card" style="margin-bottom:12px">Filters</div></div>
+        <div class="stack g3" style="padding:0 16px 16px">
+          <div class="stack g1"><span class="lbl">Status</span><div class="input">Any</div></div>
+          <div class="stack g1"><span class="lbl">Account</span><div class="input">All accounts</div></div>
+          <div class="stack g1"><span class="lbl">From</span><div class="input">1 Dec 2026</div></div>
+          <div class="muted t12 center" style="padding-top:4px">… список прокручується, футер стоїть</div>
+        </div>
+        <div class="rowf g2" style="justify-content:flex-end;border-top:1px solid var(--ds-gray-alpha-400);background:var(--ds-background-200);padding:12px 16px;border-radius:0 0 27px 27px">
+          <span class="btn ghost">Reset</span><span class="btn primary">Show 24 results</span>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>Що:</b> зараз <code>Sheet</code> відкривається лише праворуч і без футера. Додати бік знизу і футер, що стоїть на місці, коли тіло прокручується. Той самий футер, що й у діалогу. Є у трьох аппах.</div>
+  </div>
+
+  <!-- 3. User menu -->
+  <div class="col w420">
+    <div class="colTitle">Акаунт · меню і вихід <small>UserMenu</small></div>
+    <div class="tag">desktop · шапка праворуч</div>
+    <div class="desk" style="padding-bottom:16px">
+      <div class="rowf" style="justify-content:space-between"><span class="t14" style="font-weight:600">Acme</span>
+        <span class="pill new"><span class="mark n">нове</span><span class="avatar av1">A</span>Alex Doe ▾</span></div>
+      <div class="card menu" style="margin:10px 0 0 auto">
+        <div style="padding:6px 8px 8px"><div class="t14" style="font-weight:500">Alex Doe</div><div class="muted t12">you@example.com</div></div>
+        <div class="sep"></div>
+        <div class="mi hover">Settings</div>
+        <div class="mi">Theme <span class="kbd" style="margin-left:auto">System</span></div>
+        <div class="sep"></div>
+        <div class="mi">Sign out</div>
+      </div>
+    </div>
+    <div class="tag">phone · те саме меню як шит</div>
+    <div class="phone" style="padding:0;min-height:0;overflow:hidden">
+      <div class="scrim" style="height:90px;border-radius:27px 27px 0 0"></div>
+      <div class="sheetUp" style="border-radius:16px 16px 27px 27px">
+        <div class="grabber"></div>
+        <div class="rowf g3" style="padding:0 4px 8px"><span class="avatar av1">A</span><div><div style="font-weight:500">Alex Doe</div><div class="muted t13">you@example.com</div></div></div>
+        <div class="sep"></div>
+        <div class="mi" style="height:44px">Settings</div><div class="mi" style="height:44px">Theme <span class="kbd" style="margin-left:auto">System</span></div>
+        <div class="sep"></div>
+        <div class="mi" style="height:44px">Sign out</div>
+      </div>
+    </div>
+    <div class="note"><b>Що:</b> аватар-кнопка, під нею ім'я, пошта, пункти аппа і Sign out внизу. Пункти передає апп, ліба дає форму. Вихід без червоного: це не видалення. Є у чотирьох аппах.</div>
+  </div>
+
+  <!-- panel -->
+  <div class="panel">
+    <h3>Легенда</h3>
+    <div class="rowf g2"><span class="new" style="width:40px;height:16px;display:inline-block"></span> нове в лібі</div>
+    <h3>Правило</h3>
+    <div>У лібу йде тільки те, що вже є щонайменше у двох аппах. Розміщення на телефоні не змінюється: кнопки дій праворуч, дія шапки в кінці рядка. Один стиль футера для діалогів, шитів і карток.</div>
+    <h3>Що вже є і лишається</h3>
+    <ul><li>Підтвердження з введенням назви і промпт — <code>useDialogs</code>.</li><li>Ввід коду — <code>CodeInput</code>.</li><li>Картка форми і небезпечна зона — один футер.</li></ul>
+    <h3>Не впевнений</h3>
+    <ul>
+      <li>Тости: є в лібі, але три аппи мають свої або жодних. Перевести їх на лібівські — окрема задача?</li>
+      <li>Центр сповіщень: справжній лише в одному аппі. Пропоную поки не робити.</li>
+      <li>Огляд налаштувань (картки з рядками): лишити в патернах чи прибрати, поки не з'явиться в другому аппі?</li>
+      <li>Шит дій знизу (<code>ActionSheet</code>): лишити як окремий чи злити з новим шитом знизу?</li>
+      <li>Тексти на картинках — заглушки.</li>
+    </ul>
+  </div>
+
+  <!-- 4. Offline banner + toast -->
+  <div class="col w420">
+    <div class="colTitle">Стан мережі <small>OfflineBanner</small></div>
+    <div class="tag">phone · над контентом сторінки</div>
+    <div class="phone">
+      <div class="banner new"><span class="mark n">нове</span>● <span class="grow">You're offline. Changes will sync later.</span><span class="btn sm outline" style="color:var(--ds-gray-1000)">Retry</span></div>
+      <div class="stack g2" style="margin-top:16px"><div class="h-title">Transactions</div><div class="sk" style="width:70%"></div><div class="sk" style="width:50%"></div></div>
+    </div>
+    <div class="note"><b>Що:</b> смуга над контентом, коли браузер офлайн; зникає сама. Retry — якщо апп передав дію. Є у двох аппах.</div>
+  </div>
+
+  <!-- 5. Inputs: password + copy -->
+  <div class="col w420">
+    <div class="colTitle">Поля · пароль і копіювання <small>PasswordInput · CopyButton</small></div>
+    <div class="tag">desktop</div>
+    <div class="desk page stack g4">
+      <div class="stack g1"><span class="lbl">Password</span><div class="input new" style="color:var(--ds-gray-1000)"><span class="mark n">нове</span>••••••••••<span class="eye">Show</span></div></div>
+      <div class="stack g1"><span class="lbl">Webhook URL</span><div class="input new" style="color:var(--ds-gray-1000);padding-right:4px"><span class="mark n">нове</span><span class="trunc mono">https://hooks.acme.dev/wh_9f3a…</span><span class="copy">⧉</span></div></div>
+      <div class="rowf g2"><span class="mono t13">sk_live_••••4f2a</span><span class="copy" style="margin-left:0">⧉</span><span class="toast" style="margin-left:auto">Copied</span></div>
+    </div>
+    <div class="note"><b>Що:</b> поле пароля з кнопкою Show / Hide (є у двох аппах) і кнопка копіювання, що на мить міняє значок на галочку і кличе тост (є у трьох). <code>UrlBox</code> вже копіює — його переведуть на ту саму кнопку.</div>
+  </div>
+
+  <!-- 6. Query state -->
+  <div class="col w420">
+    <div class="colTitle">Завантаження і помилка <small>QueryState</small></div>
+    <div class="pair">
+      <div style="flex:1">
+        <div class="tag">завантаження</div>
+        <div class="frame new"><span class="mark n">нове</span>
+          <div class="lrow"><span class="skc"></span><div class="grow stack g2"><div class="sk" style="width:60%"></div><div class="sk" style="width:35%"></div></div></div>
+          <div class="lrow"><span class="skc"></span><div class="grow stack g2"><div class="sk" style="width:70%"></div><div class="sk" style="width:30%"></div></div></div>
+          <div class="lrow"><span class="skc"></span><div class="grow stack g2"><div class="sk" style="width:50%"></div><div class="sk" style="width:40%"></div></div></div>
+        </div>
+      </div>
+      <div style="flex:1">
+        <div class="tag">помилка</div>
+        <div class="errBox new"><span class="mark n">нове</span><div class="icon">!</div><div style="font-weight:600">Couldn't load</div><div class="muted t13">Check the connection and try again.</div><span class="btn outline sm" style="margin-top:4px">Retry</span></div>
+      </div>
+    </div>
+    <div class="note"><b>Що:</b> одна обгортка для запиту: поки вантажиться — рядки-скелети тієї ж висоти, що справжні; помилка — коротко і Retry; порожньо — наявний <code>EmptyState</code>. Є у трьох аппах.</div>
+  </div>
+
+</div>
+</body>
+</html>
