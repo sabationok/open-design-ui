@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<title>@open_design/ui · density tokens × size prop — mockup</title>
+<link rel="stylesheet" href="../../src/styles/theme.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--ds-background-200); color: var(--ds-gray-1000); font-size: 14px; -webkit-font-smoothing: antialiased; }
+  .sheet { display: flex; gap: 28px; padding: 28px; align-items: flex-start; width: 2140px; flex-wrap: wrap; }
+  .col { display: flex; flex-direction: column; gap: 10px; }
+  .colTitle { font-size: 14px; font-weight: 600; }
+  .colTitle small { font-weight: 400; color: var(--ds-gray-900); margin-left: 6px; }
+  .tag { font: 11px ui-monospace, Menlo, monospace; color: var(--ds-gray-900); }
+  .note { font-size: 12.5px; line-height: 1.5; color: var(--ds-gray-900); }
+  .note b { color: var(--ds-gray-1000); font-weight: 600; }
+  code, .mono { font: 11.5px ui-monospace, Menlo, monospace; }
+
+  /* density = project tokens (in the lib: html[data-density], phone: data-density-phone) */
+  .d-compact     { --c-sm: 20px; --c-md: 28px; --c-lg: 32px; --t: 13px; --t-cap: 12px; --row: 36px; --pad: 12px; }
+  .d-default     { --c-sm: 24px; --c-md: 32px; --c-lg: 40px; --t: 14px; --t-cap: 13px; --row: 44px; --pad: 16px; }
+  .d-comfortable { --c-sm: 32px; --c-md: 40px; --c-lg: 48px; --t: 16px; --t-cap: 14px; --row: 52px; --pad: 20px; }
+  .d-compact, .d-default, .d-comfortable { font-size: var(--t); }
+
+  /* components read the tokens; size prop picks the step */
+  .btn { height: var(--c-md); padding: 0 calc(var(--c-md) * .375); border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: var(--t); font-weight: 500; white-space: nowrap; border: 1px solid transparent; }
+  .btn.sm { height: var(--c-sm); padding: 0 calc(var(--c-sm) * .33); font-size: calc(var(--t) - 1px); }
+  .btn.lg { height: var(--c-lg); padding: 0 calc(var(--c-lg) * .4); }
+  .primary { background: var(--ds-gray-1000); color: var(--ds-background-100); }
+  .outline { background: var(--ds-background-100); border-color: var(--ds-gray-alpha-400); }
+  .ghost { background: transparent; }
+  .input { height: var(--c-md); border: 1px solid var(--ds-gray-alpha-400); border-radius: 6px; background: var(--ds-background-100); padding: 0 10px; display: flex; align-items: center; font-size: var(--t); color: var(--ds-gray-700); }
+  .input.sm { height: var(--c-sm); }
+  .input.lg { height: var(--c-lg); }
+  .badge { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+  .b-ok { background: var(--vui-success-bg); color: var(--vui-success-text); }
+  .b-neu { border: 1px solid var(--ds-gray-alpha-500); color: var(--ds-gray-900); }
+  .muted { color: var(--ds-gray-900); }
+  .cap { font-size: var(--t-cap); color: var(--ds-gray-900); }
+  .rowf { display: flex; align-items: center; gap: 8px; }
+  .grow { flex: 1; min-width: 0; }
+
+  /* frames: flat, Geist */
+  .frame { background: var(--ds-background-100); border: 1px solid var(--ds-gray-alpha-400); border-radius: 8px; overflow: hidden; }
+  .bar { height: 28px; border-bottom: 1px solid var(--ds-gray-alpha-400); display: flex; align-items: center; padding: 0 10px; font: 11px ui-monospace, Menlo, monospace; color: var(--ds-gray-900); background: var(--ds-background-200); }
+  .body { padding: var(--pad); display: flex; flex-direction: column; gap: calc(var(--pad) * .75); }
+  .h { font-size: calc(var(--t) + 6px); font-weight: 600; letter-spacing: -0.02em; }
+  table.t { border-collapse: collapse; width: 100%; }
+  table.t td, table.t th { height: var(--row); border-top: 1px solid var(--ds-gray-alpha-400); padding: 0 10px; text-align: left; white-space: nowrap; }
+  table.t th { font-size: var(--t-cap); font-weight: 500; color: var(--ds-gray-900); background: var(--ds-background-200); }
+  .tableWrap { border: 1px solid var(--ds-gray-alpha-400); border-radius: 6px; overflow: hidden; }
+  .tableWrap table tr:first-child th { border-top: 0; }
+  .dlg { border: 1px solid var(--ds-gray-alpha-400); border-radius: 8px; background: var(--ds-background-100); box-shadow: var(--ds-shadow-medium); }
+  .dlgFoot { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--ds-gray-alpha-400); background: var(--ds-background-200); padding: 10px var(--pad); }
+
+  /* scale matrix */
+  table.m { border-collapse: collapse; }
+  table.m td, table.m th { border: 1px solid var(--ds-gray-alpha-400); padding: 10px 12px; vertical-align: middle; text-align: left; }
+  table.m th { font-size: 12px; font-weight: 500; color: var(--ds-gray-900); background: var(--ds-background-200); }
+  table.m td { background: var(--ds-background-100); }
+  .px { font: 11px ui-monospace, Menlo, monospace; color: var(--ds-gray-900); margin-left: 6px; }
+
+  /* change marks: thin */
+  .new { outline: 1px solid var(--ds-blue-700); outline-offset: 2px; position: relative; }
+  .mark { position: absolute; top: -9px; right: -4px; font: 500 10px ui-sans-serif, system-ui; padding: 0 4px; border-radius: 3px; background: var(--ds-blue-700); color: #fff; line-height: 15px; }
+
+  .panel { width: 400px; background: var(--ds-background-100); border: 1px solid var(--ds-gray-alpha-400); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 13px; line-height: 1.5; }
+  .panel h3 { font-size: 13px; font-weight: 600; }
+  .panel ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+  pre { background: var(--ds-background-200); border: 1px solid var(--ds-gray-alpha-400); border-radius: 6px; padding: 10px; font: 11.5px/1.6 ui-monospace, Menlo, monospace; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- 1. scale -->
+  <div class="col">
+    <div class="colTitle">Токени · шкала <small>щільність × розмір</small></div>
+    <table class="m">
+      <tr><th>розмір (пропс)</th><th>щільна</th><th>звичайна</th><th>простора</th></tr>
+      <tr><th>sm</th>
+        <td class="d-compact"><div class="rowf"><span class="btn sm outline">Edit</span><span class="px">20</span></div></td>
+        <td class="d-default"><div class="rowf"><span class="btn sm outline">Edit</span><span class="px">24</span></div></td>
+        <td class="d-comfortable"><div class="rowf"><span class="btn sm outline">Edit</span><span class="px">32</span></div></td></tr>
+      <tr><th>md · за замовчуванням</th>
+        <td class="d-compact"><div class="rowf"><span class="btn primary">Save</span><span class="px">28</span></div></td>
+        <td class="d-default"><div class="rowf"><span class="btn primary">Save</span><span class="px">32</span></div></td>
+        <td class="d-comfortable"><div class="rowf"><span class="btn primary">Save</span><span class="px">40</span></div></td></tr>
+      <tr><th>lg</th>
+        <td class="d-compact"><div class="rowf"><span class="btn lg primary">Continue</span><span class="px">32</span></div></td>
+        <td class="d-default"><div class="rowf"><span class="btn lg primary">Continue</span><span class="px">40</span></div></td>
+        <td class="d-comfortable"><div class="rowf"><span class="btn lg primary">Continue</span><span class="px">48</span></div></td></tr>
+      <tr><th>поле md</th>
+        <td class="d-compact"><div class="input" style="width:150px">Search…</div></td>
+        <td class="d-default"><div class="input" style="width:150px">Search…</div></td>
+        <td class="d-comfortable"><div class="input" style="width:150px">Search…</div></td></tr>
+      <tr><th>текст · підпис</th>
+        <td class="d-compact">Body 13 <span class="cap">· 12</span></td>
+        <td class="d-default">Body 14 <span class="cap">· 13</span></td>
+        <td class="d-comfortable">Body 16 <span class="cap">· 14</span></td></tr>
+      <tr><th>рядок таблиці</th>
+        <td class="d-compact"><span class="mono">36</span></td><td class="d-default"><span class="mono">44</span></td><td class="d-comfortable"><span class="mono">52</span></td></tr>
+    </table>
+    <div class="note" style="width:560px"><b>Як читати:</b> щільність задає проєкт один раз, вона каже, скільки важить кожен розмір. Пропс <code>size</code> обирає крок у конкретному місці. <code>sm</code> у просторому проєкті більший за <code>md</code> у щільному — це нормально. Числа — заглушки.</div>
+  </div>
+
+  <!-- 2. admin project, compact -->
+  <div class="col">
+    <div class="colTitle">Адмінка · десктоп <small>проєкт: щільна</small></div>
+    <div class="frame d-compact" style="width:560px">
+      <div class="bar">admin.acme.dev/orders</div>
+      <div class="body">
+        <div class="rowf"><div class="h grow">Orders</div><span class="btn primary">New order</span></div>
+        <div class="rowf"><div class="input grow">Search orders…</div><span class="btn outline">Status ▾</span><span class="btn outline">Export</span></div>
+        <div class="tableWrap"><table class="t">
+          <tr><th>Order</th><th>Customer</th><th>Status</th><th style="text-align:right">Total</th><th></th></tr>
+          <tr><td class="mono">#10482</td><td>Alex Doe</td><td><span class="badge b-ok">Paid</span></td><td style="text-align:right">€120.00</td><td><span class="btn sm ghost">⋯</span></td></tr>
+          <tr><td class="mono">#10481</td><td>Maria Lee</td><td><span class="badge b-neu">Draft</span></td><td style="text-align:right">€48.50</td><td><span class="btn sm ghost">⋯</span></td></tr>
+          <tr><td class="mono">#10480</td><td>John Smith</td><td><span class="badge b-ok">Paid</span></td><td style="text-align:right">€310.00</td><td><span class="btn sm ghost">⋯</span></td></tr>
+          <tr><td class="mono">#10479</td><td>Olena K.</td><td><span class="badge b-ok">Paid</span></td><td style="text-align:right">€72.10</td><td><span class="btn sm ghost">⋯</span></td></tr>
+          <tr><td class="mono">#10478</td><td>Ivan P.</td><td><span class="badge b-neu">Draft</span></td><td style="text-align:right">€19.90</td><td><span class="btn sm ghost">⋯</span></td></tr>
+        </table></div>
+        <div class="tag">той самий проєкт · модалка, де кнопки треба більші</div>
+        <div class="dlg">
+          <div class="body"><div style="font-weight:600">Refund order #10482</div><div class="cap">The customer gets €120.00 back in 5 days.</div></div>
+          <div class="dlgFoot"><span class="btn lg ghost">Cancel</span><span class="btn lg primary new"><span class="mark">size="lg"</span>Refund</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="note" style="width:560px">Багато даних на екрані: щільні рядки й низькі кнопки. У модалці повернення грошей кнопкам дали <code>size="lg"</code> прямо там. Щільність проєкту не змінилась, змінився лише розмір цих двох кнопок.</div>
+  </div>
+
+  <!-- 3. simple project, comfortable -->
+  <div class="col">
+    <div class="colTitle">Простий апп · десктоп <small>проєкт: простора</small></div>
+    <div class="frame d-comfortable" style="width:520px">
+      <div class="bar">app.acme.dev/orders</div>
+      <div class="body">
+        <div class="rowf"><div class="h grow">Orders</div><span class="btn primary">New order</span></div>
+        <div class="rowf"><div class="input grow">Search orders…</div><span class="btn outline">Status ▾</span></div>
+        <div class="tableWrap"><table class="t">
+          <tr><th>Order</th><th>Status</th><th style="text-align:right">Total</th></tr>
+          <tr><td>Alex Doe</td><td><span class="badge b-ok">Paid</span></td><td style="text-align:right">€120.00</td></tr>
+          <tr><td>Maria Lee</td><td><span class="badge b-neu">Draft</span></td><td style="text-align:right">€48.50</td></tr>
+          <tr><td>John Smith</td><td><span class="badge b-ok">Paid</span></td><td style="text-align:right">€310.00</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div class="note" style="width:520px">Той самий код екрана, ті самі компоненти без пропсів. Проєкт обрав просторий набір — усе стало більшим і легше читається.</div>
+  </div>
+
+  <!-- 4. phones -->
+  <div class="col">
+    <div class="colTitle">Телефон <small>проєкт обирає окремо</small></div>
+    <div class="rowf" style="align-items:flex-start;gap:16px">
+      <div>
+        <div class="tag" style="margin-bottom:6px">адмінка · телефон: звичайна</div>
+        <div class="frame d-default" style="width:300px">
+          <div class="bar">390 · default</div>
+          <div class="body">
+            <div class="rowf"><div class="h grow">Orders</div><span class="btn primary">New</span></div>
+            <div class="input">Search…</div>
+            <div class="tableWrap"><table class="t">
+              <tr><td>Alex Doe</td><td style="text-align:right">€120.00</td></tr>
+              <tr><td>Maria Lee</td><td style="text-align:right">€48.50</td></tr>
+              <tr><td>John Smith</td><td style="text-align:right">€310.00</td></tr>
+              <tr><td>Olena K.</td><td style="text-align:right">€72.10</td></tr>
+            </table></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="tag" style="margin-bottom:6px">простий апп · телефон: простора</div>
+        <div class="frame d-comfortable" style="width:300px">
+          <div class="bar">390 · comfortable</div>
+          <div class="body">
+            <div class="rowf"><div class="h grow">Orders</div><span class="btn primary">New</span></div>
+            <div class="input">Search…</div>
+            <div class="tableWrap"><table class="t">
+              <tr><td>Alex Doe</td><td style="text-align:right">€120.00</td></tr>
+              <tr><td>Maria Lee</td><td style="text-align:right">€48.50</td></tr>
+              <tr><td>John Smith</td><td style="text-align:right">€310.00</td></tr>
+            </table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note" style="width:616px">Щільність для телефона — окреме налаштування проєкту. Адмінка і на телефоні лишається досить щільною, простий апп стає ще більшим під палець. Розташування те саме: дія шапки в кінці рядка.</div>
+  </div>
+
+  <!-- panel -->
+  <div class="panel">
+    <h3>Правило</h3>
+    <div>Дві незалежні речі. <b>Щільність</b> — токени проєкту, задаються один раз. <b>Розмір</b> — пропс компонента, обирається в конкретному місці. Пропс не змінює щільність, щільність не змінює вибір пропса.</div>
+    <h3>Як проєкт це задає</h3>
+<pre>&lt;html data-density="compact"
+      data-density-phone="default"&gt;
+
+/* або точково — будь-який токен */
+:root { --ds-control-md: 30px; }
+
+&lt;Button size="lg"&gt;Refund&lt;/Button&gt;</pre>
+    <h3>Що зміниться в лібі</h3>
+    <ul>
+      <li>Висоти, відступи й текст компонентів беруться з токенів, а не зашиті в класи.</li>
+      <li>Зашите «на телефоні все велике» прибирається: його замінює щільність для телефона.</li>
+      <li>Ліба за замовчуванням: звичайна на десктопі, простора на телефоні — як зараз.</li>
+    </ul>
+    <h3>Не впевнений</h3>
+    <ul>
+      <li>Трьох наборів досить, чи потрібен ще дуже щільний для таблиць-гігантів?</li>
+      <li>Щільність міняє й відступи карток та проміжки, чи лише контроли, рядки й текст?</li>
+      <li>Розмірів три (sm, md, lg) чи ще xs для іконок у рядках?</li>
+      <li>Поля на телефоні завжди з текстом не дрібніше шістнадцяти, щоб айфон не збільшував екран, — навіть у щільному?</li>
+      <li>Усі числа — заглушки.</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
