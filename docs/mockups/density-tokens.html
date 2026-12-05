@@ -18,14 +18,15 @@
 
   /* axes. density (project): inner spacing. scale (project): multiplies every size, text included, like a zoom.
      font size (project): text only. size (prop): a step. layout: none of them. */
-  .d-compact     { --py0: 4px;  --gap0: 4px; --pad0: 12px; }
-  .d-default     { --py0: 6px;  --gap0: 6px; --pad0: 16px; }
-  .d-comfortable { --py0: 10px; --gap0: 8px; --pad0: 20px; }
+  /* density = the project's step table: per step the base paddings AND the font size */
+  .d-compact     { --py0: 4px;  --gap0: 4px; --pad0: 12px; --t0: 13px; --lh0: 18px; --c0: 12px; --lc0: 16px; }
+  .d-default     { --py0: 6px;  --gap0: 6px; --pad0: 16px; --t0: 14px; --lh0: 20px; --c0: 13px; --lc0: 16px; }
+  .d-comfortable { --py0: 10px; --gap0: 8px; --pad0: 20px; --t0: 15px; --lh0: 22px; --c0: 14px; --lc0: 20px; }
   .k-s { --k: 0.875; } .k-m { --k: 1; } .k-l { --k: 1.25; }
   .f-s { --f: 0.93; } .f-m { --f: 1; } .f-l { --f: 1.143; }
   .ax { --py: calc(var(--py0) * var(--k)); --gap: calc(var(--gap0) * var(--k)); --pad: calc(var(--pad0) * var(--k)); --stack: var(--pad);
-        --t: calc(14px * var(--k) * var(--f)); --lh: calc(20px * var(--k) * var(--f));
-        --t-cap: calc(13px * var(--k) * var(--f)); --lh-cap: calc(16px * var(--k) * var(--f)); --r: calc(6px * var(--k));
+        --t: calc(var(--t0) * var(--k) * var(--f)); --lh: calc(var(--lh0) * var(--k) * var(--f));
+        --t-cap: calc(var(--c0) * var(--k) * var(--f)); --lh-cap: calc(var(--lc0) * var(--k) * var(--f)); --r: calc(6px * var(--k));
         font-size: var(--t); line-height: var(--lh); }
   .gutter { padding-left: 20px !important; padding-right: 20px !important; } /* layout: not density, not scale */
 
@@ -78,18 +79,18 @@
 </head>
 <body>
 <div class="sheet">
-  <div class="col"><div class="colTitle">Щільність <small>відступи всередині</small></div><table class="m"><tr><th>розмір</th><th>щільна</th><th>звичайна</th><th>простора</th></tr><tr><th>sm</th><td class="ax d-compact k-m f-m"><span class="btn sm outline">Edit</span></td><td class="ax d-default k-m f-m"><span class="btn sm outline">Edit</span></td><td class="ax d-comfortable k-m f-m"><span class="btn sm outline">Edit</span></td></tr><tr><th>md</th><td class="ax d-compact k-m f-m"><span class="btn primary">Save</span></td><td class="ax d-default k-m f-m"><span class="btn primary">Save</span></td><td class="ax d-comfortable k-m f-m"><span class="btn primary">Save</span></td></tr><tr><th>lg</th><td class="ax d-compact k-m f-m"><span class="btn lg primary">Continue</span></td><td class="ax d-default k-m f-m"><span class="btn lg primary">Continue</span></td><td class="ax d-comfortable k-m f-m"><span class="btn lg primary">Continue</span></td></tr><tr><th>поле</th><td class="ax d-compact k-m f-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td><td class="ax d-default k-m f-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td><td class="ax d-comfortable k-m f-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td></tr></table>
-    <div class="note" style="width:470px">Висота через внутрішні відступи, від лейбла до поля, падінги карток. Текст не змінюється.</div></div>
+  <div class="col"><div class="colTitle">Щільність <small>таблиця кроків проєкту</small></div><table class="m"><tr><th>розмір</th><th>щільна</th><th>звичайна</th><th>простора</th></tr><tr><th>sm</th><td class="ax d-compact k-m f-m"><span class="btn sm outline">Edit</span></td><td class="ax d-default k-m f-m"><span class="btn sm outline">Edit</span></td><td class="ax d-comfortable k-m f-m"><span class="btn sm outline">Edit</span></td></tr><tr><th>md</th><td class="ax d-compact k-m f-m"><span class="btn primary">Save</span></td><td class="ax d-default k-m f-m"><span class="btn primary">Save</span></td><td class="ax d-comfortable k-m f-m"><span class="btn primary">Save</span></td></tr><tr><th>lg</th><td class="ax d-compact k-m f-m"><span class="btn lg primary">Continue</span></td><td class="ax d-default k-m f-m"><span class="btn lg primary">Continue</span></td><td class="ax d-comfortable k-m f-m"><span class="btn lg primary">Continue</span></td></tr><tr><th>поле</th><td class="ax d-compact k-m f-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td><td class="ax d-default k-m f-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td><td class="ax d-comfortable k-m f-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td></tr></table>
+    <div class="note" style="width:470px">Задає для кожного кроку (sm, md, lg) його відступи і його шрифт: від лейбла до поля, падінги кнопок і карток. Висоти не задані — їх дає вміст плюс відступи.</div></div>
   <div class="col"><div class="colTitle">Масштаб <small>увесь інтерфейс</small></div><table class="m"><tr><th>розмір</th><th>менший</th><th>звичайний</th><th>більший</th></tr><tr><th>sm</th><td class="ax k-s d-default f-m"><span class="btn sm outline">Edit</span></td><td class="ax k-m d-default f-m"><span class="btn sm outline">Edit</span></td><td class="ax k-l d-default f-m"><span class="btn sm outline">Edit</span></td></tr><tr><th>md</th><td class="ax k-s d-default f-m"><span class="btn primary">Save</span></td><td class="ax k-m d-default f-m"><span class="btn primary">Save</span></td><td class="ax k-l d-default f-m"><span class="btn primary">Save</span></td></tr><tr><th>lg</th><td class="ax k-s d-default f-m"><span class="btn lg primary">Continue</span></td><td class="ax k-m d-default f-m"><span class="btn lg primary">Continue</span></td><td class="ax k-l d-default f-m"><span class="btn lg primary">Continue</span></td></tr><tr><th>поле</th><td class="ax k-s d-default f-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td><td class="ax k-m d-default f-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td><td class="ax k-l d-default f-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td></tr></table>
-    <div class="note" style="width:470px">Множник для всіх розмірів: висоти, відступи, радіуси, іконки і текст разом, як зум. Тут <code>sm</code> отримує зовсім інші пікселі.</div></div>
+    <div class="note" style="width:470px">Зум компонента: мінімальний розмір, падінги, відступ від тексту, іконка і сам шрифт — усе разом. Тут <code>sm</code> отримує зовсім інші пікселі.</div></div>
   <div class="col"><div class="colTitle">Розмір шрифта <small>лише текст</small></div><table class="m"><tr><th>розмір</th><th>дрібний</th><th>звичайний</th><th>великий</th></tr><tr><th>sm</th><td class="ax f-s d-default k-m"><span class="btn sm outline">Edit</span></td><td class="ax f-m d-default k-m"><span class="btn sm outline">Edit</span></td><td class="ax f-l d-default k-m"><span class="btn sm outline">Edit</span></td></tr><tr><th>md</th><td class="ax f-s d-default k-m"><span class="btn primary">Save</span></td><td class="ax f-m d-default k-m"><span class="btn primary">Save</span></td><td class="ax f-l d-default k-m"><span class="btn primary">Save</span></td></tr><tr><th>lg</th><td class="ax f-s d-default k-m"><span class="btn lg primary">Continue</span></td><td class="ax f-m d-default k-m"><span class="btn lg primary">Continue</span></td><td class="ax f-l d-default k-m"><span class="btn lg primary">Continue</span></td></tr><tr><th>поле</th><td class="ax f-s d-default k-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td><td class="ax f-m d-default k-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td><td class="ax f-l d-default k-m"><div class="field"><span class="lbl">Email</span><div class="input" style="width:130px">you@acme.dev</div></div></td></tr></table>
-    <div class="note" style="width:470px">Змінює тільки текст і висоту його рядка. Контрол росте рівно на більший текст, відступи ті самі.</div></div>
+    <div class="note" style="width:470px">Тільки шрифт. Падінги кнопки ті самі — текст зсередини розпирає кнопку, тому вона трохи росте.</div></div>
   <div class="panel" style="width:520px">
     <h3>Правило: чотири осі, жодна не замінює іншу</h3>
     <ul>
-      <li><b>Щільність</b> (проєкт): внутрішні відступи і проміжки. На десктопі три кроки, на телефоні два.</li>
-      <li><b>Масштаб</b> (проєкт): множник усіх розмірів інтерфейсу.</li>
-      <li><b>Розмір шрифта</b> (проєкт): лише текст.</li>
+      <li><b>Щільність</b> (проєкт): таблиця кроків sm / md / lg — відступи і шрифт кожного кроку. На десктопі три набори, на телефоні два.</li>
+      <li><b>Масштаб</b> (проєкт): збільшує в компоненті все разом.</li>
+      <li><b>Розмір шрифта</b> (проєкт): лише текст, падінги не чіпає; текст сам розпирає контрол.</li>
       <li><b>Розмір компонента</b> (пропс у місці): крок шкали.</li>
       <li><b>Лейаут</b> окремо: поля до країв екрана, сайдбар, сітка.</li>
     </ul>
@@ -100,14 +101,14 @@
 :root { --ds-page-gutter: 20px; }   /* лейаут */
 
 &lt;Button size="lg"&gt;Refund&lt;/Button&gt;</pre>
-    <h3>Не впевнений</h3>
+    <h3>Мої рішення — виправ, якщо не так</h3>
     <ul>
-      <li>Масштаб — фіксовані кроки чи будь-яке число?</li>
-      <li>Масштаб і розмір шрифта на телефоні задаються окремо від десктопа, як щільність?</li>
-      <li>Лейаут (поля до країв) не реагує і на масштаб?</li>
-      <li>Текст у полях на телефоні не менший за айфонний поріг за будь-яких налаштувань — пропоную так.</li>
-      <li>Усі числа — заглушки.</li>
-    </ul>
+      <li>Масштаб — будь-яке число, проєкт пише його в токен.</li>
+      <li>Масштаб і шрифт на телефоні задаються окремо від десктопа, як щільність.</li>
+      <li>Лейаут (поля до країв, сайдбар, сітка) не реагує ні на що з цього.</li>
+      <li>Текст у полях на телефоні ніколи не менший за айфонний поріг.</li>
+      <li>Контроли без жорсткої висоти: лише мінімальна, решту дає вміст.</li>
+      <li>Усі числа — заглушки.</li></ul>
   </div>
   <div class="col"><div class="colTitle">Адмінка <small>щільна · масштаб звичайний</small></div><div class="frame ax d-compact k-m f-m" style="width:560px"><div class="bar">admin.acme.dev/orders</div><div class="body">
 <div class="rowf"><div class="h grow">Orders</div><span class="btn primary">New order</span></div>
