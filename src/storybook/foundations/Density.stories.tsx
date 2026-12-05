@@ -7,13 +7,17 @@ import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Select } from '../../components/ui/select';
 import { Textarea } from '../../components/ui/textarea';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../components/ui/table';
+import { Badge } from '../../atoms/Badge';
 import { IconButton } from '../../atoms/IconButton';
 import { IconLink } from '../../atoms/IconLink';
 import { ToggleChip } from '../../atoms/ToggleChip';
 import { TabsGroup } from '../../atoms/TabsGroup';
+import { FormField } from '../../molecules/FormField';
 import { SearchInput } from '../../molecules/SearchInput';
 import { SearchSelect } from '../../molecules/SearchSelect';
 import { MemoryRouterStory } from '../lib/MemoryRouterStory';
+import { DESKTOP, PHONE } from '../lib/viewports';
 
 const meta = {
   title: 'Foundations/Density',
@@ -357,4 +361,265 @@ export const Controls: Story = {
       </div>
     </MemoryRouterStory>
   ),
+};
+
+/*
+ * ── Matrices: step × density, step × scale, step × font ───────────────────────────────────────────────────────
+ *
+ * SHOWCASE TRICK. A project sets density, scale and font once on <html>; per-subtree density is a non-goal for
+ * apps. To put several settings on one page, each cell is wrapped in <DensityZone>:
+ *  - density: the presets match any element with `data-density`, and the step table (--ds-ctl-*) and the
+ *    composite tokens (--ds-field-gap…) are plain custom properties, so the attribute on the wrapper is enough;
+ *  - scale and font: `--ds-k` and `--ds-f` are resolved on :root (`--ds-k: var(--ds-scale)`), so a wrapper's own
+ *    `data-scale` would change nothing. The wrapper sets `--ds-k` / `--ds-f` inline, with the numbers the presets
+ *    use (SCALES / FONTS below, same as theme.css);
+ *  - `--spacing-*`, `--radius*` and `--text-*` are also resolved on :root, so the wrapper re-declares them with
+ *    the same formulas (they re-resolve on the wrapper); `ctl-*` and `px-row` / `py-row` are computed on the
+ *    element and need nothing.
+ */
+type Density = 'compact' | 'default' | 'comfortable';
+
+const SCALES = [0.875, 1, 1.125, 1.25] as const;
+const FONTS = [
+  { name: 'small', f: 0.93 },
+  { name: 'default', f: 1 },
+  { name: 'large', f: 1.143 },
+] as const;
+
+const TEXT_SIZES: [name: string, rem: number][] = [
+  ['xs', 0.75],
+  ['sm', 0.875],
+  ['base', 1],
+  ['lg', 1.125],
+  ['xl', 1.25],
+  ['2xl', 1.5],
+  ['caption', 0.8125],
+];
+
+function zoneStyle(k: number, f: number): React.CSSProperties {
+  const vars: Record<string, string | number> = {
+    '--ds-k': k,
+    '--ds-f': f,
+    '--spacing-field': 'calc(var(--ds-field-gap) * var(--ds-k))',
+    '--spacing-form': 'calc(var(--ds-form-gap) * var(--ds-k))',
+    '--spacing-stack': 'calc(var(--ds-stack) * var(--ds-k))',
+    '--spacing-card': 'calc(var(--ds-card-p) * var(--ds-k))',
+    '--spacing-dialog': 'calc(var(--ds-dialog-p) * var(--ds-k))',
+    '--radius': 'calc(0.5rem * var(--ds-k))',
+    '--radius-sm': 'calc(var(--radius) - 4px)',
+    '--radius-md': 'calc(var(--radius) - 2px)',
+    '--radius-lg': 'var(--radius)',
+    '--radius-xl': 'calc(var(--radius) + 4px)',
+  };
+  for (const [name, rem] of TEXT_SIZES) vars[`--text-${name}`] = `calc(${rem}rem * var(--ds-f))`;
+  return { ...vars, fontSize: 'var(--text-sm)' } as React.CSSProperties;
+}
+
+function DensityZone({
+  density = 'default',
+  scale = 1,
+  font = 1,
+  className,
+  children,
+}: {
+  density?: Density;
+  scale?: number;
+  font?: number;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div data-density={density} style={zoneStyle(scale, font)} className={className}>
+      {children}
+    </div>
+  );
+}
+
+type Zone = { key: string; label: string; density?: Density; scale?: number; font?: number };
+
+const MATRIX_ROWS: { name: string; render: (step: ControlSize) => React.ReactNode }[] = [
+  { name: 'Button', render: (s) => <Button size={s}>Save</Button> },
+  {
+    name: 'Button outline',
+    render: (s) => (
+      <Button size={s} variant="outline">
+        <Plus />
+        Add
+      </Button>
+    ),
+  },
+  { name: 'Input', render: (s) => <Input size={s} placeholder="you@acme.dev" className="w-40" /> },
+  {
+    name: 'Field',
+    render: (s) => (
+      <FormField label="Email">
+        <Input size={s} placeholder="you@acme.dev" className="w-40" />
+      </FormField>
+    ),
+  },
+];
+
+/** Steps down the side, one zone per column. Each cell is a real component inside its own zone. */
+function Matrix({ zones }: { zones: Zone[] }) {
+  return (
+    <MemoryRouterStory initialPath="/">
+      <div className="overflow-x-auto">
+        <table className="border-collapse text-sm">
+          <thead>
+            <tr className="text-left text-caption text-muted-foreground">
+              <th className="py-1 pr-6 font-medium">control</th>
+              <th className="py-1 pr-6 font-medium">step</th>
+              {zones.map((z) => (
+                <th key={z.key} className="py-1 pr-6 font-mono font-medium">
+                  {z.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {MATRIX_ROWS.map(({ name, render }) =>
+              CONTROL_STEPS.map((step, i) => (
+                <tr key={`${name}-${step}`} className={cn(i === 0 && 'border-t-2 border-border')}>
+                  <td className="py-2 pr-6 font-mono text-xs">{i === 0 ? name : ''}</td>
+                  <td className="py-2 pr-6 font-mono text-xs">{step}</td>
+                  {zones.map((z) => (
+                    <td key={z.key} className="py-2 pr-6 align-middle">
+                      <DensityZone density={z.density} scale={z.scale} font={z.font}>
+                        {render(step)}
+                      </DensityZone>
+                    </td>
+                  ))}
+                </tr>
+              )),
+            )}
+          </tbody>
+        </table>
+      </div>
+    </MemoryRouterStory>
+  );
+}
+
+/**
+ * Step × density (desktop presets side by side). Rows of one step line up across the page; the toolbar's Density
+ * does not matter here, each column sets its own. Compare with docs/mockups/density-tokens.html.
+ */
+export const StepByDensity: Story = {
+  parameters: { docs: { description: { story: 'Showcase only: per-subtree density is not an app feature.' } } },
+  globals: DESKTOP,
+  render: () => (
+    <Matrix
+      zones={[
+        { key: 'c', label: 'compact', density: 'compact' },
+        { key: 'd', label: 'default', density: 'default' },
+        { key: 'f', label: 'comfortable', density: 'comfortable' },
+      ]}
+    />
+  ),
+};
+
+/** Step × scale (default density, font default): every size, text included, zooms together. */
+export const StepByScale: Story = {
+  globals: DESKTOP,
+  render: () => <Matrix zones={SCALES.map((k) => ({ key: String(k), label: `scale ${k}`, scale: k }))} />,
+};
+
+/** Step × font size (default density, scale 1): only the text grows; the control is pushed open by its text. */
+export const StepByFont: Story = {
+  globals: DESKTOP,
+  render: () => <Matrix zones={FONTS.map(({ name, f }) => ({ key: name, label: `font ${name}`, font: f }))} />,
+};
+
+const ORDERS = [
+  { id: '#10482', customer: 'Alex Doe', status: 'Paid', total: '€120.00' },
+  { id: '#10481', customer: 'Maria Lee', status: 'Draft', total: '€48.50' },
+  { id: '#10480', customer: 'John Smith', status: 'Paid', total: '€310.00' },
+];
+
+/** The admin example: toolbar, table, and a refund dialog drawn in place with `size="lg"` buttons. */
+function AdminScreen() {
+  return (
+    <MemoryRouterStory initialPath="/">
+      <div className="flex max-w-3xl flex-col gap-form rounded-lg border border-border bg-background p-card">
+        <div className="flex items-center gap-stack">
+          <h2 className="grow text-xl font-semibold">Orders</h2>
+          <Button>New order</Button>
+        </div>
+        <div className="flex items-center gap-stack">
+          <SearchInput placeholder="Search orders…" className="min-w-0 flex-1" />
+          <Button variant="outline">Export</Button>
+        </div>
+        <div className="overflow-hidden rounded-md border border-border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Order</TableHead>
+                <TableHead>Customer</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Total</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {ORDERS.map((o) => (
+                <TableRow key={o.id}>
+                  <TableCell className="font-mono text-xs">{o.id}</TableCell>
+                  <TableCell>{o.customer}</TableCell>
+                  <TableCell>
+                    <Badge tone={o.status === 'Paid' ? 'success' : 'neutral'}>{o.status}</Badge>
+                  </TableCell>
+                  <TableCell className="text-right">{o.total}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+        <div role="dialog" aria-label="Refund order" className="flex flex-col gap-form rounded-lg border border-border p-dialog shadow-md">
+          <div className="font-semibold">Refund order #10482</div>
+          <FormField label="Reason">
+            <Input defaultValue="Damaged in delivery" />
+          </FormField>
+          <FormField label="Amount">
+            <Input defaultValue="120.00" />
+          </FormField>
+          <div className="flex justify-end gap-stack">
+            <Button size="lg" variant="ghost">
+              Cancel
+            </Button>
+            <Button size="lg">Refund</Button>
+          </div>
+        </div>
+      </div>
+    </MemoryRouterStory>
+  );
+}
+
+/** Admin screen at compact density (a zone, desktop). */
+export const AdminCompact: Story = {
+  globals: DESKTOP,
+  render: () => (
+    <DensityZone density="compact">
+      <AdminScreen />
+    </DensityZone>
+  ),
+};
+
+/** The same screen at comfortable density. */
+export const AdminComfortable: Story = {
+  globals: DESKTOP,
+  render: () => (
+    <DensityZone density="comfortable">
+      <AdminScreen />
+    </DensityZone>
+  ),
+};
+
+/** Phone, density `default` (the toolbar's Density phone is overridden by this story). Real media query, no zone. */
+export const PhoneDefault: Story = {
+  globals: { ...PHONE, densityPhone: 'default' },
+  render: () => <AdminScreen />,
+};
+
+/** Phone, density `comfortable`: today's touch sizes. */
+export const PhoneComfortable: Story = {
+  globals: { ...PHONE, densityPhone: 'comfortable' },
+  render: () => <AdminScreen />,
 };
