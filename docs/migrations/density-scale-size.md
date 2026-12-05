@@ -1,0 +1,91 @@
+# Migration: density, scale, font and one size scale
+
+Design: `docs/superpowers/specs/2026-12-05-density-scale-size-design.md` in the lib repo. Token names and numbers
+here are final once the release is out; until then, the lib's `theme.css` on the installed version is the truth.
+
+## What changed and why
+
+Sizes are no longer hardcoded in components. Each app tunes them once:
+
+- **Density** (`data-density` on `<html>`: `compact` / `default` / `comfortable`; phone `data-density-phone`:
+  `default` / `comfortable`) is the app's step table: paddings, inner gap and text per size step, and the spacing
+  in forms, cards, dialogs and rows.
+- **Scale** (`data-scale`: `0.875` / `1` / `1.125` / `1.25`) zooms every size of every component.
+- **Font** (`data-font`: `small` / `default` / `large`) changes text only.
+- **Size prop** picks a step at one call site. One scale for all controls: `xs | sm | md | lg`, default `md`.
+- **Layout** (page gutters, sidebar, page width) has its own tokens and follows none of the above.
+
+With no attributes the app looks as before, except the renames below.
+
+Breaking:
+
+| Before | After |
+|--------|-------|
+| `<Button size="sm">` (24px) | `size="xs"` |
+| `<Button size="default">` | drop the prop (`md`) |
+| `<Button size="icon">` | `<Button iconOnly>` (with `size` if not `md`) |
+| `ComponentSize`, `CONTROL_HEIGHT`, `CONTROL_SQUARE` | `ControlSize`, `CONTROL_STEP` |
+| `size="sm"` on `IconButton`, `ToggleChip`, `TabsGroup`, `SearchBox`, `PagerButtons`, `TreePicker`, `IconLink` (32px) | `size="md"` or drop |
+| `size="md"` on the same (36px) | drop (renders 32px) or `size="lg"` (40px): look at the screen |
+| `size="xs"` on the same | unchanged |
+| controls are fixed `height` | `min-height`: a `className="h-9"` on a lib control is a floor only where it is ≥ the step |
+
+## Find
+
+```bash
+grep -rnE 'size="(sm|default|icon)"' src --include='*.tsx'        # Button sizes (check the element is a lib Button)
+grep -rnE 'ComponentSize|CONTROL_HEIGHT|CONTROL_SQUARE' src
+grep -rnE 'max-sm:(h|size|px|py|p|text)-' src                     # app-side phone size hacks
+grep -rnE '\b(h|size)-(6|7|8|9|10)\b' src --include='*.tsx'        # app's own controls with fixed heights
+grep -rnE 'text-\[1[1-6]px\]' src                                  # raw text sizes outside the type scale
+```
+
+Prefer WebStorm MCP `search_symbol` for `Button`, `ComponentSize` and the size props when the IDE has the app open.
+
+## Questions
+
+Ask only what the app has not answered already. Look first, in this order:
+
+1. The app's `CLAUDE.md` (a "UI", "design" or "who owns what" section) and `.claude/skills/*`.
+2. The app's owner agent (`.claude/agents/*` in the app repo, e.g. `<app>-ui`, `<app>-maintainer`): read its file
+   for the app's patterns and the owner's wishes; if it is the owner of the UI, the questions go through it.
+3. The app itself: how much data its main screens show (tables with many columns, dashboards) vs a few big
+   actions; existing `max-sm:` overrides and fixed heights tell what the app already forces.
+
+Then ask the user the rest, one question at a time, each with your recommendation and why:
+
+| Question | Default to propose |
+|----------|--------------------|
+| Desktop density | `compact` for admins / data-heavy apps, `default` otherwise, `comfortable` for consumer apps with few actions |
+| Phone density | `comfortable` (today's touch size); `default` for tools used on phones a lot with long lists |
+| Scale (desktop / phone) | `1` |
+| Font | `default` |
+| Local tweaks: any token the app wants different (e.g. page gutter 20px, card padding) | none |
+| Screens where one control must be bigger or smaller | none; mark the call sites with `size` |
+
+Record the answers in the app's `CLAUDE.md` (a short "UI tuning" section: the four attributes, overridden tokens,
+and why), so the next upgrade does not ask again.
+
+## Steps
+
+1. **Bump** to the major (`latest`, or `dev` only on purpose) and read the CHANGELOG between versions.
+   Check: install ok, typecheck shows only size errors.
+2. **Renames** from the table. Check: typecheck clean.
+3. **Attributes** on the root element (`<html>` in Next `app/layout.tsx`, `index.html` in Vite) from the answers;
+   overridden tokens in one unlayered `:root { --ds-… }` block after the theme import (phone values inside
+   `@media (width < 40rem)`). Check: the app renders; devtools show the attributes.
+4. **App's own controls** (found by the greps): local buttons, inputs, chips with fixed `h-*` / `px-*` / `text-*`
+   move onto the lib component, or onto the step utilities (`ctl-md` + the lib base classes, see the lib skill)
+   when they must stay local. Delete the app's `max-sm:` size hacks: the phone preset does that now. A missing
+   prop or token goes to `open-design-ui-maintainer` as a request with the file and line, never a fork.
+5. **App's own spacing** in forms and cards that should follow density: `gap-4` between fields → `gap-form`,
+   label to input → `gap-field`, card padding → `p-card`. Leave page layout alone (gutters are layout tokens).
+6. **Look** at the main screens at desktop and phone (390) width, light and dark: a table, a form, a dialog, the
+   navigation. Fix what reads wrong with `size` at the call site or a token, not with class overrides.
+
+## Done when
+
+- typecheck, build and lint pass; no `ComponentSize` / `size="icon"` / `size="default"` left;
+- no `max-sm:` size classes in the app (layout switches may stay);
+- the app's `CLAUDE.md` has the "UI tuning" section;
+- screens checked at both widths, and the report lists what stayed local and the requests sent to the maintainer.

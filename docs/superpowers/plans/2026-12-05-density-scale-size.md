@@ -179,5 +179,8 @@ Task 2 below is written for A. Every changeset of this plan is major.
 - [ ] **Step 1:** README / docs: "Tuning a project" section — the attributes, the token list, one example of `:root` overrides, the size prop rule.
 - [ ] **Step 2:** `~/.claude/skills/open-design-ui`: the four axes + layout, which token for what, "never `max-sm:` for sizes", `iconOnly`.
   Commit in `~/.claude` with explicit paths, `feat(open-design-ui): density, scale, font axes`; replace its CHANGELOG.
-- [ ] **Step 3:** `~/.claude/agents/open-design-ui-integrator.md`: integrate mode asks the app's density and scale and writes the `<html>` attributes.
-- [ ] **Step 4:** Final changeset text lists attributes, tokens and the rename table; merge the branch into local `dev` with `--no-ff`. No push.
+- [ ] **Step 3:** Bring `docs/migrations/density-scale-size.md` (shipped in the package) in line with what was built:
+  final token names, the real rename table, greps that find every renamed prop. The integrator (`.claude/agents/
+  open-design-ui-integrator.md`, upgrade mode) follows it per app, on request only; its integrate mode asks the
+  new app's density and scale the same way.
+- [ ] **Step 4:** Final changeset text lists attributes, tokens and the rename table, and links the migration guide; merge the branch into local `dev` with `--no-ff`. No push.

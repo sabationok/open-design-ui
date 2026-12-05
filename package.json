@@ -13,7 +13,8 @@
   },
   "files": [
     "dist",
-    "docs/patterns"
+    "docs/patterns",
+    "docs/migrations"
   ],
   "scripts": {
     "prepare": "tsup",
