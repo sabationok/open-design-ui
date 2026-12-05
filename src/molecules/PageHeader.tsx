@@ -24,7 +24,7 @@ export interface PageHeaderProps {
 export function PageHeader({ children, title, description, hint, actions, eyebrow, className }: PageHeaderProps) {
   const structured = title != null || description != null || actions != null || eyebrow != null;
   if (!structured) {
-    return <div className={cn('flex items-center gap-3 border-b border-border px-6 py-4', className)}>{children}</div>;
+    return <div className={cn('flex items-center gap-3 border-b border-border px-(--ds-page-gutter) py-4', className)}>{children}</div>;
   }
   return (
     // Actions stay at the end of the title row on every width, never wrapped under the title (the title truncates).
@@ -44,7 +44,7 @@ export function PageHeader({ children, title, description, hint, actions, eyebro
   );
 }
 
-const PAGE_WIDTH = { md: 'max-w-3xl', lg: 'max-w-5xl', full: 'max-w-none' } as const;
+const PAGE_WIDTH = { md: 'max-w-3xl', lg: 'max-w-(--ds-page-max-w)', full: 'max-w-none' } as const;
 export type PageWidth = keyof typeof PAGE_WIDTH;
 
 export interface PageProps {
@@ -77,7 +77,7 @@ export function Page({ title, description, hint, actions, eyebrow, toolbar, stic
     />
   );
   return (
-    <div className={cn('mx-auto w-full px-4 py-6 sm:px-6', sticky && 'pt-0', PAGE_WIDTH[width], className)}>
+    <div className={cn('mx-auto w-full px-(--ds-page-gutter) py-6 max-sm:px-(--ds-page-gutter-phone)', sticky && 'pt-0', PAGE_WIDTH[width], className)}>
       {sticky ? (
         <StickyBar>
           {header}
@@ -111,7 +111,7 @@ function StickyBar({ children }: { children: ReactNode }) {
       <div ref={sentinel} aria-hidden className="h-px" />
       <div
         className={cn(
-          'sticky top-0 z-20 -mx-4 mb-6 flex flex-col gap-4 border-b border-border bg-background px-4 pb-4 pt-6 sm:-mx-6 sm:px-6',
+          'sticky top-0 z-20 -mx-(--ds-page-gutter) mb-6 flex flex-col gap-4 border-b border-border bg-background px-(--ds-page-gutter) pb-4 pt-6 max-sm:-mx-(--ds-page-gutter-phone) max-sm:px-(--ds-page-gutter-phone)',
           stuck ? 'border-border' : 'border-transparent',
         )}
       >

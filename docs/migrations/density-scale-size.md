@@ -90,7 +90,9 @@ and why), so the next upgrade does not ask again.
 2. **Renames** from the table. Check: typecheck clean.
 3. **Attributes** on the root element (`<html>` in Next `app/layout.tsx`, `index.html` in Vite) from the answers;
    overridden tokens in one unlayered `:root { --ds-… }` block after the theme import (phone values inside
-   `@media (width < 40rem)`). Check: the app renders; devtools show the attributes.
+   `@media (width < 40rem)`). Layout tokens go in the same block when the app wants other values (`--ds-page-gutter`,
+   `--ds-page-gutter-phone`, `--ds-sidebar-w`, `--ds-page-max-w`); they are never multiplied by scale or font.
+   Check: the app renders; devtools show the attributes.
 4. **App's own controls** (found by the greps): local buttons, inputs, chips with fixed `h-*` / `px-*` / `text-*`
    move onto the lib component, or onto the step utilities (`ctl-md` + the lib base classes, see the lib skill)
    when they must stay local. Delete the app's `max-sm:` size hacks: the phone preset does that now. A missing

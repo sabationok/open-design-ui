@@ -28,7 +28,7 @@ export function AppShell({ sidebar, brand, children, menuLabel = 'Menu', navLabe
 
   return (
     <div className={cn('flex h-dvh flex-col bg-background text-foreground md:flex-row', className)}>
-      <aside className="hidden w-64 shrink-0 border-r border-sidebar-border bg-sidebar md:flex md:flex-col">{sidebar}</aside>
+      <aside className="hidden w-(--ds-sidebar-w) shrink-0 border-r border-sidebar-border bg-sidebar md:flex md:flex-col">{sidebar}</aside>
 
       <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3 md:hidden">
         <Dialog.Root open={open} onOpenChange={setOpen}>

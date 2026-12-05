@@ -42,3 +42,6 @@ Composite spacing from the density tokens:
   and `ErrorScreen` (`gap-stack`), `PageHeader` toolbar (`gap-stack`), `ListRow`, `SettingsGroup`, `OverviewCard` rows
   (`px-row py-row`), `SettingsRow` and table cells (`px-row`), `Modal` / `Sheet` (`p-dialog`, `px-dialog`), `Dialog`,
   `AlertDialog` (`p-card`), `DialogBody` (`gap-form`). No `max-sm:` padding left in them.
+
+Layout tokens in use: `AppShell` sidebar width reads `--ds-sidebar-w`; `Page` gutters (and the sticky bar bleed) read `--ds-page-gutter` /
+`--ds-page-gutter-phone`; `width="lg"` reads `--ds-page-max-w`. Defaults equal the old classes; none follows scale or font.
