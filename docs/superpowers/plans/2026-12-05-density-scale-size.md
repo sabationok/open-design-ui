@@ -23,7 +23,7 @@ the phone preset, not from `max-sm:` classes.
 - Layout tokens (`--ds-page-gutter*`, `--ds-sidebar-w`, `--ds-page-max-w`) are never multiplied by scale or font.
 - Presets and phone blocks are in `@layer base`; a project's unlayered `:root { --ds-… }` wins.
 - Borders stay 1px. Radius = `--radius × --ds-scale`.
-- Every `src/` change has a changeset (minor, or major if Task 2 goes the unified way). Merge into `dev` only; no push, no publish without the owner.
+- Every `src/` change has a changeset; the release is major (one size vocabulary). Merge into `dev` only; no push, no publish without the owner.
 - Commits end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Renames and usage lookups through WebStorm MCP when the IDE has the project open.
 
@@ -42,7 +42,7 @@ the phone preset, not from `max-sm:` classes.
 ### Decision gate (before Task 2): one size vocabulary or two
 
 Today: `Button` `default|sm|lg|icon` = 32 / 24 / 40 / square; `ComponentSize` `xs|sm|md` = 24 / 32 / 36 (11 files).
-The owner picks one:
+Decided by the owner (2026-12-05): **A**.
 
 - **A — one vocabulary (recommended, major).** Every control takes `size?: 'sm' | 'md' | 'lg'`, default `md`.
   Button `default`→`md`, `icon`→ new boolean `iconOnly` (square). `ComponentSize` `xs`→`sm`, `sm`→`md`,
@@ -51,7 +51,7 @@ The owner picks one:
 - **B — keep both names (minor).** Button: `sm`→ctl-sm, `default`→ctl-md, `lg`→ctl-lg, `icon`→ctl-md square.
   `ComponentSize`: `xs`→ctl-sm, `sm`→ctl-md, `md`→ctl-md plus `min-h-[calc(36px*var(--ds-scale))]`.
 
-Task 2 below is written for A; under B only the variant maps and the changeset level change.
+Task 2 below is written for A. Every changeset of this plan is major.
 
 ---
 
@@ -95,7 +95,7 @@ Task 2 below is written for A; under B only the variant maps and the changeset l
   writes them as attributes on `document.documentElement`; default values write nothing.
 - [ ] **Step 8:** Verify: `pnpm typecheck && pnpm build`; open Storybook, any existing story at defaults looks
   unchanged; switch Scale to 1.25 → `--ctl-min` of `ctl-md` reads 40px in devtools.
-- [ ] **Step 9:** Commit `feat(theme): density, scale and font tokens` with a changeset (minor; level revised in Task 2 if A).
+- [ ] **Step 9:** Commit `feat(theme): density, scale and font tokens` with a changeset (major, see Task 2).
 
 ### Task 2: Controls on the step table
 
@@ -124,7 +124,7 @@ Task 2 below is written for A; under B only the variant maps and the changeset l
   `ComponentSize` → `ControlSize` by `rename_refactoring`. `grep -rn "max-sm:" src/components src/atoms` → no size classes left.
 - [ ] **Step 6:** Verify at defaults in Storybook (desktop 1280 and phone 390): in devtools Button md 32px, sm 24px,
   lg 40px, icon-only 32×32; phone md 40px, input text 16px. Then `data-font=large` on phone: input text still 16px+, not more than the step × 1.143.
-- [ ] **Step 7:** `pnpm typecheck && pnpm build`; changeset (major under A, with the rename table); commit
+- [ ] **Step 7:** `pnpm typecheck && pnpm build`; changeset (major, with the rename table); commit
   `feat(controls)!: sizes from the density step table`.
 
 ### Task 3: Composite spacing
@@ -177,4 +177,4 @@ Task 2 below is written for A; under B only the variant maps and the changeset l
 - [ ] **Step 2:** `~/.claude/skills/open-design-ui`: the four axes + layout, which token for what, "never `max-sm:` for sizes", `iconOnly`.
   Commit in `~/.claude` with explicit paths, `feat(open-design-ui): density, scale, font axes`; replace its CHANGELOG.
 - [ ] **Step 3:** `~/.claude/agents/open-design-ui-integrator.md`: integrate mode asks the app's density and scale and writes the `<html>` attributes.
-- [ ] **Step 4:** Final changeset text lists attributes, tokens and (A) the rename table; merge the branch into local `dev` with `--no-ff`. No push.
+- [ ] **Step 4:** Final changeset text lists attributes, tokens and the rename table; merge the branch into local `dev` with `--no-ff`. No push.

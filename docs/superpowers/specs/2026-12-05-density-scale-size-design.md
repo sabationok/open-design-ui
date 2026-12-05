@@ -123,10 +123,12 @@ fields), `--ds-stack` (between blocks), `--ds-card-p`, `--ds-dialog-p`, `--ds-ro
 
 ## Compatibility
 
-- Defaults reproduce today's sizes within a pixel, so the change is a minor version for consumers that do not set
-  attributes. Controls switch from `height` to `min-height`: a caller's `h-9` is a floor-and-ceiling only where it is at least
+- Defaults reproduce today's sizes within a pixel, for consumers that do not set attributes (apart from the renamed sizes). Controls switch from `height` to `min-height`: a caller's `h-9` is a floor-and-ceiling only where it is at least
   the step's min height; on a phone preset whose min is 40px it renders 40px.
-- Changeset: minor, with the attributes and token names.
+- **One size vocabulary (owner, 2026-12-05):** every control takes `size?: 'sm' | 'md' | 'lg'`, default `md`.
+  Button `default` → `md`, `icon` → boolean `iconOnly`; `ComponentSize` `xs` → `sm`, `sm`/`md` → `md` (the 36px
+  step goes); the type becomes `ControlSize`. This makes the release **major**.
+- Changeset: major, with the attributes, token names and the rename table.
 - Skill `~/.claude/skills/open-design-ui` and the integrator agent learn the axes (the integrator picks density
   and scale per app during integrate mode).
 
