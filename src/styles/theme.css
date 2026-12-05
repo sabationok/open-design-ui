@@ -131,7 +131,8 @@
   --ds-shadow-border: 0 0 0 1px var(--ds-gray-alpha-400);
 
   /* ── Semantic (shadcn) ────────────────────────────────────────── */
-  --radius: 0.5rem; /* md = 6px (controls), lg = 8px, xl = 12px (cards, panels) */
+  /* md = 6px (controls), lg = 8px, xl = 12px (cards, panels); × scale like every other size */
+  --radius: calc(0.5rem * var(--ds-k));
   --background: var(--ds-background-100);
   --foreground: var(--ds-gray-1000);
   --card: var(--ds-background-100);
@@ -202,6 +203,14 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* Composite spacing (density × scale): gap-field, gap-form, gap-stack, p-card, p-dialog… Rows have two values
+     (py and px), so `py-row` / `px-row` are utilities below, not a spacing key. */
+  --spacing-field: calc(var(--ds-field-gap) * var(--ds-k));
+  --spacing-form: calc(var(--ds-form-gap) * var(--ds-k));
+  --spacing-stack: calc(var(--ds-stack) * var(--ds-k));
+  --spacing-card: calc(var(--ds-card-p) * var(--ds-k));
+  --spacing-dialog: calc(var(--ds-dialog-p) * var(--ds-k));
 
   --shadow-ds-border: var(--ds-shadow-border);
   --shadow-ds-small: var(--ds-shadow-small);
@@ -300,23 +309,157 @@
   --color-vui-accent-border: var(--vui-accent-border);
 }
 
-/* Type scale additions. Not `inline`: the class reads the variable, so the phone override below reaches it.
+/*
+ * ── Density, scale, font size ─────────────────────────────────────────────────────────────────────────────
+ * Four axes, none replaces another (spec: docs/superpowers/specs/2026-12-05-density-scale-size-design.md):
+ *   density    the project's step table (--ds-ctl-<step>-*) and composite spacing (--ds-field-gap…).
+ *              Desktop: <html data-density="compact|default|comfortable">; phone (< 40rem):
+ *              <html data-density-phone="default|comfortable">. No attribute = desktop default, phone comfortable.
+ *   scale      zoom of every component size: --ds-scale (data-scale="0.875|1|1.125|1.25"), --ds-scale-phone.
+ *   font size  text only: --ds-font-scale (data-font="small|default|large"), --ds-font-scale-phone.
+ *   size prop  which step one control uses: the ctl-xs|sm|md|lg utilities below.
+ * Layout (--ds-page-gutter*, --ds-sidebar-w, --ds-page-max-w) follows none of them.
+ * All presets are in @layer base: a project's unlayered `:root { --ds-…: … }` beats any preset, and any single
+ * token can be overridden that way. Defaults reproduce the sizes the lib had before these tokens.
+ * Internal: --ds-k / --ds-f are the scale and font numbers in effect (desktop or phone); read them, never set them.
+ */
+@layer base {
+  :root {
+    --ds-scale: 1;
+    --ds-scale-phone: var(--ds-scale);
+    --ds-font-scale: 1;
+    --ds-font-scale-phone: var(--ds-font-scale);
+    --ds-k: var(--ds-scale);
+    --ds-f: var(--ds-font-scale);
+
+    /* Layout: never × scale or font. */
+    --ds-page-gutter: 1.5rem;
+    --ds-page-gutter-phone: 1rem;
+    --ds-sidebar-w: 16rem;
+    --ds-page-max-w: 64rem;
+
+    /* Density `default` (desktop). Per step: px py gap text lh icon min. Height = lh + 2 × py; min for empty and
+       icon-only controls. */
+    --ds-ctl-xs-px: 0.5rem; --ds-ctl-xs-py: 0.125rem; --ds-ctl-xs-gap: 0.5rem; --ds-ctl-xs-text: 0.75rem; --ds-ctl-xs-lh: 1.25rem; --ds-ctl-xs-icon: 0.875rem; --ds-ctl-xs-min: 1.5rem;  /* 24px */
+    --ds-ctl-sm-px: 0.625rem; --ds-ctl-sm-py: 0.25rem; --ds-ctl-sm-gap: 0.5rem; --ds-ctl-sm-text: 0.8125rem; --ds-ctl-sm-lh: 1.25rem; --ds-ctl-sm-icon: 0.875rem; --ds-ctl-sm-min: 1.75rem;  /* 28px */
+    --ds-ctl-md-px: 0.75rem; --ds-ctl-md-py: 0.375rem; --ds-ctl-md-gap: 0.5rem; --ds-ctl-md-text: 0.875rem; --ds-ctl-md-lh: 1.25rem; --ds-ctl-md-icon: 1rem; --ds-ctl-md-min: 2rem;  /* 32px */
+    --ds-ctl-lg-px: 1rem; --ds-ctl-lg-py: 0.625rem; --ds-ctl-lg-gap: 0.5rem; --ds-ctl-lg-text: 0.875rem; --ds-ctl-lg-lh: 1.25rem; --ds-ctl-lg-icon: 1rem; --ds-ctl-lg-min: 2.5rem;  /* 40px */
+    --ds-field-gap: 0.375rem; --ds-form-gap: 1rem; --ds-stack: 0.75rem; --ds-card-p: 1.5rem; --ds-dialog-p: 1.25rem; --ds-row-py: 0.625rem; --ds-row-px: 1rem;
+  }
+
+  [data-scale='0.875'] { --ds-scale: 0.875; }
+  [data-scale='1'] { --ds-scale: 1; }
+  [data-scale='1.125'] { --ds-scale: 1.125; }
+  [data-scale='1.25'] { --ds-scale: 1.25; }
+  [data-font='small'] { --ds-font-scale: 0.93; }
+  [data-font='default'] { --ds-font-scale: 1; }
+  [data-font='large'] { --ds-font-scale: 1.143; }
+
+  [data-density='compact'] {
+    --ds-ctl-xs-px: 0.375rem; --ds-ctl-xs-py: 0.125rem; --ds-ctl-xs-gap: 0.25rem; --ds-ctl-xs-text: 0.75rem; --ds-ctl-xs-lh: 1rem; --ds-ctl-xs-icon: 0.75rem; --ds-ctl-xs-min: 1.25rem;  /* 20px */
+    --ds-ctl-sm-px: 0.5rem; --ds-ctl-sm-py: 0.1875rem; --ds-ctl-sm-gap: 0.25rem; --ds-ctl-sm-text: 0.75rem; --ds-ctl-sm-lh: 1rem; --ds-ctl-sm-icon: 0.875rem; --ds-ctl-sm-min: 1.375rem;  /* 22px */
+    --ds-ctl-md-px: 0.75rem; --ds-ctl-md-py: 0.25rem; --ds-ctl-md-gap: 0.25rem; --ds-ctl-md-text: 0.8125rem; --ds-ctl-md-lh: 1.125rem; --ds-ctl-md-icon: 0.875rem; --ds-ctl-md-min: 1.625rem;  /* 26px */
+    --ds-ctl-lg-px: 0.875rem; --ds-ctl-lg-py: 0.5rem; --ds-ctl-lg-gap: 0.375rem; --ds-ctl-lg-text: 0.8125rem; --ds-ctl-lg-lh: 1.125rem; --ds-ctl-lg-icon: 1rem; --ds-ctl-lg-min: 2.125rem;  /* 34px */
+    --ds-field-gap: 0.25rem; --ds-form-gap: 0.75rem; --ds-stack: 0.5rem; --ds-card-p: 1rem; --ds-dialog-p: 1rem; --ds-row-py: 0.375rem; --ds-row-px: 0.75rem;
+  }
+
+  [data-density='comfortable'] {
+    --ds-ctl-xs-px: 0.625rem; --ds-ctl-xs-py: 0.25rem; --ds-ctl-xs-gap: 0.375rem; --ds-ctl-xs-text: 0.8125rem; --ds-ctl-xs-lh: 1.25rem; --ds-ctl-xs-icon: 0.875rem; --ds-ctl-xs-min: 1.75rem;  /* 28px */
+    --ds-ctl-sm-px: 0.875rem; --ds-ctl-sm-py: 0.4375rem; --ds-ctl-sm-gap: 0.375rem; --ds-ctl-sm-text: 0.875rem; --ds-ctl-sm-lh: 1.375rem; --ds-ctl-sm-icon: 1rem; --ds-ctl-sm-min: 2.25rem;  /* 36px */
+    --ds-ctl-md-px: 1.125rem; --ds-ctl-md-py: 0.625rem; --ds-ctl-md-gap: 0.5rem; --ds-ctl-md-text: 0.9375rem; --ds-ctl-md-lh: 1.375rem; --ds-ctl-md-icon: 1rem; --ds-ctl-md-min: 2.625rem;  /* 42px */
+    --ds-ctl-lg-px: 1.5rem; --ds-ctl-lg-py: 0.875rem; --ds-ctl-lg-gap: 0.5rem; --ds-ctl-lg-text: 0.9375rem; --ds-ctl-lg-lh: 1.375rem; --ds-ctl-lg-icon: 1.125rem; --ds-ctl-lg-min: 3.125rem;  /* 50px */
+    --ds-field-gap: 0.5rem; --ds-form-gap: 1.25rem; --ds-stack: 1rem; --ds-card-p: 1.75rem; --ds-dialog-p: 1.5rem; --ds-row-py: 0.875rem; --ds-row-px: 1.25rem;
+  }
+
+  /* Phones (below the `sm` breakpoint, 640px). After the desktop blocks with the same specificity, so a desktop
+     density never leaks onto a phone. Body text 15px and secondary 14px, × the phone font scale. */
+  @media (width < 40rem) {
+    :root {
+      --ds-k: var(--ds-scale-phone);
+      --ds-f: var(--ds-font-scale-phone);
+      --text-sm: calc(0.9375rem * var(--ds-f));
+      --text-caption: calc(0.875rem * var(--ds-f));
+
+      /* Density `comfortable` (phone default): touch-sized md and lg. */
+      --ds-ctl-xs-px: 0.5rem; --ds-ctl-xs-py: 0.125rem; --ds-ctl-xs-gap: 0.5rem; --ds-ctl-xs-text: 0.75rem; --ds-ctl-xs-lh: 1.25rem; --ds-ctl-xs-icon: 0.875rem; --ds-ctl-xs-min: 1.5rem;  /* 24px */
+      --ds-ctl-sm-px: 0.75rem; --ds-ctl-sm-py: 0.375rem; --ds-ctl-sm-gap: 0.5rem; --ds-ctl-sm-text: 0.875rem; --ds-ctl-sm-lh: 1.25rem; --ds-ctl-sm-icon: 1rem; --ds-ctl-sm-min: 2rem;  /* 32px */
+      --ds-ctl-md-px: 1rem; --ds-ctl-md-py: 0.625rem; --ds-ctl-md-gap: 0.5rem; --ds-ctl-md-text: 0.9375rem; --ds-ctl-md-lh: 1.25rem; --ds-ctl-md-icon: 1rem; --ds-ctl-md-min: 2.5rem;  /* 40px */
+      --ds-ctl-lg-px: 1rem; --ds-ctl-lg-py: 0.625rem; --ds-ctl-lg-gap: 0.5rem; --ds-ctl-lg-text: 0.9375rem; --ds-ctl-lg-lh: 1.25rem; --ds-ctl-lg-icon: 1rem; --ds-ctl-lg-min: 2.5rem;  /* 40px */
+      --ds-field-gap: 0.375rem; --ds-form-gap: 1rem; --ds-stack: 0.75rem; --ds-card-p: 1rem; --ds-dialog-p: 1.25rem; --ds-row-py: 0.625rem; --ds-row-px: 1rem;
+    }
+
+    [data-density-phone='default'] {
+      --ds-ctl-xs-px: 0.5rem; --ds-ctl-xs-py: 0.125rem; --ds-ctl-xs-gap: 0.375rem; --ds-ctl-xs-text: 0.75rem; --ds-ctl-xs-lh: 1.25rem; --ds-ctl-xs-icon: 0.875rem; --ds-ctl-xs-min: 1.5rem;  /* 24px */
+      --ds-ctl-sm-px: 0.625rem; --ds-ctl-sm-py: 0.25rem; --ds-ctl-sm-gap: 0.375rem; --ds-ctl-sm-text: 0.8125rem; --ds-ctl-sm-lh: 1.25rem; --ds-ctl-sm-icon: 0.875rem; --ds-ctl-sm-min: 1.75rem;  /* 28px */
+      --ds-ctl-md-px: 0.875rem; --ds-ctl-md-py: 0.5rem; --ds-ctl-md-gap: 0.5rem; --ds-ctl-md-text: 0.875rem; --ds-ctl-md-lh: 1.25rem; --ds-ctl-md-icon: 1rem; --ds-ctl-md-min: 2.25rem;  /* 36px */
+      --ds-ctl-lg-px: 1rem; --ds-ctl-lg-py: 0.625rem; --ds-ctl-lg-gap: 0.5rem; --ds-ctl-lg-text: 0.9375rem; --ds-ctl-lg-lh: 1.25rem; --ds-ctl-lg-icon: 1rem; --ds-ctl-lg-min: 2.5rem;  /* 40px */
+      --ds-field-gap: 0.375rem; --ds-form-gap: 0.75rem; --ds-stack: 0.75rem; --ds-card-p: 1rem; --ds-dialog-p: 1rem; --ds-row-py: 0.5rem; --ds-row-px: 1rem;
+    }
+  }
+}
+
+/* Type scale × font size. Not `inline`: the class reads the variable, so the phone block above reaches it.
    `text-caption` is secondary text (subtitles, hints, helper lines): 13px on desktop, 14px on phones. */
 @theme {
-  --text-caption: 0.8125rem;
+  --text-xs: calc(0.75rem * var(--ds-f));
+  --text-sm: calc(0.875rem * var(--ds-f));
+  --text-base: calc(1rem * var(--ds-f));
+  --text-lg: calc(1.125rem * var(--ds-f));
+  --text-xl: calc(1.25rem * var(--ds-f));
+  --text-2xl: calc(1.5rem * var(--ds-f));
+  --text-caption: calc(0.8125rem * var(--ds-f));
   --text-caption--line-height: calc(1.125 / 0.8125);
 }
 
-/* Phones (below the `sm` breakpoint, 640px): body text 15px, secondary 14px. Controls get their touch size
-   in the components themselves (`max-sm:h-10`, inputs `max-sm:text-base` so iOS does not zoom on focus).
-   In @layer base: it beats Tailwind's theme layer, and an app can still override it. */
-@layer base {
-  @media (width < 40rem) {
-    :root {
-      --text-sm: 0.9375rem;
-      --text-caption: 0.875rem;
-    }
-  }
+/* Row padding (lists, settings rows, table cells): two density values, so two utilities. */
+@utility py-row {
+  padding-block: calc(var(--ds-row-py) * var(--ds-k));
+}
+@utility px-row {
+  padding-inline: calc(var(--ds-row-px) * var(--ds-k));
+}
+
+/* Control steps. Each utility copies one step of the density table into --ctl-* (× scale; text and line height also
+   × font) and sets nothing else; a control's base classes read the variables (`px-(--ctl-px) py-(--ctl-py)
+   min-h-(--ctl-min) gap-(--ctl-gap) text-(length:--ctl-text) leading-(--ctl-lh) [&_svg]:size-(--ctl-icon)`),
+   so a caller's single `px-6` still wins and `ctl-lg` swaps the whole step.
+   A new step = one more utility here + its token block in every density preset above (desktop and phone)
+   + CONTROL_STEPS in src/lib/componentSize.ts (the `ctl` merge group in src/lib/utils.ts follows it). */
+@utility ctl-xs {
+  --ctl-px: calc(var(--ds-ctl-xs-px) * var(--ds-k));
+  --ctl-py: calc(var(--ds-ctl-xs-py) * var(--ds-k));
+  --ctl-gap: calc(var(--ds-ctl-xs-gap) * var(--ds-k));
+  --ctl-icon: calc(var(--ds-ctl-xs-icon) * var(--ds-k));
+  --ctl-min: calc(var(--ds-ctl-xs-min) * var(--ds-k));
+  --ctl-text: calc(var(--ds-ctl-xs-text) * var(--ds-k) * var(--ds-f));
+  --ctl-lh: calc(var(--ds-ctl-xs-lh) * var(--ds-k) * var(--ds-f));
+}
+@utility ctl-sm {
+  --ctl-px: calc(var(--ds-ctl-sm-px) * var(--ds-k));
+  --ctl-py: calc(var(--ds-ctl-sm-py) * var(--ds-k));
+  --ctl-gap: calc(var(--ds-ctl-sm-gap) * var(--ds-k));
+  --ctl-icon: calc(var(--ds-ctl-sm-icon) * var(--ds-k));
+  --ctl-min: calc(var(--ds-ctl-sm-min) * var(--ds-k));
+  --ctl-text: calc(var(--ds-ctl-sm-text) * var(--ds-k) * var(--ds-f));
+  --ctl-lh: calc(var(--ds-ctl-sm-lh) * var(--ds-k) * var(--ds-f));
+}
+@utility ctl-md {
+  --ctl-px: calc(var(--ds-ctl-md-px) * var(--ds-k));
+  --ctl-py: calc(var(--ds-ctl-md-py) * var(--ds-k));
+  --ctl-gap: calc(var(--ds-ctl-md-gap) * var(--ds-k));
+  --ctl-icon: calc(var(--ds-ctl-md-icon) * var(--ds-k));
+  --ctl-min: calc(var(--ds-ctl-md-min) * var(--ds-k));
+  --ctl-text: calc(var(--ds-ctl-md-text) * var(--ds-k) * var(--ds-f));
+  --ctl-lh: calc(var(--ds-ctl-md-lh) * var(--ds-k) * var(--ds-f));
+}
+@utility ctl-lg {
+  --ctl-px: calc(var(--ds-ctl-lg-px) * var(--ds-k));
+  --ctl-py: calc(var(--ds-ctl-lg-py) * var(--ds-k));
+  --ctl-gap: calc(var(--ds-ctl-lg-gap) * var(--ds-k));
+  --ctl-icon: calc(var(--ds-ctl-lg-icon) * var(--ds-k));
+  --ctl-min: calc(var(--ds-ctl-lg-min) * var(--ds-k));
+  --ctl-text: calc(var(--ds-ctl-lg-text) * var(--ds-k) * var(--ds-f));
+  --ctl-lh: calc(var(--ds-ctl-lg-lh) * var(--ds-k) * var(--ds-f));
 }
 
 @keyframes vui-pulse {
