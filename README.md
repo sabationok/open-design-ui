@@ -39,7 +39,7 @@ Re-theme by overriding the semantic tokens (`--background`, `--border`, `--ring`
 
 ## Tuning a project
 
-Sizes are tokens, not hardcoded classes. A project sets them once; with nothing set the lib looks as it always did.
+Sizes are tokens, not hardcoded classes. A project sets them once; with nothing set the lib looks as it always did, apart from the look changes listed in the changeset and the migration guide.
 
 Four attributes on `<html>` (all optional):
 
@@ -62,13 +62,17 @@ Any token can be overridden in an unlayered block after the theme import (the pr
 ```css
 @import '@open_design/ui/styles/theme.css';
 
+/* An unlayered :root block applies to every width, phones included, because it also beats the phone preset. */
 :root {
   --ds-page-gutter: 1.25rem;
   --ds-card-p: 1.25rem;
-  --ds-ctl-md-min: 2.25rem;
+  --ds-ctl-md-min: 2.25rem; /* desktop md = 36px ... */
 }
 @media (width < 40rem) {
-  :root { --ds-card-p: 1rem; }
+  :root {
+    --ds-card-p: 1rem;
+    --ds-ctl-md-min: 2.5rem; /* ... and phones keep their 40px touch size */
+  }
 }
 ```
 

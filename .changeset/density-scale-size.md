@@ -27,19 +27,25 @@ with the finds, the questions to ask and the steps. The rename table below is th
 Controls on the step table (breaking):
 
 - One size vocabulary `xs | sm | md | lg`, default `md`, on Button, Input, Textarea, Select, IconButton, IconLink,
-  ToggleChip, TabsGroup, TabsList, SearchInput, SearchBox, TreePicker, PagerButtons (SearchSelect: `sm | md`).
+  ToggleChip, TabsGroup, TabsList, SearchInput, SearchBox, PagerButtons (SearchSelect: `sm | md`; ActionButton: `xs | md`).
 - Renames: Button `sm` → `xs`, `default` → `md`, `icon` → boolean `iconOnly`; `ComponentSize` → `ControlSize`
   (`sm`/`md` → `md`, the 36px step is gone); `CONTROL_HEIGHT` / `CONTROL_SQUARE` → `CONTROL_STEP` + `CONTROL_BASE` /
   `CONTROL_ICON_ONLY`; Select `sm` → `xs`, `default` → `md`; ToggleChip `sm` → `xs`, `md` → `sm` (new default `sm`);
   TabsGroup `xs` → `sm`, `sm` → `md`, `md` → `lg` (new default `lg`); TabButtons `sm` → `xs`, `md` → `sm` (new default
-  `sm`, `lg` is new); JSONPathPicker gets `size` (default `md`).
+  `sm`, `lg` is new); NavTabs follows TabsGroup (it passes `size` on); ActionButton `sm` (the default, 32px) → `md`, `xs` stays;
+  JSONPathPicker gets `size` (default `md`).
 - Controls use `min-height` from the step instead of a fixed height, and no `max-sm:` size classes: the phone block
   of the density table does that (Button `xs` keeps its 40px phone hit area).
-- Field text is never below 16px on phones (`--ds-input-text-min`, `CONTROL_FIELD_TEXT`).
+- Field text is never below 16px on phones (`--ds-input-text-min`, `CONTROL_FIELD_TEXT`), and a field keeps the step's
+  line height (20px at the defaults, 24px on phones). Typecheck does not catch most renames (`sm`, `md`, `xs` stay valid
+  with new pixels): use the greps in the migration guide.
+- A fixed `h-*` on a lib control: below the step's min height it has no effect, at or above it sets the exact height.
 - New exports `CONTROL_STEP`, `CONTROL_BASE`, `CONTROL_ICON_ONLY`, `CONTROL_FIELD_TEXT`, `CONTROL_FIELD_HEIGHT`.
 - Look changes at the defaults: menu rows 40px on phones; CodeInput cells square (44); standalone SearchInput 32 / 40;
   SearchSelect `sm` text 13px (was 12); TabButtons 34 on desktop (was 33.5) and 38 on phones (was 33.5), `xs` about +2px,
-  gap 8px (was 6); JSONPathPicker button 32 / 40, level with SearchInput; TabsList 13px text on desktop and 40px on phones (was 14px, fixed 36).
+  gap 8px (was 6); Select `lg` left padding 16px (was 12); StatPanelView edit / delete buttons 32px on phones (were 40) with a
+  14px icon on desktop (was 16); SearchSelect `md` trigger text 15px on phones (was 16), its dropdown search field 13px on
+  desktop (was 12) and 32px / 16px text on phones (were 28 / 12); JSONPathPicker button 32 / 40, level with SearchInput; TabsList 13px text on desktop and 40px on phones (was 14px, fixed 36).
 
 Composite spacing from the density tokens:
 
