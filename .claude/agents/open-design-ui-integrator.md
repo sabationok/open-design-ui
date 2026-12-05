@@ -44,8 +44,8 @@ session in another project uses it by briefing a general agent to read and follo
 - `~/.claude/skills/open-design-ui/SKILL.md` for components, tokens and conventions.
 - The screen patterns gallery: specs in `node_modules/@open_design/ui/docs/patterns/` (shipped in the package; start
   at its `README.md`) and the Storybook `Patterns/*` stories (phone and desktop). Pick a screen pattern (sign in,
-  verify code, account chooser, settings overview, form card, danger zone, row actions, error / empty / confirm)
-  there before building one in the app.
+  verify code, settings overview, form card, danger zone, error / empty / confirm) there before building one in
+  the app.
 - The app's CLAUDE.md. If it says the app keeps local primitives and has no lib dependency, stop and ask the
   user before installing: that rule is theirs to change.
 
@@ -75,7 +75,7 @@ at phone width: an explicit `className` height on a lib control becomes 40px the
 Import ready screens from the `@open_design/ui/patterns` entry (no new peers). Each is built from exported parts:
 use the ready one, or recompose its parts when the app needs another order; never copy a pattern's markup into the
 app. A pattern that does not fit by props goes to open-design-ui-maintainer as a request. In migrate mode, an app's
-hand-built sign in, settings home, save-per-section card or row-with-actions is a candidate to swap for the pattern.
+hand-built sign in, settings home or save-per-section card is a candidate to swap for the pattern.
 
 ## Own look (token overrides)
 

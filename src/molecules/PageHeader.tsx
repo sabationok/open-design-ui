@@ -27,9 +27,9 @@ export function PageHeader({ children, title, description, hint, actions, eyebro
     return <div className={cn('flex items-center gap-3 border-b border-border px-6 py-4', className)}>{children}</div>;
   }
   return (
-    // Phones: the action goes under the title; from sm up it sits at the end of the title row.
-    <header className={cn('mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-4', className)}>
-      <div className="min-w-0">
+    // Actions stay at the end of the title row on every width, never wrapped under the title (the title truncates).
+    <header className={cn('mb-6 flex items-start justify-between gap-4 sm:items-end', className)}>
+      <div className="min-w-0 flex-1">
         {eyebrow && <div className="mb-1 text-[13px] text-muted-foreground">{eyebrow}</div>}
         {title && (
           <div className="flex min-w-0 items-center gap-1.5">

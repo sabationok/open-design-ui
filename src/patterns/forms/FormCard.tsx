@@ -1,12 +1,10 @@
 import type { FormEvent, ReactNode } from 'react';
-import { cn } from '../lib/utils';
-import { Button } from '../components/ui/button';
-import { useDialogs } from '../molecules/DialogProvider';
+import { cn } from '../../lib/utils';
+import { Button } from '../../components/ui/button';
+import { useDialogs } from '../../molecules/DialogProvider';
 
-// A settings form in a card with its own Save, and its red twin for irreversible actions.
-// Spec: docs/patterns/form-card.md.
-
-export type FormCardTone = 'default' | 'danger';
+// A settings form in a card with its own Save; `DangerZone` is the same card with a destructive button and a confirm.
+// Spec: docs/patterns/forms.md.
 
 export interface FormCardProps {
   title: ReactNode;
@@ -20,19 +18,12 @@ export interface FormCardProps {
   action?: ReactNode;
   /** With `onSubmit` the card is a <form>: Enter in a field submits. */
   onSubmit?: () => void;
-  tone?: FormCardTone;
   className?: string;
 }
 
-const TONE: Record<FormCardTone, { card: string; footer: string }> = {
-  default: { card: 'border-border', footer: 'border-border bg-ds-background-200' },
-  danger: { card: 'border-ds-red-400', footer: 'border-ds-red-400 bg-ds-red-100' },
-};
-
-// Title 16/600 + description, the fields, then a footer strip: hint at the start, the action at the end.
-// Phones: the footer stacks and the action goes full width.
-export function FormCard({ title, description, children, footerHint, action, onSubmit, tone = 'default', className }: FormCardProps) {
-  const t = TONE[tone];
+// Title 16/600 + description, the fields, then one footer strip for every card: hint at the start, the action at
+// the end (right), at its own width on every screen. A destructive card differs only by its button.
+export function FormCard({ title, description, children, footerHint, action, onSubmit, className }: FormCardProps) {
   const body = (
     <>
       <div className="flex flex-col gap-4 p-6 max-sm:p-4">
@@ -43,14 +34,14 @@ export function FormCard({ title, description, children, footerHint, action, onS
         {children && <div className="flex flex-col gap-4 [&_input]:max-w-[300px] max-sm:[&_input]:max-w-none">{children}</div>}
       </div>
       {action && (
-        <div className={cn('flex flex-col gap-3 border-t px-6 py-3 max-sm:px-4 sm:flex-row sm:items-center sm:justify-between', t.footer)}>
+        <div className="flex items-center justify-between gap-3 border-t border-border bg-ds-background-200 px-6 py-3 max-sm:px-4">
           <div className="min-w-0 text-caption text-muted-foreground">{footerHint}</div>
-          <div className="flex shrink-0 items-center gap-2 max-sm:flex-col-reverse max-sm:items-stretch max-sm:[&>*]:w-full">{action}</div>
+          <div className="flex shrink-0 items-center gap-2">{action}</div>
         </div>
       )}
     </>
   );
-  const cls = cn('overflow-hidden rounded-xl border bg-background', t.card, className);
+  const cls = cn('overflow-hidden rounded-xl border border-border bg-background', className);
   if (!onSubmit) return <section className={cls}>{body}</section>;
   return (
     <form
@@ -94,7 +85,6 @@ export function DangerZone({ title, description, actionLabel, confirm, onConfirm
   };
   return (
     <FormCard
-      tone="danger"
       title={title}
       description={description}
       footerHint={footerHint}

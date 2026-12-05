@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import { TriangleAlert } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { cn } from '../../lib/utils';
 
 export interface ErrorScreenProps {
   /** What happened, in words («Page not found», «Something went wrong»). No codes or paths. */

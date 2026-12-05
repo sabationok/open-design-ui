@@ -102,8 +102,8 @@ anchors and the active state follows `window.location`. Components use `useRoute
 
 ## Screen patterns
 
-`@open_design/ui/patterns` holds ready screens (sign in, verify code, account chooser, settings overview, form card,
-danger zone, row actions, error screen), each built from exported parts the app can recompose. The rules and numbers,
+`@open_design/ui/patterns` holds ready screens shared across apps, grouped by module (auth: sign in, verify code;
+forms: form card, danger zone; settings: overview; states: error screen), each built from exported parts the app can recompose. The rules and numbers,
 including what changes on a phone (below the `sm` breakpoint: 40px controls, 16px inputs, 15px body text, dialogs as
 bottom sheets), are in [`docs/patterns/`](docs/patterns/README.md), shipped in the package.
 

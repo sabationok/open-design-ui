@@ -28,16 +28,15 @@ extension), so `text-caption text-muted-foreground` keeps both.
 | Desktop | Phone | Rule |
 | --- | --- | --- |
 | Dialog / AlertDialog centred | Bottom sheet: full width, top corners 12, max 90% of the screen height, scrolls inside, bottom padding respects the home indicator | Thumbs reach the bottom; a centred box on a phone wastes the reachable area (`DIALOG_SHEET_ON_PHONE`) |
-| Two or more row actions as buttons | One ⋯ button opening an `ActionSheet` | The row's name keeps its width; one action stays a button |
-| Page header: title left, actions right | Actions under the title | A 390 width cannot fit both without truncating the title |
-| Form card footer: hint left, button right | Hint on top, full-width buttons below, primary at the bottom | The primary action sits nearest the thumb |
+| Page header: title left, actions right | Same; the title truncates | An action never wraps under the title |
+| Form card footer: hint left, button right | Same, button at its own width | One footer shape everywhere; buttons right (or centred in a centred card like sign in) |
 | Provider buttons in two columns | One column | Labels like "Continue with Google" do not fit half of 358 |
 | Field width capped at 300 | Full width | A capped field on a phone looks broken |
 
 ## Flex or grid
 
 - A row of things of unknown count and width (actions, chips, badges): flex with wrap and a gap.
-- A set of equal cards (settings overview, provider buttons): grid with fixed columns per breakpoint, and the last
+- A set of equal cards (settings overview, sign in providers): grid with fixed columns per breakpoint, and the last
   odd card spans the row so the grid has no holes.
 - A form: one column always. Two short fields side by side only when they are one value (first + last name).
 

@@ -57,6 +57,7 @@
   "Molecules/StickyActionBar": "2026-11-12",
   "Lib/RouterAdapter": "2026-12-03",
   "Patterns/Auth": "2026-12-05",
+  "Patterns/Forms": "2026-12-05",
   "Patterns/Settings": "2026-12-05",
   "Patterns/States": "2026-12-05",
   "Molecules/CodeInput": "2026-12-05",

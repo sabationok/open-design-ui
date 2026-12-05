@@ -1,6 +1,6 @@
 import { Children, type ReactNode } from 'react';
-import { cn } from '../lib/utils';
-import { RouterLink } from '../router/RouterAdapter';
+import { cn } from '../../lib/utils';
+import { RouterLink } from '../../router/RouterAdapter';
 
 // An account / settings home: one card per area in a grid that has no holes. Spec: docs/patterns/settings-overview.md.
 

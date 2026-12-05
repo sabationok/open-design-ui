@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FolderOpen } from 'lucide-react';
 import { DESKTOP, PHONE } from '../lib/viewports';
-import { ErrorScreen } from '../../patterns/ErrorScreen';
+import { ErrorScreen } from '../../patterns/states/ErrorScreen';
 import { EmptyState } from '../../molecules/EmptyState';
 import { DialogProvider, useDialogs } from '../../molecules/DialogProvider';
 import { Button } from '../../components/ui/button';
