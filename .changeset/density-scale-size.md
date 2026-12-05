@@ -47,5 +47,5 @@ Composite spacing from the density tokens:
 
 Layout tokens in use: `AppShell` sidebar width reads `--ds-sidebar-w`; `Page` gutters (and the sticky bar bleed) read `--ds-page-gutter` /
 `--ds-page-gutter-phone`; `width="lg"` reads `--ds-page-max-w`. Defaults equal the old classes; none follows scale or font.
-- Compact `sm` is 20px (padding 2px) and compact `lg` has 18px side padding; comfortable `sm` has a 20px line, 8px padding
+- Compact `lg` has 18px side padding; comfortable `sm` has a 20px line, 8px padding
   and 12px side padding (same 36px height). Defaults and phone comfortable are unchanged.
