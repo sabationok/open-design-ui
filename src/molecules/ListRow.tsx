@@ -34,7 +34,7 @@ export function ListRow({ icon, leading, title, subtitle, trailing, actions, hre
   return (
     <div
       className={cn(
-        'relative flex min-h-14 items-center gap-3 px-4 py-2.5',
+        'relative flex min-h-14 items-center gap-3 px-row py-row',
         interactive && 'transition-colors hover:bg-ds-gray-alpha-100',
         className,
       )}

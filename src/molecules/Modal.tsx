@@ -43,13 +43,13 @@ export function Modal({
         hideClose
         aria-describedby={undefined}
         className={cn(
-          'flex w-[calc(100%-2rem)] flex-col gap-0 rounded-xl bg-popover p-0 text-popover-foreground',
+          'flex w-[calc(100%-2rem)] flex-col gap-0 rounded-xl bg-popover p-0 pb-[env(safe-area-inset-bottom)] text-popover-foreground',
           tall ? 'h-[80vh]' : 'max-h-[85vh]',
           wide ? 'max-w-[880px]' : 'max-w-[560px]',
           className,
         )}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
+        <div className="flex items-center justify-between gap-3 border-b border-border px-dialog py-4">
           <DialogTitle className="text-base font-semibold leading-snug">{title}</DialogTitle>
           <DialogClose
             aria-label={closeLabel}
@@ -58,10 +58,10 @@ export function Modal({
             <X className="size-4" />
           </DialogClose>
         </div>
-        <div className={cn('min-h-0 flex-1 overflow-auto p-5', split && 'md:overflow-hidden md:p-0', bodyClassName)}>
+        <div className={cn('min-h-0 flex-1 overflow-auto p-dialog', split && 'md:overflow-hidden md:p-0', bodyClassName)}>
           {children}
         </div>
-        {footer && <div className="border-t border-border px-5 py-3">{footer}</div>}
+        {footer && <div className="border-t border-border px-dialog py-3">{footer}</div>}
       </DialogContent>
     </Dialog>
   );

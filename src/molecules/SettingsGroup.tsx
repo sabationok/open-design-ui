@@ -19,7 +19,7 @@ export interface SettingsGroupProps {
 export function SettingsGroup({ icon, title, summary, defaultOpen, children, className }: SettingsGroupProps) {
   return (
     <details open={defaultOpen} className={cn('group overflow-hidden rounded-xl border border-border bg-background', className)}>
-      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-2.5 transition-colors hover:bg-ds-gray-alpha-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-row py-row transition-colors hover:bg-ds-gray-alpha-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
         <IconTile icon={icon} className="shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-medium text-foreground">{title}</span>
@@ -49,7 +49,7 @@ export function SettingsRow({ label, htmlFor, description, control, stack, class
   return (
     <div
       className={cn(
-        'flex gap-x-4 gap-y-3 px-4 py-3',
+        'flex gap-x-4 gap-y-3 px-row py-3',
         stack ? 'flex-col sm:flex-row sm:items-center sm:justify-between' : 'items-center justify-between',
         className,
       )}

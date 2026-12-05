@@ -35,7 +35,7 @@ export interface AuthCardProps {
 // The card: title + one line, then the body. 16 padding on phones, 24 from sm up.
 export function AuthCard({ title, subtitle, children, className }: AuthCardProps) {
   return (
-    <div className={cn('flex flex-col gap-6 rounded-xl border border-border bg-background p-6 shadow-ds-small max-sm:p-4', className)}>
+    <div className={cn('flex flex-col gap-6 rounded-xl border border-border bg-background p-card shadow-ds-small', className)}>
       <div className="flex flex-col gap-1 text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">{title}</h1>
         {subtitle && <p className="text-caption text-muted-foreground">{subtitle}</p>}

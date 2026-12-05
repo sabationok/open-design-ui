@@ -21,7 +21,7 @@ export function ErrorScreen({ title, description, action, icon: Icon = TriangleA
     <div
       role="alert"
       className={cn(
-        'flex flex-col items-center justify-center gap-3 px-4 py-16 text-center',
+        'flex flex-col items-center justify-center gap-stack px-4 py-16 text-center',
         fullScreen && 'min-h-dvh bg-ds-background-200',
         className,
       )}

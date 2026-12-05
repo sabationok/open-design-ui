@@ -47,7 +47,7 @@ export interface OverviewCardProps {
 export function OverviewCard({ title, href, linkLabel = 'Open', children, className }: OverviewCardProps) {
   return (
     <section className={cn('flex flex-col overflow-hidden rounded-xl border border-border bg-background', className)}>
-      <header className="flex items-center justify-between gap-3 px-4 pb-1 pt-3">
+      <header className="flex items-center justify-between gap-3 px-row pb-1 pt-3">
         <h2 className="truncate text-sm font-semibold text-foreground">{title}</h2>
         {href && (
           <RouterLink href={href} className="shrink-0 text-caption text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
@@ -55,7 +55,7 @@ export function OverviewCard({ title, href, linkLabel = 'Open', children, classN
           </RouterLink>
         )}
       </header>
-      <div className="flex flex-col px-4 pb-1 [&>*+*]:border-t [&>*+*]:border-border">{children}</div>
+      <div className="flex flex-col px-row pb-1 [&>*+*]:border-t [&>*+*]:border-border">{children}</div>
     </section>
   );
 }
@@ -71,7 +71,7 @@ export interface OverviewRowProps {
 // Label (+ one state line) at the start, the value or a control at the end.
 export function OverviewRow({ label, hint, value }: OverviewRowProps) {
   return (
-    <div className="flex min-h-12 items-center justify-between gap-4 py-2.5">
+    <div className="flex min-h-12 items-center justify-between gap-4 py-row">
       <div className="flex min-w-0 flex-col">
         <span className="truncate text-sm text-foreground">{label}</span>
         {hint && <span className="truncate text-caption text-muted-foreground">{hint}</span>}

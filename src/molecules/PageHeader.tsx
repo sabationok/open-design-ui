@@ -86,7 +86,7 @@ export function Page({ title, description, hint, actions, eyebrow, toolbar, stic
       ) : (
         <>
           {header}
-          {toolbar && <div className="mb-6 flex flex-col gap-3">{toolbar}</div>}
+          {toolbar && <div className="mb-6 flex flex-col gap-stack">{toolbar}</div>}
         </>
       )}
       <div className="flex flex-col gap-8">{children}</div>

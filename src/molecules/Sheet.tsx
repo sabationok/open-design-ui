@@ -32,7 +32,7 @@ export function Sheet({ open, onClose, title, children, nested = false, closeLab
             className,
           )}
         >
-          <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
+          <div className="flex items-center justify-between gap-3 border-b border-border px-dialog py-4">
             <DialogTitle className="text-base font-semibold leading-snug">{title}</DialogTitle>
             <DialogClose
               aria-label={closeLabel}
