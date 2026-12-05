@@ -119,6 +119,11 @@ and why), so the next upgrade does not ask again.
 - the app's `CLAUDE.md` has the "UI tuning" section;
 - screens checked at both widths, and the report lists what stayed local and the requests sent to the maintainer.
 
+## Tuned in this release
+
+- Compact: `sm` keeps 22px (it must stay above `xs` at 20), `lg` has 18px side padding. Comfortable `sm`: 8px padding,
+  20px line. Desktop default and phone comfortable are the old sizes.
+
 ## Known limits
 
 - Table cells and dialog headers keep a fixed `py-4` (16px): `py-row` (10px at the defaults) would shrink them. They
