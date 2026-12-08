@@ -1,3 +1,8 @@
+import type { Presentation, PresentationChoice, PresentationKey, UIConfig } from '../src/config';
+import { PRESENTATION_VALUES } from '../src/config/UIConfigProvider';
+
+export { PRESENTATION_VALUES };
+
 // "UI tuning" panel: per-token overrides on top of the toolbar presets, applied to the whole gallery.
 // The manager panel and the preview iframe share one origin, so the overrides live in localStorage and
 // survive story switches and reloads; a channel event tells an open preview to re-apply them.
@@ -11,7 +16,15 @@ export const TUNING_STYLE_ID = 'open-design-ui-tuning';
 
 export type TuningWidth = 'desktop' | 'phone';
 /** Token name → CSS value, per width. Empty or missing = the preset's value. */
-export type Tuning = Record<TuningWidth, Record<string, string>>;
+export type Tuning = Record<TuningWidth, Record<string, string>> & {
+  presentation: NonNullable<UIConfig['presentation']>;
+};
+
+export const presentationKeys = Object.keys(PRESENTATION_VALUES) as PresentationKey[];
+
+export function presentationAt(choice: PresentationChoice | undefined, width: TuningWidth): Presentation | undefined {
+  return typeof choice === 'string' ? choice : choice?.[width];
+}
 
 export const STEPS = ['xs', 'sm', 'md', 'lg'] as const;
 export const STEP_PROPS = [
@@ -60,13 +73,13 @@ export function allTokens(width: TuningWidth): string[] {
   ];
 }
 
-export const emptyTuning = (): Tuning => ({ desktop: {}, phone: {} });
+export const emptyTuning = (): Tuning => ({ desktop: {}, phone: {}, presentation: {} });
 
 export function readTuning(): Tuning {
   try {
     const raw = localStorage.getItem(TUNING_STORAGE_KEY);
     const parsed = raw ? (JSON.parse(raw) as Partial<Tuning>) : {};
-    return { desktop: { ...parsed.desktop }, phone: { ...parsed.phone } };
+    return { desktop: { ...parsed.desktop }, phone: { ...parsed.phone }, presentation: { ...parsed.presentation } };
   } catch {
     return emptyTuning();
   }

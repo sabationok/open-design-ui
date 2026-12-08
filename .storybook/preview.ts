@@ -1,3 +1,5 @@
+import { createElement, useEffect, useState, type ReactNode } from 'react';
+import { UIConfigProvider } from '../src/config';
 import type { Decorator, Preview } from '@storybook/react-vite';
 import { addons } from 'storybook/preview-api';
 import './tailwind.css';
@@ -58,10 +60,21 @@ channel.on(TUNING_CHANGED, () => {
 channel.on(TUNING_REQUEST_VALUES, sendValues);
 window.matchMedia('(width < 40rem)').addEventListener('change', sendValues);
 
+function GalleryConfig({ children }: { children?: ReactNode }) {
+  const [config, setConfig] = useState(() => ({ presentation: readTuning().presentation }));
+  useEffect(() => {
+    const update = () => setConfig({ presentation: readTuning().presentation });
+    channel.on(TUNING_CHANGED, update);
+    update();
+    return () => { channel.off(TUNING_CHANGED, update); };
+  }, []);
+  return createElement(UIConfigProvider, { config, children });
+}
+
 const withTuning: Decorator = (Story) => {
   // Globals change before the story renders; read the tokens after the attributes are on <html>.
   requestAnimationFrame(sendValues);
-  return Story();
+  return createElement(GalleryConfig, null, createElement(Story));
 };
 
 const preview: Preview = {

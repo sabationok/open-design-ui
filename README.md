@@ -84,6 +84,23 @@ The `size` prop picks a step at one call site: `xs | sm | md | lg`, default `md`
 sizes (the phone block of the density table does it) and never a fixed `h-*` on a control. `iconOnly` makes a control a
 square of its step. Moving an app from the old sizes: [`docs/migrations/density-scale-size.md`](docs/migrations/density-scale-size.md).
 
+### Choosing how menus and selects open
+
+Use `UIConfigProvider` to choose browser pickers, library popovers, or bottom sheets across the app:
+
+```tsx
+<UIConfigProvider
+  config={{ presentation: { menu: { desktop: 'lib', phone: 'sheet' }, select: 'native' } }}
+  storageKey="my-app:ui"
+>
+  <App />
+</UIConfigProvider>
+```
+
+A component's `presentation` prop takes priority over user preferences, app config, and library defaults, in that order.
+Use `useUIConfig()` to set or reset user choices. The **Presentation** section of Storybook's **UI tuning** panel sets
+gallery defaults per width. See the [presentation pattern](docs/patterns/presentation.md) for all keys and values.
+
 ## Routing
 
 The library imports no router. Links, active states and navigation read plain values the app hands to

@@ -56,10 +56,13 @@ setPresentation('menu', { phone: 'lib' });  // the user's own choice, e.g. from 
 |-----|------------|--------|---------------------------|
 | `menu` | `DropdownMenu`, `OptionsMenu` | `native`, `lib`, `sheet` | `lib` / `lib` |
 | `contextMenu` | `CtxMenu` | `native` (the browser's own context menu, ours is off), `lib`, `sheet` | `lib` / `lib` |
-| `select` | `Select`, `FilterSelect`, `QueueSelect` | `native`, `lib`, `sheet` | `native` / `native` |
+| `select` | `Select`, `FilterSelect`, `QueueSelect` | `native`, `lib`, `sheet` | `native` / `native` for `Select` and `FilterSelect`. Inline add chips at both widths for `QueueSelect`. |
 | `searchSelect` | `SearchSelect` | `lib`, `sheet` | `lib` / `lib` |
 
 A component that does not support a value falls back to its default and warns once in development.
+
+`QueueSelect` keeps its inline add chips by default. It follows `select` only when the `presentation` prop,
+the user's preference, or app config explicitly sets a presentation for the current width.
 
 `native` for an action menu: a transparent native `<select>` over the trigger, so the browser or the OS shows its
 own list. A `sub` item becomes an `<optgroup>` (one level only, deeper levels are flattened with an indent).
