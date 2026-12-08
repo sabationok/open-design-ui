@@ -1,9 +1,9 @@
 import * as React from 'react';
+import * as Popover from '@radix-ui/react-popover';
 import { ChevronDown } from 'lucide-react';
 import { usePresentation, type PresentationChoice } from '../../config';
 import { cn } from '../../lib/utils';
 import { CONTROL_BASE, CONTROL_FIELD_HEIGHT, CONTROL_FIELD_TEXT, CONTROL_STEP, type ControlSize } from '../../lib/componentSize';
-import { useDismiss } from '../../lib/useDismiss';
 import { OptionListRow } from '../../molecules/OptionList';
 import { Sheet } from '../../molecules/Sheet';
 
@@ -66,12 +66,22 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     const field = React.useRef<HTMLSelectElement>(null);
     const root = React.useRef<HTMLDivElement>(null);
     const button = React.useRef<HTMLButtonElement>(null);
+    const popover = React.useRef<HTMLDivElement>(null);
     const [label, setLabel] = React.useState('');
     const [fieldLabel, setFieldLabel] = React.useState('');
     const [choices, setChoices] = React.useState<(SelectOption | SelectGroup)[]>([]);
     const attachField = React.useCallback((element: HTMLSelectElement | null) => {
       field.current = element;
-      if (typeof ref === 'function') return ref(element);
+      if (typeof ref === 'function') {
+        const cleanup = (ref as React.RefCallback<HTMLSelectElement>)(element);
+        if (typeof cleanup === 'function') {
+          return () => {
+            field.current = null;
+            cleanup();
+          };
+        }
+        return;
+      }
       if (ref) ref.current = element;
     }, [ref]);
     const [activeMode, setActiveMode] = React.useState<typeof mode | null>(null);
@@ -117,17 +127,13 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       setActiveMode(null);
       if (focus) button.current?.focus();
     };
-    useDismiss(open && mode === 'lib', [root], (reason) => close(reason === 'escape' && !!root.current?.contains(document.activeElement)));
-
     const list = React.useRef<HTMLDivElement>(null);
-    const focusOption = React.useCallback(() => {
+    const focusListOnOpen = (event: Event) => {
+      event.preventDefault();
       const row = list.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]:not(:disabled)')
         ?? list.current?.querySelector<HTMLButtonElement>('button:not(:disabled)');
       (row ?? list.current)?.focus();
-    }, []);
-    React.useEffect(() => {
-      if (open && mode === 'lib') focusOption();
-    }, [open, mode, focusOption]);
+    };
 
     const selectOption = (index: number) => {
       const select = field.current;
@@ -160,9 +166,6 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         aria-expanded={open}
         {...(mode === 'lib' ? { 'aria-controls': open ? id : undefined } : {})}
         className={cn(controlClass, 'relative block text-left', className)}
-        onClick={() => {
-          if (mode === 'lib') setActiveMode(open ? null : mode);
-        }}
         onKeyDown={(event) => {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault();
@@ -198,6 +201,11 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         aria-multiselectable={props.multiple || undefined}
         className="flex max-h-56 flex-col overflow-y-auto"
         onKeyDown={(event) => {
+          if (mode === 'lib' && event.key === 'Tab' && !event.altKey && !event.ctrlKey && !event.metaKey) {
+            // Let the browser tab from the trigger's position in the page.
+            close(true);
+            return;
+          }
           const rows = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
           if (!rows.length) return;
           const index = rows.indexOf(document.activeElement as HTMLButtonElement);
@@ -225,7 +233,8 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div ref={root} className={cn('relative inline-flex w-full', CONTROL_STEP[size], wrapperClassName)}
         onBlur={(event) => {
-          if (mode === 'lib' && open && !event.currentTarget.contains(event.relatedTarget)) close();
+          if (mode === 'lib' && open && !event.currentTarget.contains(event.relatedTarget)
+            && !popover.current?.contains(event.relatedTarget)) close();
         }}>
         <select
           {...props}
@@ -247,18 +256,32 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           {children}
         </select>
         {native && <ChevronDown aria-hidden className={chevronClass} />}
-        {mode === 'lib' && trigger}
-        {mode === 'lib' && open && (
-          <div className="absolute left-0 top-full z-50 mt-1 min-w-full rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-ds-medium">
-            {options}
-          </div>
+        {mode === 'lib' && trigger && (
+          <Popover.Root open={open} onOpenChange={(next) => setActiveMode(next ? mode : null)}>
+            <Popover.Trigger asChild>{trigger}</Popover.Trigger>
+            <Popover.Portal>
+              <Popover.Content
+                ref={popover}
+                role="presentation"
+                align="start"
+                className={cn(
+                  'z-50 w-(--radix-popover-trigger-width) data-[side=bottom]:pt-1 data-[side=top]:pb-1',
+                  CONTROL_STEP[size],
+                )}
+                onOpenAutoFocus={focusListOnOpen}
+                onCloseAutoFocus={(event) => event.preventDefault()}
+                onEscapeKeyDown={() => button.current?.focus()}
+              >
+                <div className="rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-ds-medium">
+                  {options}
+                </div>
+              </Popover.Content>
+            </Popover.Portal>
+          </Popover.Root>
         )}
         {mode === 'sheet' && trigger && (
           <Sheet placement="bottom" title={accessibleName ?? 'Select'} trigger={trigger} open={open}
-            onOpenChange={() => setActiveMode(mode)} onClose={() => close()} onOpenAutoFocus={(event) => {
-              event.preventDefault();
-              focusOption();
-            }}>
+            onOpenChange={() => setActiveMode(mode)} onClose={() => close()} onOpenAutoFocus={focusListOnOpen}>
             <div className="p-card">{options}</div>
           </Sheet>
         )}
