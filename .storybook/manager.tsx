@@ -1,8 +1,12 @@
+import type { Presentation } from '../src/config';
 import React, { useEffect, useState } from 'react';
 import { AddonPanel } from 'storybook/internal/components';
 import { addons, types, useChannel, useGlobals } from 'storybook/manager-api';
 import {
   AXIS_TOKENS,
+  PRESENTATION_VALUES,
+  presentationAt,
+  presentationKeys,
   SPACING_TOKENS,
   STEPS,
   STEP_PROPS,
@@ -143,7 +147,14 @@ function TuningPanel() {
               {count(w) ? ` · ${count(w)}` : ''}
             </button>
           ))}
-          <button type="button" style={btn} onClick={() => update({ ...tuning, [width]: {} })}>
+          <button type="button" style={btn} onClick={() => update({
+            ...tuning,
+            [width]: {},
+            presentation: Object.fromEntries(presentationKeys.map((key) => {
+              const other = width === 'desktop' ? 'phone' : 'desktop';
+              return [key, { [other]: presentationAt(tuning.presentation[key], other) }];
+            })),
+          })}>
             Reset {width}
           </button>
           <button type="button" style={btn} onClick={() => update(emptyTuning())}>
@@ -156,6 +167,44 @@ function TuningPanel() {
             ? ` Preset values show when the preview is ${width === 'phone' ? 'a phone (viewport Phone 390)' : 'wider than 640px'}.`
             : ''}
         </div>
+
+        <table style={{ borderCollapse: 'collapse' }}>
+          <thead>
+            <tr>
+              <th style={head}>Presentation</th>
+              <th style={head}>Desktop</th>
+              <th style={head}>Phone</th>
+            </tr>
+          </thead>
+          <tbody>
+            {presentationKeys.map((key) => (
+              <tr key={key}>
+                <th scope="row" style={head}>{key}</th>
+                {(['desktop', 'phone'] as const).map((w) => (
+                  <td key={w} style={cell}>
+                    <select
+                      aria-label={`${key} presentation on ${w}`}
+                      value={presentationAt(tuning.presentation[key], w) ?? ''}
+                      onChange={(event) => {
+                        const value = event.currentTarget.value as Presentation | '';
+                        const current = tuning.presentation[key];
+                        const next = {
+                          desktop: presentationAt(current, 'desktop'),
+                          phone: presentationAt(current, 'phone'),
+                          [w]: value || undefined,
+                        };
+                        update({ ...tuning, presentation: { ...tuning.presentation, [key]: next } });
+                      }}
+                    >
+                      <option value="">Default</option>
+                      {PRESENTATION_VALUES[key].map((value) => <option key={value}>{value}</option>)}
+                    </select>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
         <table style={{ borderCollapse: 'collapse' }}>
           <thead>
