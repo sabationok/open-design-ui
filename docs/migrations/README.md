@@ -3,7 +3,8 @@
 One file per breaking change. Each one ships in the package (`node_modules/@open_design/ui/docs/migrations/`), so
 an app can be moved when someone asks for it, long after the release, without the lib repo.
 
-They are written for the `open-design-ui-integrator` agent (lib repo `.claude/agents/`) in upgrade mode, and are
+They are run by the skill `skills/open-design-ui-migrate` (shipped in the package too) and written for the
+`open-design-ui-integrator` agent (lib repo `.claude/agents/`) in upgrade mode, and are
 readable by a person. Every guide has the same parts:
 
 1. **What changed and why**, in a few lines.

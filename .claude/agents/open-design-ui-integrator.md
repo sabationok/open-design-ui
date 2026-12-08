@@ -51,7 +51,8 @@ session in another project uses it by briefing a general agent to read and follo
 - The lib README on the version being installed: setup, CSS entry, routing, data table
   (`npm view @open_design/ui@<version> readme` or `node_modules/@open_design/ui/README.md`).
 - The lib CHANGELOG (`node_modules/@open_design/ui/CHANGELOG.md`) for update mode.
-- The migration guides (`node_modules/@open_design/ui/docs/migrations/`, index in its `README.md`) for upgrade mode.
+- The migration skill `node_modules/@open_design/ui/skills/open-design-ui-migrate/SKILL.md` for update and upgrade
+  mode: it runs the guides (`node_modules/@open_design/ui/docs/migrations/`, index in its `README.md`) in order.
 - `~/.claude/skills/open-design-ui/SKILL.md` for components, tokens and conventions.
 - The screen patterns gallery: specs in `node_modules/@open_design/ui/docs/patterns/` (shipped in the package; start
   at its `README.md`) and the Storybook `Patterns/*` stories (phone and desktop). Pick a screen pattern (sign in,

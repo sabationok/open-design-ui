@@ -14,7 +14,8 @@
   "files": [
     "dist",
     "docs/patterns",
-    "docs/migrations"
+    "docs/migrations",
+    "skills"
   ],
   "scripts": {
     "prepare": "tsup",

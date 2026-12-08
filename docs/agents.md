@@ -35,6 +35,8 @@ table grows enough to need its own agent.
 - Recipes: `~/.claude/skills/open-design-ui/references/<domain>.md`, one file per domain agent, edited only by
   that agent (committed in `~/.claude` with explicit paths). Global, so app sessions that build UI on the lib read
   them too. `SKILL.md` links them and stays the maintainer's.
+- Skills that ship to apps: `skills/<name>/SKILL.md` (in the package; index `skills/README.md`), owned by the
+  maintainer. Today: `open-design-ui-migrate`, which runs `docs/migrations/` in an app.
 - Pattern specs that ship to apps: `docs/patterns/<domain>*.md` (in the package), with a Storybook story at
   phone and desktop.
 - Learning a new kind = one change with: the component or pattern, its story, its pattern spec, and a new recipe
