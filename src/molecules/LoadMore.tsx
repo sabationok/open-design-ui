@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 import { Note } from './Note';
 
 export const LOAD_MORE_LABELS = {
@@ -49,7 +50,7 @@ export function LoadMore({
   return (
     <div ref={ref} className={cn('flex min-h-8 items-center justify-center py-3', className)}>
       {enabled && isFetchingNextPage && (
-        <Loader2 role="status" className="size-4 animate-spin text-ds-gray-700" aria-label={text.loading} />
+        <Loader2 role="status" className={cn('size-4 text-ds-gray-700', MOTION.spin)} aria-label={text.loading} />
       )}
       {enabled && isFetchNextPageError && (
         <Note

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 
 export type LoadingMessageVariant = 'card' | 'inline';
 
@@ -18,7 +19,7 @@ export function LoadingMessage({ label, msg, variant = 'card', className }: Load
   if (variant === 'inline') {
     return (
       <div role="status" className={cn('flex items-center justify-center gap-2 py-10 text-[13px] text-ds-gray-700', className)}>
-        <Loader2 className="size-4 animate-spin" aria-hidden />
+        <Loader2 className={cn('size-4', MOTION.spin)} aria-hidden />
         {text}
       </div>
     );

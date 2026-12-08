@@ -55,3 +55,24 @@ extension), so `text-caption text-muted-foreground` keeps both.
 | Gap between cards | 16 | 16 |
 | Gap between fields | 16 | 16 |
 | Card radius | 12 | 12 |
+
+## Motion
+
+Every animation takes its classes from `MOTION` (`src/lib/motion.ts`, exported from the package); never write
+`animate-in`, `duration-200`, `slide-in-…` or `transition-transform` by hand in a component.
+
+| Preset | Use |
+| --- | --- |
+| `fade` | overlays, scrims (Radix `data-state`) |
+| `pop` | centred dialogs, popovers: fade plus zoom from 95% |
+| `sheetBottom` / `drawerRight` | sheets and drawers: fade plus a short 2rem slide, whatever the height |
+| `sheetBottomOnPhone` | a dialog that is a bottom sheet below `sm` (part of `DIALOG_SHEET_ON_PHONE`) |
+| `appear` / `rise` | play once on mount: a veil, a panel popping up inside a view |
+| `transition` / `transitionOpacity` | a state you toggle by class |
+| `rotate` | chevrons and carets |
+| `collapse` | height collapse on a `grid` wrapper (`grid-rows-[0fr]` ↔ `grid-rows-[1fr]`) |
+| `spin` | spinners (they keep spinning under reduced motion) |
+
+Speed and curve are tokens: `--ds-motion-fast` (150ms), `--ds-motion-base` (200ms), `--ds-motion-ease`. An app
+overrides them to change the whole UI. All presets are off under `prefers-reduced-motion`, except `spin`. Colour
+hovers (`transition-colors`) stay plain Tailwind. The gallery page is Foundations / Motion.

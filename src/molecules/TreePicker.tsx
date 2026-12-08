@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Check, ChevronLeft, ChevronRight, Info, Loader2, Plus, X } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 import { CONTROL_STEP } from '../lib/componentSize';
 import { Input } from '../components/ui/input';
 import { Checkbox } from '../components/ui/checkbox';
@@ -526,7 +527,7 @@ export function TreePicker({
             onClick={() => void makePath()}
           >
             {makingPath ? (
-              <Loader2 aria-hidden className="mt-0.5 size-3.5 shrink-0 animate-spin text-vui-accent-text" />
+              <Loader2 aria-hidden className={cn('mt-0.5 size-3.5 shrink-0 text-vui-accent-text', MOTION.spin)} />
             ) : (
               <Plus aria-hidden className="mt-0.5 size-3.5 shrink-0 text-vui-accent-text" />
             )}
@@ -570,14 +571,14 @@ export function TreePicker({
           <>
             <div
               aria-hidden
-              className="absolute inset-0 bg-background/70 motion-safe:animate-in motion-safe:fade-in-0"
+              className={cn('absolute inset-0 bg-background/70', MOTION.appear)}
               onClick={closeCreate}
             />
             <div
               ref={sheetRef}
               role="dialog"
               aria-label={createLabel}
-              className="absolute inset-x-3 bottom-3 flex flex-col gap-2 rounded-xl border border-border bg-popover p-3 text-popover-foreground shadow-ds-large motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-4"
+              className={cn('absolute inset-x-3 bottom-3 flex flex-col gap-2 rounded-xl border border-border bg-popover p-3 text-popover-foreground shadow-ds-large', MOTION.rise)}
             >
               <div className="flex items-start gap-2">
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -627,7 +628,7 @@ export function TreePicker({
                   onClick={() => void addHere()}
                 >
                   {creating ? (
-                    <Loader2 aria-hidden className="size-4 animate-spin" />
+                    <Loader2 aria-hidden className={cn('size-4', MOTION.spin)} />
                   ) : (
                     <Check aria-hidden className="size-4" />
                   )}

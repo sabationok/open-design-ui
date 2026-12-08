@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, ListTree } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 import { CONTROL_BASE, CONTROL_STEP, type ControlSize } from '../lib/componentSize';
 import { JSONViewer } from './JSONViewer';
 import { SearchInput } from './SearchInput';
@@ -48,7 +49,7 @@ export function JSONPathPicker({ value, onChange, sample, placeholder, size = 'm
           >
             <ListTree />
             Pick from JSON
-            <ChevronDown className={cn('transition-transform', treeOpen && 'rotate-180')} />
+            <ChevronDown className={cn(MOTION.rotate, treeOpen && 'rotate-180')} />
           </button>
         )}
       </div>

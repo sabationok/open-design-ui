@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { ChevronDown, Maximize2, Sparkles } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 import { Modal } from './Modal';
 
 export interface InsightProps {
@@ -40,7 +41,8 @@ export function Insight({ title, children, modal, longAfter = 280, modalTitle, c
         <Sparkles
           aria-hidden
           className={cn(
-            'size-3.5 shrink-0 text-vui-accent-text transition-transform group-hover:rotate-12 motion-reduce:transition-none',
+            'size-3.5 shrink-0 text-vui-accent-text group-hover:rotate-12',
+            MOTION.rotate,
             open && 'rotate-12',
           )}
         />
@@ -48,7 +50,7 @@ export function Insight({ title, children, modal, longAfter = 280, modalTitle, c
         {inModal ? (
           <Maximize2 aria-hidden className="size-3 shrink-0 opacity-60" />
         ) : (
-          <ChevronDown aria-hidden className={cn('size-3 shrink-0 opacity-60 transition-transform', open && 'rotate-180')} />
+          <ChevronDown aria-hidden className={cn('size-3 shrink-0 opacity-60', MOTION.rotate, open && 'rotate-180')} />
         )}
       </button>
       {inModal ? (
@@ -58,7 +60,7 @@ export function Insight({ title, children, modal, longAfter = 280, modalTitle, c
       ) : (
         <div
           className={cn(
-            'grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none',
+            MOTION.collapse,
             open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
           )}
           // Folded content stays out of the tab order and the accessibility tree.

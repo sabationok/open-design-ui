@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 import { IconTile } from '../atoms/IconTile';
 
 export interface SettingsGroupProps {
@@ -25,7 +26,7 @@ export function SettingsGroup({ icon, title, summary, defaultOpen, children, cla
           <span className="block text-sm font-medium text-foreground">{title}</span>
           {summary && <span className="block truncate text-[13px] text-muted-foreground group-open:hidden">{summary}</span>}
         </span>
-        <ChevronRight className="size-4 shrink-0 text-ds-gray-700 transition-transform group-open:rotate-90" aria-hidden />
+        <ChevronRight className={cn('size-4 shrink-0 text-ds-gray-700 group-open:rotate-90', MOTION.rotate)} aria-hidden />
       </summary>
       <div className="border-t border-border [&>*+*]:border-t [&>*+*]:border-border">{children}</div>
     </details>

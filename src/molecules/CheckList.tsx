@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 import { Checkbox } from '../components/ui/checkbox';
 
 export interface CheckItem<T extends string = string> {
@@ -110,7 +111,7 @@ export function CheckGroup<T extends string = string>({
           <span className="flex w-full items-center gap-1 text-foreground">
             <ChevronRight
               aria-hidden
-              className={cn('size-3.5 shrink-0 text-ds-gray-700 motion-safe:transition-transform', opened && 'rotate-90')}
+              className={cn('size-3.5 shrink-0 text-ds-gray-700', MOTION.rotate, opened && 'rotate-90')}
             />
             <span className="min-w-0">{title}</span>
             {summary && (

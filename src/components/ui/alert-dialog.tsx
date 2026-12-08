@@ -1,6 +1,7 @@
 import * as React from 'react';
 import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog';
 import { cn } from '../../lib/utils';
+import { MOTION } from '../../lib/motion';
 import { buttonVariants } from './button';
 import { DIALOG_SHEET_ON_PHONE } from './dialog';
 
@@ -13,7 +14,7 @@ const AlertDialogOverlay = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Overlay>
 >(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Overlay
-    className={cn('fixed inset-0 z-50 bg-ds-overlay', className)}
+    className={cn('fixed inset-0 z-50 bg-ds-overlay', MOTION.fade, className)}
     {...props}
     ref={ref}
   />
@@ -30,6 +31,7 @@ const AlertDialogContent = React.forwardRef<
       ref={ref}
       className={cn(
         'bg-background fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-xl border border-border p-card pb-[max(var(--spacing-card),env(safe-area-inset-bottom))] shadow-ds-large',
+        MOTION.pop,
         DIALOG_SHEET_ON_PHONE,
         className,
       )}

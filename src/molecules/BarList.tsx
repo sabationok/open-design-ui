@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 
 export interface BarListNode<T = unknown> {
   id: string;
@@ -135,7 +136,7 @@ export function BarList<T = unknown>({
                     aria-label={expanded ? 'Згорнути' : 'Розгорнути'}
                     className="flex size-6 shrink-0 items-center justify-center rounded-md text-ds-gray-700 hover:bg-ds-gray-alpha-100 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <ChevronRight className={cn('size-3.5 transition-transform', expanded && 'rotate-90')} />
+                    <ChevronRight className={cn('size-3.5', MOTION.rotate, expanded && 'rotate-90')} />
                   </button>
                 ) : (
                   isTree && <span className="size-6 shrink-0" />

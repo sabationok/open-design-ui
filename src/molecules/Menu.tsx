@@ -15,6 +15,7 @@ import * as DM from '@radix-ui/react-dropdown-menu';
 import * as CM from '@radix-ui/react-context-menu';
 import { Check, ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 import { CONTROL_BASE, CONTROL_STEP } from '../lib/componentSize';
 import { usePresentation, type PresentationChoice } from '../config';
 import { NativeMenu } from './NativeMenu';
@@ -651,14 +652,15 @@ function PreviewMenu({
       <div className="fixed inset-0 z-40">
         <div
           className={cn(
-            'absolute inset-0 bg-ds-overlay transition-opacity duration-200 motion-reduce:transition-none',
+            'absolute inset-0 bg-ds-overlay',
+            MOTION.transitionOpacity,
             lifted ? 'opacity-100' : 'opacity-0',
           )}
           onClick={close}
         />
         <div
           ref={previewRef}
-          className="pointer-events-none absolute overflow-hidden rounded-xl border border-border bg-background shadow-ds-large transition-transform duration-200 ease-out motion-reduce:transition-none"
+          className={cn('pointer-events-none absolute overflow-hidden rounded-xl border border-border bg-background shadow-ds-large', MOTION.transition)}
           style={{
             top: rect.top,
             left,
@@ -687,7 +689,7 @@ function PreviewMenu({
               avoidCollisions={false}
               className={cn(
                 panel,
-                'transition-[opacity,transform] duration-200 motion-reduce:transition-none',
+                MOTION.transition,
                 alignEnd ? 'origin-top-right' : 'origin-top-left',
                 lifted ? 'scale-100 opacity-100' : 'scale-95 opacity-0',
                 className,

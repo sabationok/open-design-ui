@@ -3,6 +3,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { CONTROL_BASE, CONTROL_STEP } from '../lib/componentSize';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 import { Dialog, DialogClose, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger } from '../components/ui/dialog';
 
 export interface SheetProps {
@@ -38,11 +39,7 @@ export function Sheet({ open, onClose, title, children, nested = false, closeLab
           onCloseAutoFocus={onCloseAutoFocus}
           className={cn(
             'fixed z-50 flex flex-col bg-popover text-popover-foreground focus:outline-none',
-            // A short slide plus a fade: the same 2rem whatever the sheet's height, so a tall sheet does not crawl in.
-            'duration-200 motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=open]:fade-in-0 motion-safe:data-[state=closed]:fade-out-0',
-            placement === 'bottom'
-              ? 'motion-safe:data-[state=open]:slide-in-from-bottom-8 motion-safe:data-[state=closed]:slide-out-to-bottom-8'
-              : 'motion-safe:data-[state=open]:slide-in-from-right-8 motion-safe:data-[state=closed]:slide-out-to-right-8',
+            placement === 'bottom' ? MOTION.sheetBottom : MOTION.drawerRight,
             placement === 'bottom'
               ? 'inset-x-0 bottom-0 mx-auto max-h-[90dvh] w-full max-w-lg overflow-hidden rounded-t-xl border border-border pb-[env(safe-area-inset-bottom)] shadow-ds-large'
               : nested

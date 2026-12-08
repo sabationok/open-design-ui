@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 
 export interface FoldProps {
   title: ReactNode;
@@ -20,7 +21,7 @@ export function Fold({ title, meta, defaultOpen, children, className }: FoldProp
       <summary className="flex cursor-pointer list-none items-center gap-2 rounded-sm text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
         <ChevronRight
           aria-hidden
-          className="size-3.5 shrink-0 text-ds-gray-700 transition-transform group-open:rotate-90 motion-reduce:transition-none"
+          className={cn('size-3.5 shrink-0 text-ds-gray-700 group-open:rotate-90', MOTION.rotate)}
         />
         <span className="shrink-0">{title}</span>
         {meta && <span className="min-w-0 truncate text-ds-gray-700 group-open:hidden">{meta}</span>}

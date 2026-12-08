@@ -8,6 +8,7 @@ export {
   CONTROL_STEPS,
   type ControlSize,
 } from './lib/componentSize';
+export { MOTION, type MotionPreset } from './lib/motion';
 export * from './components/ui/alert-dialog';
 export * from './components/ui/button';
 export * from './components/ui/card';

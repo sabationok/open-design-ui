@@ -341,6 +341,12 @@
     /* Text of a field you type into is never below this (0 on desktop; 16px on phones, where iOS zooms below it). */
     --ds-input-text-min: 0px;
 
+    /* Motion: one speed and one curve for every enter / exit / state change (MOTION presets in lib/motion.ts). An app
+       slows or speeds the whole UI by overriding these; reduced motion turns the presets off on its own. */
+    --ds-motion-fast: 150ms;
+    --ds-motion-base: 200ms;
+    --ds-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
     /* Density `default` (desktop). Per step: px py gap text lh icon min. Height = lh + 2 × py; min for empty and
        icon-only controls. */
     --ds-ctl-xs-px: 0.5rem; --ds-ctl-xs-py: 0.125rem; --ds-ctl-xs-gap: 0.5rem; --ds-ctl-xs-text: 0.75rem; --ds-ctl-xs-lh: 1.25rem; --ds-ctl-xs-icon: 0.875rem; --ds-ctl-xs-min: 1.5rem;  /* 24px */

@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { CircleAlert, CircleCheck, Info, Loader2, X } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 
 export type ToastTone = 'success' | 'error' | 'info' | 'loading';
 
@@ -98,7 +99,7 @@ const ICON = {
   success: { icon: CircleCheck, className: 'text-vui-success' },
   error: { icon: CircleAlert, className: 'text-vui-danger' },
   info: { icon: Info, className: 'text-vui-accent' },
-  loading: { icon: Loader2, className: 'animate-spin text-muted-foreground' },
+  loading: { icon: Loader2, className: cn(MOTION.spin, 'text-muted-foreground') },
 } as const;
 
 export interface ToasterProps {

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Check, ChevronDown, ChevronRight, Copy, Crosshair } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { MOTION } from '../lib/motion';
 
 // ─── Primitive formatting ──────────────────────────────────────────────────────
 
@@ -182,7 +183,7 @@ function ToggleButton({ open, onClick, label }: { open: boolean; onClick: () => 
       onClick={onClick}
     >
       <ChevronDown
-        className={cn('size-3.5 shrink-0 text-muted-foreground/60 transition-transform', !open && '-rotate-90')}
+        className={cn('size-3.5 shrink-0 text-muted-foreground/60', MOTION.rotate, !open && '-rotate-90')}
       />
       {label}
     </button>
