@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
 import { Plus, X } from 'lucide-react';
+import type { PresentationChoice } from '../config';
+import { useConfiguredPresentation } from '../config/UIConfigProvider';
+import { Select } from '../components/ui/select';
 
 export interface QueueSelectOption {
   id: string;
@@ -8,6 +11,8 @@ export interface QueueSelectOption {
 
 export interface QueueSelectProps {
   options: QueueSelectOption[];
+  presentation?: PresentationChoice;
+  addPlaceholder?: string;
   /** The queue, first first. */
   value: string[];
   onChange: (ids: string[]) => void;
@@ -29,8 +34,11 @@ export function QueueSelect({
   label,
   empty = 'Nothing selected',
   removeLabel = (name) => `Remove ${name}`,
+  presentation,
+  addPlaceholder = 'Add an option',
   addLabel = (name) => `Add ${name}`,
 }: QueueSelectProps) {
+  const mode = useConfiguredPresentation('select', presentation);
   const nameOf = (id: string) => options.find((o) => o.id === id)?.name ?? id;
   const left = options.filter((o) => !value.includes(o.id));
   return (
@@ -61,7 +69,7 @@ export function QueueSelect({
           <li className="text-ds-gray-700">{empty}</li>
         )}
       </ol>
-      {left.length > 0 && (
+      {left.length > 0 && mode === undefined && (
         <div className="flex flex-wrap items-center gap-1">
           {left.map((o) => (
             <button
@@ -76,6 +84,13 @@ export function QueueSelect({
             </button>
           ))}
         </div>
+      )}
+      {left.length > 0 && mode !== undefined && (
+        <Select presentation={mode} size="sm" aria-label={addPlaceholder} value=""
+          onChange={(event) => onChange([...value, left[Number(event.currentTarget.value)].id])}>
+          <option value="" disabled hidden>{addPlaceholder}</option>
+          {left.map((option, index) => <option key={option.id} value={index}>{option.name}</option>)}
+        </Select>
       )}
     </div>
   );

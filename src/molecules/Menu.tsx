@@ -7,6 +7,7 @@ import {
   type KeyboardEvent,
   type ReactElement,
   type ReactNode,
+  type Ref,
 } from 'react';
 import { createPortal } from 'react-dom';
 import * as DM from '@radix-ui/react-dropdown-menu';
@@ -14,6 +15,9 @@ import * as CM from '@radix-ui/react-context-menu';
 import { Check, ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { CONTROL_BASE, CONTROL_STEP } from '../lib/componentSize';
+import { usePresentation, type PresentationChoice } from '../config';
+import { NativeMenu } from './NativeMenu';
+import { Sheet } from './Sheet';
 import { Button } from '../components/ui/button';
 
 /** One item list for every menu: DropdownMenu (a button) and CtxMenu (right click / long press, optional preview). */
@@ -320,6 +324,7 @@ function MenuBody({ items, kit, nested, backLabel }: { items: MenuItem[]; kit: K
 
 export interface DropdownMenuProps {
   items: MenuItem[];
+  presentation?: PresentationChoice;
   /** Replaces the default ⋯ icon button; must forward its ref and props (Radix `asChild`). */
   trigger?: ReactElement;
   align?: 'start' | 'center' | 'end';
@@ -338,24 +343,26 @@ export interface DropdownMenuProps {
  * «‹ label» back row (Enter/→ open, ←/Backspace/back row return, Esc closes; no motion with reduced motion). The panel
  * is at most the room left in the window and its list scrolls. Shares the item list with CtxMenu.
  */
-export function DropdownMenu({ items, trigger, align = 'end', nested = 'flyout', labels, className }: DropdownMenuProps) {
+export function DropdownMenu({ items, trigger, align = 'end', nested = 'flyout', labels, className, presentation }: DropdownMenuProps) {
+  const mode = usePresentation('menu', presentation);
   const text = { ...MENU_LABELS, ...labels };
+  const button = trigger ?? (
+    <Button
+      type="button"
+      variant="outline"
+      iconOnly
+      aria-label={text.trigger}
+      title={text.trigger}
+      className="text-muted-foreground hover:text-foreground data-[state=open]:bg-ds-gray-alpha-100 data-[state=open]:text-foreground"
+    >
+      <MoreHorizontal />
+    </Button>
+  );
+  if (mode === 'native') return <NativeMenu items={items} trigger={button} label={text.trigger} className={className} />;
+  if (mode === 'sheet') return <DropdownMenuSheet items={items} trigger={button} labels={text} className={className} />;
   return (
     <DM.Root>
-      <DM.Trigger asChild>
-        {trigger ?? (
-          <Button
-            type="button"
-            variant="outline"
-            iconOnly
-            aria-label={text.trigger}
-            title={text.trigger}
-            className="text-muted-foreground hover:text-foreground data-[state=open]:bg-ds-gray-alpha-100 data-[state=open]:text-foreground"
-          >
-            <MoreHorizontal />
-          </Button>
-        )}
-      </DM.Trigger>
+      <DM.Trigger asChild>{button}</DM.Trigger>
       <DM.Portal>
         <DM.Content
           align={align}
@@ -375,6 +382,7 @@ export interface CtxMenuProps {
   /** One element; it must accept a ref and pointer props. */
   children: ReactElement;
   items: MenuItem[];
+  presentation?: PresentationChoice;
   /**
    * Without it, a menu at the pointer. With it, the element lifts over a dimmed backdrop and the actions open under
    * it: `true` lifts the element itself, a node shows that instead (e.g. details).
@@ -393,9 +401,11 @@ export interface CtxMenuProps {
  * CtxMenu — a context menu on right click / long press of `children`, optionally with an iOS-style lifted preview.
  * Same item list as DropdownMenu.
  */
-export function CtxMenu({ children, items, preview, disabled, nested = 'flyout', labels, className }: CtxMenuProps) {
+export function CtxMenu({ children, items, preview, disabled, nested = 'flyout', labels, className, presentation }: CtxMenuProps) {
   const backLabel = labels?.back ?? MENU_LABELS.back;
-  if (disabled) return children;
+  const mode = usePresentation('contextMenu', presentation);
+  if (disabled || mode === 'native') return children;
+  if (mode === 'sheet') return <ContextMenuSheet items={items} labels={{ ...MENU_LABELS, ...labels }} className={className}>{children}</ContextMenuSheet>;
   if (preview == null || preview === false) {
     return (
       <CM.Root>
@@ -422,6 +432,136 @@ export function CtxMenu({ children, items, preview, disabled, nested = 'flyout',
     >
       {children}
     </PreviewMenu>
+  );
+}
+
+function DropdownMenuSheet({ items, trigger, labels, className }: {
+  items: MenuItem[];
+  trigger: ReactElement;
+  labels: MenuLabels;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Sheet open={open} onClose={() => setOpen(false)} placement="bottom" title={labels.trigger} className={className}
+      trigger={trigger} onOpenChange={setOpen}>
+      {open && <SheetMenuItems items={items} backLabel={labels.back} close={() => setOpen(false)} />}
+    </Sheet>
+  );
+}
+
+function ContextMenuSheet({ items, children, labels, className }: {
+  items: MenuItem[];
+  children: ReactElement;
+  labels: MenuLabels;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLElement>(null);
+  return (
+    <>
+      <CM.Root open={false} onOpenChange={(next) => next && setOpen(true)}>
+        <CM.Trigger asChild ref={trigger as Ref<HTMLSpanElement>} tabIndex={0} aria-haspopup="dialog"
+          onKeyDown={(event) => {
+            if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+              event.preventDefault();
+              setOpen(true);
+            }
+          }}>
+          {children}
+        </CM.Trigger>
+      </CM.Root>
+      <Sheet open={open} onClose={() => setOpen(false)} placement="bottom" title={labels.trigger} className={className}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          trigger.current?.focus();
+        }}>
+        {open && <SheetMenuItems items={items} backLabel={labels.back} close={() => setOpen(false)} />}
+      </Sheet>
+    </>
+  );
+}
+
+function SheetMenuItems({ items, backLabel, close }: { items: MenuItem[]; backLabel: string; close: () => void }) {
+  const [path, setPath] = useState<number[]>([]);
+  const list = useRef<HTMLDivElement>(null);
+  const focusIndex = useRef<number | null>(null);
+  const { levels, shown } = drillLevel(items, path);
+  const current = levels.at(-1);
+  const back = () => {
+    focusIndex.current = path.at(-1) ?? null;
+    setPath(path.slice(0, -1));
+  };
+  useLayoutEffect(() => {
+    if (focusIndex.current === null) return;
+    const target = list.current?.querySelector<HTMLButtonElement>(`[data-level-index="${focusIndex.current}"]`)
+      ?? list.current?.querySelector<HTMLButtonElement>('button:not(:disabled)');
+    target?.focus();
+    focusIndex.current = null;
+  }, [path]);
+  const sheetRow = cn(row, 'w-full text-left hover:bg-ds-gray-alpha-100 focus-visible:bg-ds-gray-alpha-100 disabled:opacity-50');
+  return (
+    <div ref={list} className="p-card" onKeyDown={(event) => {
+      if (current && (event.key === 'ArrowLeft' || event.key === 'Backspace')) {
+        event.preventDefault();
+        back();
+      }
+    }}>
+      {current && <button type="button" className={sheetRow} onClick={back} aria-label={`${backLabel}: ${current.label}`}>
+        <ChevronLeft className={slot} aria-hidden />{current.label}
+      </button>}
+      {shown.map((item, i) => {
+        switch (item.kind) {
+          case 'separator': return <hr key={i} className={separator} />;
+          case 'label': return <div key={i} className={cn('text-caption', padOf(item.depth))}>{item.label}</div>;
+          case 'check': return (
+            <button type="button" key={i} role="checkbox" aria-checked={item.checked} disabled={item.disabled} className={sheetRow}
+              onClick={() => item.onChange(!item.checked)}>
+              <span className={slot}>{item.checked && <Check aria-hidden />}</span>{item.label}
+            </button>
+          );
+          case 'radio': return (
+            <div key={i} role="group">
+              {item.options.map((option) => (
+                <button type="button" key={option.value} aria-pressed={option.value === item.value}
+                  className={cn(sheetRow, padOf(option.depth))} onClick={() => item.onChange(option.value)}>
+                  <span className={slot}>{option.value === item.value && <Check aria-hidden />}</span>{option.label}
+                </button>
+              ))}
+            </div>
+          );
+          case 'sub': {
+            const drill = () => {
+              focusIndex.current = -1;
+              setPath([...path.slice(0, levels.length), i]);
+            };
+            return (
+              <button type="button" key={i} data-level-index={i} className={sheetRow} onClick={drill}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    drill();
+                  }
+                }}>
+                {item.icon && <item.icon className={slot} />}{item.label}
+                {item.meta && <span className={metaText}>{item.meta}</span>}
+                <ChevronRight className={cn(slot, !item.meta && 'ml-auto')} aria-hidden />
+              </button>
+            );
+          }
+          default: return (
+            <button type="button" key={i} disabled={item.disabled} className={cn(sheetRow, item.danger && dangerRow)}
+              onClick={() => {
+                close();
+                item.onSelect?.();
+              }}>
+              {item.icon && <item.icon className={slot} />}{item.label}
+              {item.shortcut && <span className={metaText}>{item.shortcut}</span>}
+            </button>
+          );
+        }
+      })}
+    </div>
   );
 }
 
