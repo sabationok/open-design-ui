@@ -10,3 +10,4 @@ Add `UIConfigProvider`, optional persisted user preferences, and per-width prese
 - `searchSelect` (SearchSelect): `lib`, `sheet`.
 
 Existing components keep their default appearance. Storybook's UI tuning panel can set presentation per width.
+The Sheet × icon is now `aria-hidden`, SearchSelect's search input has an `id`, and ArrowDown clamps the active index to 0 on an empty SearchSelect list.
