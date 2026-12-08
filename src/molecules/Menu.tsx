@@ -8,6 +8,7 @@ import {
   type ReactElement,
   type ReactNode,
   type Ref,
+  type RefObject,
 } from 'react';
 import { createPortal } from 'react-dom';
 import * as DM from '@radix-ui/react-dropdown-menu';
@@ -442,10 +443,11 @@ function DropdownMenuSheet({ items, trigger, labels, className }: {
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
   return (
     <Sheet open={open} onClose={() => setOpen(false)} placement="bottom" title={labels.trigger} className={className}
-      trigger={trigger} onOpenChange={setOpen}>
-      {open && <SheetMenuItems items={items} backLabel={labels.back} close={() => setOpen(false)} />}
+      trigger={trigger} onOpenChange={setOpen} onOpenAutoFocus={(event) => focusFirstSheetRow(event, list.current)}>
+      {open && <SheetMenuItems items={items} backLabel={labels.back} close={() => setOpen(false)} list={list} />}
     </Sheet>
   );
 }
@@ -458,10 +460,15 @@ function ContextMenuSheet({ items, children, labels, className }: {
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const childProps = children.props as { href?: string; tabIndex?: number };
+  const nativelyFocusable = children.type === 'button' || children.type === 'input' || children.type === 'select'
+    || children.type === 'textarea' || (children.type === 'a' && childProps.href != null);
   return (
     <>
       <CM.Root open={false} onOpenChange={(next) => next && setOpen(true)}>
-        <CM.Trigger asChild ref={trigger as Ref<HTMLSpanElement>} tabIndex={0} aria-haspopup="dialog"
+        <CM.Trigger asChild ref={trigger as Ref<HTMLSpanElement>} aria-haspopup="dialog"
+          {...(!nativelyFocusable && !('tabIndex' in childProps) ? { tabIndex: 0 } : {})}
           onKeyDown={(event) => {
             if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
               event.preventDefault();
@@ -472,19 +479,32 @@ function ContextMenuSheet({ items, children, labels, className }: {
         </CM.Trigger>
       </CM.Root>
       <Sheet open={open} onClose={() => setOpen(false)} placement="bottom" title={labels.trigger} className={className}
+        onOpenAutoFocus={(event) => focusFirstSheetRow(event, list.current)}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           trigger.current?.focus();
         }}>
-        {open && <SheetMenuItems items={items} backLabel={labels.back} close={() => setOpen(false)} />}
+        {open && <SheetMenuItems items={items} backLabel={labels.back} close={() => setOpen(false)} list={list} />}
       </Sheet>
     </>
   );
 }
 
-function SheetMenuItems({ items, backLabel, close }: { items: MenuItem[]; backLabel: string; close: () => void }) {
+function focusFirstSheetRow(event: Event, list: HTMLDivElement | null) {
+  const first = list?.querySelector<HTMLButtonElement>('button:not(:disabled)');
+  if (first) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function SheetMenuItems({ items, backLabel, close, list }: {
+  items: MenuItem[];
+  backLabel: string;
+  close: () => void;
+  list: RefObject<HTMLDivElement | null>;
+}) {
   const [path, setPath] = useState<number[]>([]);
-  const list = useRef<HTMLDivElement>(null);
   const focusIndex = useRef<number | null>(null);
   const { levels, shown } = drillLevel(items, path);
   const current = levels.at(-1);
@@ -498,7 +518,7 @@ function SheetMenuItems({ items, backLabel, close }: { items: MenuItem[]; backLa
       ?? list.current?.querySelector<HTMLButtonElement>('button:not(:disabled)');
     target?.focus();
     focusIndex.current = null;
-  }, [path]);
+  }, [path, list]);
   const sheetRow = cn(row, 'w-full text-left hover:bg-ds-gray-alpha-100 focus-visible:bg-ds-gray-alpha-100 disabled:opacity-50');
   return (
     <div ref={list} className="p-card" onKeyDown={(event) => {

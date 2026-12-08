@@ -10,6 +10,11 @@ export function menuText(node: ReactNode): string {
   }).join('');
 }
 
+const pickerKeys = new Set([
+  'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+  'Home', 'End', 'PageUp', 'PageDown', 'Enter', ' ',
+]);
+
 export function NativeMenu({ items, trigger, label, className }: {
   items: MenuItem[];
   trigger: ReactElement;
@@ -60,6 +65,23 @@ export function NativeMenu({ items, trigger, label, className }: {
         tabIndex={props.tabIndex}
         className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
         value={selected}
+        onKeyDown={(event) => {
+          const select = event.currentTarget;
+          const { key } = event;
+          const typeahead = key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
+          if (event.nativeEvent.isComposing || (!pickerKeys.has(key) && !typeahead)) return;
+          if (CSS.supports('selector(:open)') && select.matches(':open')) return;
+
+          // Safari uses the platform's picker-opening keys without showPicker.
+          if (!select.showPicker && (key === ' ' || (navigator.platform.startsWith('Mac') &&
+            (key === 'ArrowUp' || key === 'ArrowDown')))) return;
+          event.preventDefault();
+          try {
+            select.showPicker?.();
+          } catch (error) {
+            if (!(error instanceof DOMException)) throw error;
+          }
+        }}
         onChange={(event) => actions.get(event.currentTarget.value)?.()}
       >
         <option value="" disabled hidden>{name}</option>
