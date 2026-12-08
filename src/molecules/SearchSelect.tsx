@@ -150,7 +150,7 @@ function SearchSelectControl<V extends string>({
           }
         }}
       />
-      <div id={`${id}-list`} role="listbox" aria-label={label} className="flex max-h-56 flex-col overflow-y-auto">
+      <div id={`${id}-list`} role="listbox" aria-label={label} className={cn('flex flex-col', mode === 'sheet' ? 'pt-(--ds-stack)' : 'max-h-56 overflow-y-auto')}>
         {shown.length ? (
           shown.map((o, i) => (
             <div
@@ -159,7 +159,9 @@ function SearchSelectControl<V extends string>({
               role="option"
               aria-selected={o.value === value}
               className={cn(
-                'flex cursor-pointer items-center gap-2 rounded-md px-2 py-1 text-left text-xs',
+                'flex cursor-pointer items-center gap-2 rounded-md text-left',
+                // In a sheet the rows are the md step (touch size, density); the dropdown keeps its compact rows.
+                mode === 'sheet' ? cn(CONTROL_STEP.md, CONTROL_BASE, 'py-(--ctl-py)') : 'px-2 py-1 text-xs',
                 i === active && 'bg-ds-gray-alpha-100',
               )}
               onMouseEnter={() => setActive(i)}
@@ -170,7 +172,7 @@ function SearchSelectControl<V extends string>({
               <span className="flex-1 text-foreground">{o.label}</span>
               {o.badge && <Badge>{o.badge}</Badge>}
               {o.hint && <span className="text-ds-gray-700">{o.hint}</span>}
-              {o.value === value && <Check className="size-3.5 text-vui-accent-text" aria-hidden />}
+              {o.value === value && <Check className={cn(mode === 'sheet' ? 'size-(--ctl-icon)' : 'size-3.5', 'text-vui-accent-text')} aria-hidden />}
             </div>
           ))
         ) : (
@@ -196,7 +198,7 @@ function SearchSelectControl<V extends string>({
             }
           }}
           onClose={() => close(false)}>
-          {open && <div className="flex flex-col p-card">{list}</div>}
+          {open && <div className="flex flex-col px-row py-row">{list}</div>}
         </Sheet>
       ) : (
         <>

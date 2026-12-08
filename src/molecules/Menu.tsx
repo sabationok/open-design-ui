@@ -521,7 +521,7 @@ function SheetMenuItems({ items, backLabel, close, list }: {
   }, [path, list]);
   const sheetRow = cn(row, 'w-full text-left hover:bg-ds-gray-alpha-100 focus-visible:bg-ds-gray-alpha-100 disabled:opacity-50');
   return (
-    <div ref={list} className="p-card" onKeyDown={(event) => {
+    <div ref={list} className="px-row py-row" onKeyDown={(event) => {
       if (current && (event.key === 'ArrowLeft' || event.key === 'Backspace')) {
         event.preventDefault();
         back();

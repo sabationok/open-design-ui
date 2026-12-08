@@ -199,7 +199,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         aria-label={accessibleName ?? 'Options'}
         aria-labelledby={props['aria-labelledby']}
         aria-multiselectable={props.multiple || undefined}
-        className="flex max-h-56 flex-col overflow-y-auto"
+        className={cn('flex flex-col', mode !== 'sheet' && 'max-h-56 overflow-y-auto')}
         onKeyDown={(event) => {
           if (mode === 'lib' && event.key === 'Tab' && !event.altKey && !event.ctrlKey && !event.metaKey) {
             // Let the browser tab from the trigger's position in the page.
@@ -282,7 +282,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         {mode === 'sheet' && trigger && (
           <Sheet placement="bottom" title={accessibleName ?? 'Select'} trigger={trigger} open={open}
             onOpenChange={() => setActiveMode(mode)} onClose={() => close()} onOpenAutoFocus={focusListOnOpen}>
-            <div className="p-card">{options}</div>
+            <div className="px-row py-row">{options}</div>
           </Sheet>
         )}
       </div>
