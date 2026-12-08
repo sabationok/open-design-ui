@@ -41,7 +41,7 @@ Controls on the step table (breaking):
   with new pixels): use the greps in the migration guide.
 - A fixed `h-*` on a lib control: below the step's min height it has no effect, at or above it sets the exact height.
 - New exports `CONTROL_STEP`, `CONTROL_BASE`, `CONTROL_ICON_ONLY`, `CONTROL_FIELD_TEXT`, `CONTROL_FIELD_HEIGHT`.
-- Look changes at the defaults: menu rows 40px on phones; CodeInput cells square (44); standalone SearchInput 32 / 40;
+- Look changes at the defaults: `lg` controls 44px on phones (were 40, same as `md`); menu rows 40px on phones; CodeInput cells square (44); standalone SearchInput 32 / 40;
   SearchSelect `sm` text 13px (was 12); TabButtons 34 on desktop (was 33.5) and 38 on phones (was 33.5), `xs` about +2px,
   gap 8px (was 6); Select `lg` left padding 16px (was 12); StatPanelView edit / delete buttons 32px on phones (were 40) with a
   14px icon on desktop (was 16); SearchSelect `md` trigger text 15px on phones (was 16), its dropdown search field 13px on

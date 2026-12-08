@@ -388,7 +388,7 @@
       --ds-ctl-xs-px: 0.5rem; --ds-ctl-xs-py: 0.125rem; --ds-ctl-xs-gap: 0.5rem; --ds-ctl-xs-text: 0.75rem; --ds-ctl-xs-lh: 1.25rem; --ds-ctl-xs-icon: 0.875rem; --ds-ctl-xs-min: 1.5rem;  /* 24px */
       --ds-ctl-sm-px: 0.75rem; --ds-ctl-sm-py: 0.375rem; --ds-ctl-sm-gap: 0.5rem; --ds-ctl-sm-text: 0.875rem; --ds-ctl-sm-lh: 1.25rem; --ds-ctl-sm-icon: 1rem; --ds-ctl-sm-min: 2rem;  /* 32px */
       --ds-ctl-md-px: 1rem; --ds-ctl-md-py: 0.625rem; --ds-ctl-md-gap: 0.5rem; --ds-ctl-md-text: 0.9375rem; --ds-ctl-md-lh: 1.25rem; --ds-ctl-md-icon: 1rem; --ds-ctl-md-min: 2.5rem;  /* 40px */
-      --ds-ctl-lg-px: 1rem; --ds-ctl-lg-py: 0.625rem; --ds-ctl-lg-gap: 0.5rem; --ds-ctl-lg-text: 0.9375rem; --ds-ctl-lg-lh: 1.25rem; --ds-ctl-lg-icon: 1rem; --ds-ctl-lg-min: 2.5rem;  /* 40px */
+      --ds-ctl-lg-px: 1.25rem; --ds-ctl-lg-py: 0.75rem; --ds-ctl-lg-gap: 0.5rem; --ds-ctl-lg-text: 0.9375rem; --ds-ctl-lg-lh: 1.25rem; --ds-ctl-lg-icon: 1.125rem; --ds-ctl-lg-min: 2.75rem;  /* 44px */
       --ds-field-gap: 0.375rem; --ds-form-gap: 1rem; --ds-stack: 0.75rem; --ds-card-p: 1rem; --ds-dialog-p: 1.25rem; --ds-row-py: 0.625rem; --ds-row-px: 1rem;
     }
 
