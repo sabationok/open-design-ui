@@ -41,6 +41,7 @@ Breaking:
 
 Look changes at the defaults, on purpose:
 
+- `size="lg"` controls on phones: 44px (were 40, the same as `md`).
 - Menu rows (`Menu`, `OptionsMenu`): 40px on phones (were 32).
 - `CodeInput` cells: squares of the `lg` step (44, were 40×48 desktop / 48×56 phone).
 - Standalone `SearchInput`: 32 / 40 (was ~36 / 40).
