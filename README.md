@@ -41,6 +41,10 @@ Re-theme by overriding the semantic tokens (`--background`, `--border`, `--ring`
 
 Sizes are tokens, not hardcoded classes. A project sets them once; with nothing set the lib looks as it always did, apart from the look changes listed in the changeset and the migration guide.
 
+To pick the values, open the lib's Storybook: the toolbar switches the presets, and the **UI tuning** panel overrides any
+single token (control steps, spacing, scale, font, layout) for desktop and phone apart, across every story. Its
+**Copy** button gives the `<html>` attributes and the CSS block below, ready for the project.
+
 Four attributes on `<html>` (all optional):
 
 | Attribute | Values | What it changes |
